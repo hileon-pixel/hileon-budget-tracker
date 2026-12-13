@@ -1,0 +1,93 @@
+/* Hileon subpages: the home page's painted, glass look.
+   Loaded after each page's own styles, so it only overrides. */
+:root{
+  --gl:linear-gradient(165deg,rgba(251,247,239,.74) 0%,rgba(239,229,211,.62) 100%);
+  --gl-edge:rgba(42,33,23,.16);--gl-blur:blur(14px) saturate(1.2);
+  --gl-lift:0 26px 54px -30px rgba(42,33,23,.42),0 8px 18px -12px rgba(42,33,23,.18);
+  --well:inset 0 2px 4px rgba(42,33,23,.10),inset 0 -1px 0 rgba(255,255,255,.7);
+  --jade-ink:#2F7A5E;--brass-ink:#8A6626;--garnet-ink:#9A3B42;
+  --ink:#2A2117;--ink-soft:#5B4A35;--ink-mute:#7A6A53;--line:rgba(91,74,53,.14);
+}
+
+/* painted backdrop: full screen behind the top, fades as you read on */
+.sp-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#F6EFE4}
+.sp-bg picture,.sp-bg img{position:absolute;inset:0;width:100%;height:100%}
+.sp-bg img{object-fit:cover;object-position:var(--op,50% 60%);transform:scale(1.06);transform-origin:50% 40%;will-change:transform,opacity}
+.sp-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(246,239,228,.10) 0%,rgba(246,239,228,.38) 46%,rgba(246,239,228,.86) 100%),
+             radial-gradient(70% 60% at 22% 30%,rgba(251,247,239,.62) 0,rgba(251,247,239,0) 70%)}
+@media (max-width:1023px) and (orientation:portrait){.sp-bg img{object-position:var(--opt,50% 55%)}}
+body::before{z-index:1}
+.wrap{z-index:3}
+nav{z-index:20}
+
+/* rising dots */
+.sp-motes{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.sp-mote{position:absolute;border-radius:1px;animation:spFloat linear infinite}
+@keyframes spFloat{0%{transform:translateY(20px);opacity:0}10%{opacity:.75}90%{opacity:.75}100%{transform:translateY(-120px);opacity:0}}
+
+/* glass nav */
+nav{background:var(--gl);border-bottom:1px solid var(--gl-edge);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
+.brand svg{width:40px;height:auto}
+
+/* bigger, calmer reading */
+body{font-size:17.5px;line-height:1.72}
+header.top{padding-top:clamp(64px,12vh,140px);min-height:min(62vh,620px);display:flex;flex-direction:column;justify-content:center}
+header.top h1{font-size:clamp(2.8rem,7.4vw,5rem);text-shadow:0 1px 0 rgba(251,247,239,.7),0 0 34px rgba(251,247,239,.9)}
+header.top .lead{font-size:clamp(1.12rem,1.7vw,1.28rem);max-width:640px;text-shadow:0 0 22px rgba(251,247,239,.95)}
+header.top .date{color:var(--ink-soft)}
+.eyebrow{display:inline-flex;align-self:flex-start;padding:7px 14px;border-radius:100px;background:var(--gl);border:1px solid var(--gl-edge);
+  box-shadow:var(--well);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);color:var(--ink)}
+
+/* glass cards, the same as the iOS Soon card */
+.card{background:var(--gl);border:1px solid var(--gl-edge);box-shadow:var(--well),var(--gl-lift);
+  -webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-radius:22px}
+.card h2{font-size:clamp(1.3rem,2.3vw,1.5rem)}
+.num{color:var(--brass-ink)}
+.card a,.lead a{color:var(--jade-ink)}
+.contact{background:linear-gradient(165deg,rgba(243,232,210,.82),rgba(231,214,178,.66));border-color:rgba(154,116,52,.34)}
+
+/* glass contents panels */
+.toc{background:var(--gl);border:1px solid var(--gl-edge);border-radius:20px;padding:18px 14px 18px 18px;box-shadow:var(--well),var(--gl-lift);
+  -webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
+.toc a.on{color:var(--jade-ink)}
+.mtoc{background:var(--gl) !important;border:1px solid var(--gl-edge);box-shadow:var(--well),var(--gl-lift) !important;
+  -webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur)}
+.foot{font-size:1rem}
+
+/* words flow in */
+.sp-w{display:inline-block;white-space:pre}
+.sp-flow .sp-w{opacity:0;transform:translateY(.55em);filter:blur(6px);animation:spWord .9s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes spWord{to{opacity:1;transform:none;filter:blur(0)}}
+
+/* cards rise where scroll-linked animation is missing (Safari, Firefox) */
+.sp-io .card{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.sp-io .card.in{opacity:1;transform:none}
+
+/* footer, the same as the home page */
+footer.sp-foot{position:relative;z-index:4;border-top:1px solid var(--line);padding:12px 0;background:#EFE5D3}
+.sp-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:nowrap}
+.sp-foot .foot-l{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.sp-foot .foot-l svg{width:26px;height:26px}
+.sp-foot .foot-l span{font:700 1.05rem 'Outfit',system-ui,sans-serif}
+.sp-foot .rights{font-size:.84rem;color:var(--ink-mute)}
+.sp-foot .foot-badge{line-height:0;flex:none}
+.sp-foot .foot-badge img{display:block;width:96px;height:auto;border-radius:6px}
+.sp-foot .foot-nav{display:flex;gap:20px;flex-wrap:wrap}
+.sp-foot .foot-nav a{font-size:.84rem;color:var(--ink-mute);text-decoration:none;transition:color .3s}
+.sp-foot .foot-nav a:hover,.sp-foot .foot-nav a[aria-current]{color:var(--jade-ink)}
+@media (max-width:1023px){.sp-foot .wrap{flex-wrap:wrap;justify-content:center;row-gap:8px}}
+@media (max-width:639px){
+  body{font-size:16.5px}
+  header.top{min-height:auto;padding-top:56px}
+  .sp-foot .wrap{gap:8px 16px}
+  .sp-foot .foot-nav{gap:6px 16px;justify-content:center;width:100%}
+  .sp-foot .rights{order:3;width:100%;text-align:center}
+  .sp-foot .foot-badge img{width:84px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sp-motes{display:none}
+  .sp-flow .sp-w{animation:none;opacity:1;transform:none;filter:none}
+  .sp-io .card{opacity:1;transform:none;transition:none}
+}
+@media print{.sp-bg,.sp-motes,footer.sp-foot{display:none}.card{background:#fff;backdrop-filter:none}}

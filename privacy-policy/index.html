@@ -1,335 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Privacy Policy — Hileon Budget Tracker</title>
-<meta name="description" content="Hileon Budget Tracker Privacy Policy. Your data, your control. Cloud backup optional. Built with privacy by design."/>
-<meta name="theme-color" content="#eef3f9"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy | Hileon Budget Tracker</title>
+<meta name="description" content="How Hileon Budget Tracker 2.0 keeps your money records private: what is stored, where, and what you control.">
+<meta name="theme-color" content="#F6EFE4">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+<link rel="canonical" href="https://hileonapp.com/privacy-policy/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Outfit:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style>
-@view-transition{ navigation: auto; }
+@view-transition{navigation:auto}
 :root{
-  --bg:#eef3f9;--ink:#10243a;--ink-soft:#465a6e;--ink-mute:#7a8a99;
-  --emerald:#0a9d6e;--emerald-rgb:10,157,110;--emerald-deep:#078a5f;
-  --violet:#6d4df2;--violet-rgb:109,77,242;--gold:#c5891f;--gold-rgb:197,137,31;
-  --red:#e23a5e;--red-rgb:226,58,94;--blue:37,99,235;
-  --glass:rgba(255,255,255,0.66);--line:rgba(16,36,58,0.10);--line-2:rgba(16,36,58,0.16);
-  --display:'Outfit',sans-serif;--body:'Hanken Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;
-  --ease:cubic-bezier(0.16,1,0.3,1);--maxw:880px;
+  --bg:#F6EFE4;--bg-2:#EFE5D3;--paper-hi:#FBF7EF;--ink:#2A2117;--ink-soft:#5B4A35;--ink-mute:#7A6A53;
+  --jade:#7FCBA8;--jade-a:#4FA584;--jade-b:#1F5A46;--brass:#D9B46C;--brass-a:#E7C886;--brass-b:#9A7434;--cream:#F6EFE4;
+  --line:rgba(91,74,53,0.14);--line-2:rgba(91,74,53,0.22);
+  --fill-jade:linear-gradient(180deg,var(--jade-a),var(--jade-b));
+  --lit:inset 0 1px 0 rgba(255,255,255,0.28),inset 0 -2px 0 rgba(0,0,0,0.18),0 1px 0 rgba(42,33,23,0.10),0 10px 24px -10px rgba(31,90,70,0.55);
+  --lit-press:inset 0 1px 0 rgba(255,255,255,0.18),inset 0 2px 6px rgba(0,0,0,0.22),0 1px 0 rgba(42,33,23,0.08);
+  --raised:inset 0 1px 0 rgba(255,255,255,0.85),0 0 0 1px var(--line),0 14px 30px -22px rgba(42,33,23,0.45);
+  --serif:'Shippori Mincho','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --display:'Outfit',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --gut:clamp(18px,4vw,40px);
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased}
-body{min-height:100vh;overflow-x:hidden;line-height:1.7;position:relative}
-a{color:inherit;text-decoration:none}
-::selection{background:rgba(var(--emerald-rgb),0.25);color:#fff}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink-soft);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;min-height:100vh;font:400 16.5px/1.7 var(--body);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(110% 60% at 85% -10%,var(--paper-hi) 0,transparent 60%),radial-gradient(90% 50% at 0% 105%,var(--bg-2) 0,transparent 60%),var(--bg) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--jade-b);text-decoration-color:rgba(31,90,70,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--jade-a);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(127,203,168,.45);color:var(--ink)}
 
-.bg-field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  background:radial-gradient(120% 90% at 82% -8%,#ffffff 0,transparent 55%),radial-gradient(110% 80% at 8% 112%,#e3eefb 0,transparent 52%),linear-gradient(180deg,#eef3f9,#e4ecf5 55%,#eef3f9)}
-.aurora{position:absolute;border-radius:50%;filter:blur(100px);opacity:.5}
-.a1{width:55vw;height:55vw;left:-12vw;top:-14vw;background:radial-gradient(circle,rgba(var(--emerald-rgb),0.20),transparent 65%);animation:d1 30s ease-in-out infinite}
-.a2{width:48vw;height:48vw;right:-12vw;top:34vh;background:radial-gradient(circle,rgba(var(--violet-rgb),0.15),transparent 65%);animation:d2 36s ease-in-out infinite}
-.a3{width:42vw;height:42vw;left:30vw;bottom:-22vw;background:radial-gradient(circle,rgba(var(--gold-rgb),0.12),transparent 60%);animation:d3 42s ease-in-out infinite}
-@keyframes d1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(5vw,4vh) scale(1.1)}}
-@keyframes d2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-4vw,5vh) scale(1.08)}}
-@keyframes d3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4vw,-4vh) scale(1.12)}}
-.veins{position:absolute;inset:-8%;mix-blend-mode:screen;opacity:.5}
-.veins path{fill:none;stroke-width:1}
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-nav{position:fixed;top:0;left:0;width:100%;z-index:100;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-nav.scrolled{background:rgba(255,255,255,0.80);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-bottom-color:var(--line)}
-.nav-c{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1100px;margin:0 auto;padding:0 32px}
-.brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:1.3rem;view-transition-name:brand}
-.brand .lg{width:36px;height:36px}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,239,228,.82);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px max(var(--gut),env(safe-area-inset-right)) 12px max(var(--gut),env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.25rem var(--display);color:var(--ink);text-decoration:none;view-transition-name:brand}
+.brand svg{width:34px;height:auto}
 .nav-r{display:flex;align-items:center;gap:18px}
-.nav-back{font-size:.85rem;font-weight:600;color:var(--ink-soft);transition:color .3s}
-.nav-back:hover{color:var(--emerald)}
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--emerald);color:#ffffff;font-family:var(--display);font-weight:700;font-size:.82rem;padding:10px 18px;border-radius:100px;box-shadow:0 8px 24px rgba(var(--emerald-rgb),0.28);transition:box-shadow .3s}
-.cta:hover{box-shadow:0 12px 30px rgba(var(--emerald-rgb),0.45)}
+.back{font:600 .92rem var(--display);color:var(--ink-soft);text-decoration:none}
+.back:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:var(--fill-jade);color:var(--cream);font:700 .86rem var(--display);
+  padding:0 20px;border-radius:100px;box-shadow:var(--lit);text-decoration:none;text-shadow:0 1px 0 rgba(20,40,30,.35);transition:filter .25s ease,box-shadow .25s var(--ease)}
+.cta:hover{filter:brightness(1.06)}
+.cta:active{box-shadow:var(--lit-press);filter:brightness(.97)}
 .cta svg{width:14px;height:14px}
 
-.hero{position:relative;z-index:5;max-width:var(--maxw);margin:0 auto;padding:150px 32px 46px;text-align:center}
-.hero-glow{position:absolute;top:90px;left:50%;transform:translateX(-50%);width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(var(--emerald-rgb),0.10),transparent 70%);pointer-events:none}
-.hero-icon{position:relative;width:66px;height:66px;border-radius:20px;background:linear-gradient(135deg,var(--emerald-deep),rgba(var(--emerald-rgb),0.6));display:flex;align-items:center;justify-content:center;margin:0 auto 22px;box-shadow:0 12px 36px rgba(var(--emerald-rgb),0.35)}
-.hero-icon svg{width:30px;height:30px;color:#03130d}
-.hero-tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--emerald);margin-bottom:14px}
-.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.3rem);letter-spacing:-.02em;margin-bottom:16px}
-.hero-badge{display:inline-block;background:rgba(var(--emerald-rgb),0.1);border:1px solid rgba(var(--emerald-rgb),0.3);color:var(--emerald);padding:7px 18px;border-radius:100px;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em}
-.hero-intro{max-width:600px;margin:22px auto 0;font-size:1rem;color:var(--ink-soft);line-height:1.8}
-.hero-intro strong{color:var(--emerald)}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 max(var(--gut),env(safe-area-inset-right)) 0 max(var(--gut),env(safe-area-inset-left))}
+header.top{max-width:760px;padding:clamp(48px,9vw,104px) 0 clamp(28px,5vw,48px)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:600 .86rem var(--body);color:var(--ink-soft);margin:0 0 18px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 3px rgba(217,180,108,.25)}
+h1{font:800 clamp(2.5rem,7vw,4.4rem)/1.04 var(--serif);color:var(--ink);letter-spacing:-.015em;margin:0 0 14px}
+.date{font-size:.92rem;color:var(--ink-mute);margin:0 0 22px}
+.lead{font-size:clamp(1.06rem,1.6vw,1.18rem);line-height:1.65;color:var(--ink-soft);margin:0}
 
-.content{position:relative;z-index:5;max-width:var(--maxw);margin:0 auto;padding:20px 32px 90px}
-.section-label{font-family:var(--mono);font-size:.7rem;color:var(--ink-mute);text-transform:uppercase;letter-spacing:.16em;margin:48px 0 18px;display:flex;align-items:center;gap:14px}
-.section-label::after{content:'';flex:1;height:1px;background:var(--line)}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:28px;margin-bottom:14px;transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .35s,box-shadow .35s}
-.card.reveal{opacity:0;transform:translateY(22px)}
-.card.reveal.in{opacity:1;transform:none}
-.card:hover{border-color:rgba(var(--emerald-rgb),0.3);box-shadow:0 14px 40px rgba(0,0,0,0.3)}
-.card-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.card-ico{width:42px;height:42px;border-radius:13px;background:rgba(var(--emerald-rgb),0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--emerald)}
-.card-ico svg{width:19px;height:19px}
-.card h2{font-family:var(--display);font-weight:600;font-size:1.16rem}
-.card p{font-size:.92rem;color:var(--ink-soft);line-height:1.85;margin-bottom:10px}
-.card p:last-child{margin-bottom:0}
-.card strong{color:var(--ink)}
-.card a{color:var(--emerald);font-weight:600}
-.card ul,.card ol{margin:8px 0;padding-left:0;list-style:none}
-.card ul li{font-size:.9rem;color:var(--ink-soft);line-height:1.75;padding:7px 0 7px 22px;border-bottom:1px solid rgba(16,36,58,0.06);position:relative}
-.card ul li:last-child{border-bottom:none}
-.card ul li::before{content:'';position:absolute;left:3px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px rgba(var(--emerald-rgb),0.6)}
-.card ol{counter-reset:step}
-.card ol li{counter-increment:step;font-size:.9rem;color:var(--ink-soft);line-height:1.75;padding:8px 0 8px 36px;border-bottom:1px solid rgba(16,36,58,0.06);position:relative}
-.card ol li:last-child{border-bottom:none}
-.card ol li::before{content:counter(step);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:8px;background:rgba(var(--emerald-rgb),0.12);color:var(--emerald);font-family:var(--mono);font-size:.7rem;display:flex;align-items:center;justify-content:center}
-.highlight{background:rgba(var(--emerald-rgb),0.08);border-left:3px solid var(--emerald);border-radius:0 12px 12px 0;padding:14px 18px;margin:14px 0;font-size:.9rem;color:var(--ink);font-weight:500;line-height:1.7}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;padding-bottom:clamp(56px,8vw,96px)}
+.toc{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow:auto;padding-right:6px}
+.toc p{font:600 .82rem var(--body);color:var(--ink-mute);margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line-2)}
+.toc a{display:block;padding:6px 0 6px 16px;margin-left:-1px;border-left:2px solid transparent;font-size:.9rem;line-height:1.4;color:var(--ink-mute);text-decoration:none;transition:color .2s ease,border-color .2s ease}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--jade-b);border-left-color:var(--jade-a);font-weight:600}
+.mtoc{display:none}
 
-.dtable{width:100%;border-collapse:collapse;margin:14px 0;font-size:.82rem}
-.dtable th{background:rgba(16,36,58,0.04);color:var(--ink-mute);font-family:var(--mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;padding:11px 14px;text-align:left}
-.dtable th:first-child{border-radius:10px 0 0 0}.dtable th:last-child{border-radius:0 10px 0 0}
-.dtable td{padding:11px 14px;border-bottom:1px solid rgba(16,36,58,0.08);color:var(--ink-soft)}
-.dtable tr:last-child td{border-bottom:none}
-.dtable strong{color:var(--ink)}
-.tag{display:inline-block;padding:3px 10px;border-radius:100px;font-family:var(--mono);font-size:.62rem}
-.tag-no{background:rgba(var(--emerald-rgb),0.12);color:var(--emerald)}
-.tag-opt{background:rgba(var(--violet-rgb),0.14);color:var(--violet)}
-.tag-local{background:rgba(var(--blue),0.14);color:#7fc0f5}
+.cards{max-width:760px;display:grid;gap:14px}
+.card{position:relative;background:linear-gradient(180deg,var(--paper-hi),#F8F2E8);border-radius:20px;padding:24px 26px 24px 26px;box-shadow:var(--raised)}
+.num{display:block;font:700 .78rem var(--display);letter-spacing:.06em;color:var(--brass-b);margin:0 0 6px}
+.card h2{font:700 clamp(1.22rem,2.2vw,1.38rem)/1.3 var(--serif);color:var(--ink);margin:0 0 8px}
+.card p{margin:0}
+.contact{background:linear-gradient(180deg,#F3EAD8,#EFE3CC);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 1px rgba(154,116,52,.35),0 14px 30px -22px rgba(42,33,23,.45)}
+.contact h2{font-size:clamp(1.4rem,2.6vw,1.7rem)}
+.foot{max-width:760px;text-align:center;color:var(--ink-mute);font-size:.92rem;margin:34px 0 0;font-family:var(--serif);font-weight:700}
 
-.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:14px 0}
-.badge-item{background:rgba(16,36,58,0.04);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:.8rem;color:var(--ink-soft);font-weight:500;display:flex;align-items:center;gap:8px}
-.badge-item svg{color:var(--emerald);flex-shrink:0}
-.badge-item a{color:var(--emerald)}
-
-.contact{background:rgba(255,255,255,0.70);border:1px solid var(--line);border-radius:24px;padding:50px 28px;text-align:center;margin-top:22px;position:relative;overflow:hidden}
-.contact::before{content:'';position:absolute;inset:0;background:radial-gradient(70% 80% at 50% 0,rgba(var(--emerald-rgb),0.10),transparent 60%);pointer-events:none}
-.contact h3{position:relative;font-family:var(--display);font-weight:700;font-size:1.7rem;margin-bottom:8px}
-.contact p{position:relative;font-size:.92rem;color:var(--ink-mute);margin-bottom:22px}
-.contact-btn{position:relative;display:inline-flex;align-items:center;gap:10px;background:rgba(var(--emerald-rgb),0.12);border:1px solid rgba(var(--emerald-rgb),0.4);color:var(--emerald);padding:13px 28px;border-radius:100px;font-weight:700;font-size:.92rem;transition:background .25s}
-.contact-btn:hover{background:rgba(var(--emerald-rgb),0.2)}
-.contact-btn svg{color:var(--emerald)}
-.contact-loc{position:relative;margin-top:14px;font-size:.8rem;color:var(--ink-mute)}
-
-footer{position:relative;z-index:5;border-top:1px solid var(--line);padding:36px 32px;text-align:center;max-width:var(--maxw);margin:0 auto}
-footer p{font-size:.8rem;color:var(--ink-mute);line-height:2}
-.foot-badge{display:block;line-height:0;margin-bottom:16px;opacity:.9;transition:opacity .3s}
-.foot-badge:hover{opacity:1}
-.foot-badge img{height:55px;width:auto;border-radius:6px}
-footer a{color:var(--ink-soft)}
-footer a:hover{color:var(--emerald)}
-
-::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
-@media(prefers-reduced-motion:reduce){.aurora{animation:none}*{scroll-behavior:auto}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-@media(max-width:600px){.hero{padding:120px 22px 40px}.content{padding:16px 22px 60px}.card{padding:22px 20px}.contact{padding:40px 22px}.badge-grid{grid-template-columns:1fr 1fr}.nav-c{padding:0 22px}.nav-back{display:none}.dtable{font-size:.74rem}.dtable th,.dtable td{padding:8px 10px}}
+@media (prefers-reduced-motion:no-preference){
+  .card{animation:rise .7s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+}
+@media (max-width:1023px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+  .mtoc{display:block;max-width:760px;margin:0 0 18px;background:var(--paper-hi);border-radius:16px;box-shadow:var(--raised)}
+  .mtoc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 20px;font:600 .95rem var(--display);color:var(--ink)}
+  .mtoc summary::-webkit-details-marker{display:none}
+  .mtoc summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink-mute);border-bottom:2px solid var(--ink-mute);transform:rotate(45deg) translateY(-3px);transition:transform .25s var(--ease)}
+  .mtoc[open] summary::after{transform:rotate(225deg) translateY(-1px)}
+  .mtoc ol{margin:0;padding:4px 20px 14px 40px;columns:2 220px;column-gap:28px}
+  .mtoc li{break-inside:avoid;padding:5px 0;font-size:.92rem;line-height:1.4}
+  .mtoc a{color:var(--ink-soft);text-decoration:none}
+  .mx{max-width:760px}
+}
+@media (max-width:639px){
+  body{font-size:16px}
+  .back{display:none}
+  .card{padding:20px 20px;border-radius:18px}
+  .mtoc ol{columns:1}
+}
+@media print{
+  nav,.toc,.mtoc,body::before{display:none}
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid;animation:none}
+  .layout{display:block}
+}
 </style>
+<link rel="stylesheet" href="../css/subpage.css">
 </head>
 <body>
-
-<div class="bg-field" aria-hidden="true">
-  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
-  <svg class="veins" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(231,180,105,0)"/><stop offset=".5" stop-color="rgba(231,180,105,0.9)"/><stop offset="1" stop-color="rgba(231,180,105,0)"/></linearGradient></defs>
-    <path d="M-60,170 C300,70 520,360 820,235 C1080,130 1250,420 1520,300" stroke="url(#vg)"/>
-    <path d="M-60,640 C260,540 560,780 900,650 C1150,560 1330,810 1520,710" stroke="url(#vg)"/>
-    <path d="M1480,40 C1180,180 1320,460 1080,680 C900,840 980,930 880,1000" stroke="url(#vg)"/>
-  </svg>
-</div>
-<div class="grain" aria-hidden="true"></div>
-
-<nav id="nav">
-  <div class="nav-c">
-    <a href="/" class="brand">
-      <svg class="lg" viewBox="0 0 120 96" fill="none" aria-hidden="true">
-        <path d="M40 14 L96 30 L88 52 L32 36 Z" fill="#3e92dc"/><path d="M30 20 L86 30 L80 50 L26 42 Z" fill="#5bb0ee"/>
-        <rect x="14" y="30" width="84" height="54" rx="14" fill="#1a2a3d"/><rect x="74" y="46" width="34" height="24" rx="9" fill="#ffffff"/>
-        <path d="M91 64 V52 M85.5 57 L91 50.5 L96.5 57" stroke="#1a2a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>Hileon
+<div class="sp-bg" aria-hidden="true"><picture>
+  <source media="(max-width:1023px) and (orientation:portrait)" srcset="../img/scenes/clouds-tall.webp">
+  <img src="../img/scenes/clouds-1920.webp" srcset="../img/scenes/clouds-1280.webp 1280w, ../img/scenes/clouds-1920.webp 1920w, ../img/scenes/clouds-2688.webp 2688w" sizes="100vw" alt="" decoding="async" fetchpriority="high">
+</picture></div>
+<div class="sp-motes" aria-hidden="true"></div>
+<nav>
+  <div class="nav-in">
+    <a href="/" class="brand" aria-label="Hileon home">
+      <svg viewBox="0 0 120 96" fill="none" aria-hidden="true"><path d="M40 14 L96 30 L88 52 L32 36 Z" fill="#3e92dc"/><path d="M30 20 L86 30 L80 50 L26 42 Z" fill="#5bb0ee"/><rect x="14" y="30" width="84" height="54" rx="14" fill="#1a2a3d"/><text x="44" y="64" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="15.5" letter-spacing="-0.3" fill="#ffffff">Hileon</text><rect x="74" y="46" width="34" height="24" rx="9" fill="#ffffff"/><path d="M91 64 V52 M85.5 57 L91 50.5 L96.5 57" stroke="#1a2a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Hileon
     </a>
     <div class="nav-r">
-      <a href="/" class="nav-back">← Back to Hileon</a>
+      <a href="/" class="back">Back to Hileon</a>
       <a href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker" target="_blank" rel="noopener" class="cta">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>Get the app
       </a>
     </div>
   </div>
 </nav>
-
-<div class="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-  <div class="hero-tag">Hileon Budget Tracker</div>
-  <h1>Privacy Policy</h1>
-  <div class="hero-badge">Effective June 2026</div>
-  <p class="hero-intro">Hileon Budget Tracker is developed by <strong>Hileon</strong>, based in Zimbabwe. This policy explains exactly how we handle your information. <strong>Your data, your control. Cloud backup optional.</strong></p>
-</div>
-
-<div class="content">
-
-  <div class="section-label">Core Principles</div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h2>Overview</h2></div>
-    <div class="highlight">By default, your financial data is stored exclusively on your device. Cloud Backup is optional and requires your explicit consent. We do not sell or share your personal financial information.</div>
-    <p>Hileon Budget Tracker ("the App") is an Android application for personal budgeting, business finance tracking, invoice management, and project cost tracking. This Privacy Policy explains what data is involved when you use the App and how it is handled.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h2>Data Storage — Local First</h2></div>
-    <p>All of the following is stored on your device using localStorage and <strong>never transmitted</strong> unless you enable Cloud Backup:</p>
-    <ul>
-      <li>Personal expenses, income, categories, notes and dates</li>
-      <li>Monthly budgets and spending history</li>
-      <li>Business income, expenses, invoices and inventory</li>
-      <li>Business profile information (name, phone, email, address)</li>
-      <li>Project budgets, phases, contributions and goals</li>
-      <li>Client and supplier details saved for invoice auto-fill</li>
-      <li>App preferences — language, currency, theme</li>
-      <li>Profile name, city, and country (if entered by the user)</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg></div><h2>Cloud Backup (Optional)</h2></div>
-    <p>If you enable Cloud Backup, your financial data is encrypted in transit and stored securely in Google Firebase Firestore under your authenticated account. Cloud Backup is entirely optional — the app functions fully offline without it.</p>
-    <p>Data synced includes: expenses, income, budgets, invoices, inventory, projects, goals, business profiles, and app preferences. Syncing occurs once daily when the app connects to the internet, and after significant data changes (10+ new entries). You can disable Cloud Backup or delete your cloud data at any time from Settings.</p>
-    <table class="dtable">
-      <tr><th>What is synced</th><th>Where</th><th>Encryption</th><th>Optional?</th></tr>
-      <tr><td>Full app data (same as local backup)</td><td>Firebase Firestore (Google Cloud)</td><td>TLS/SSL in transit</td><td><span class="tag tag-opt">Opt-in</span></td></tr>
-    </table>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h2>Account &amp; Email</h2></div>
-    <p>If you enable Cloud Backup, you will be asked to provide an email address for authentication via Firebase Authentication. A magic link is sent to your email to verify ownership — no password is created or stored.</p>
-    <p>Your email is used solely for account authentication, cloud sync, and communication about your account (such as reward notifications). Your email is never shared with third parties or used for marketing without your consent. Any email provider works — Gmail, Outlook, Yahoo, corporate, or any other.</p>
-  </div>
-
-  <div class="section-label">Data &amp; Third Parties</div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div><h2>Data That Leaves the Device</h2></div>
-    <p>Data may leave your device in the following controlled scenarios:</p>
-    <table class="dtable">
-      <tr><th>What</th><th>When</th><th>Where</th><th>Personal data?</th></tr>
-      <tr><td>Full app backup</td><td>Cloud Backup enabled (opt-in)</td><td>Firebase Firestore</td><td><span class="tag tag-opt">Opt-in only</span></td></tr>
-      <tr><td>Currency code only</td><td>Exchange rate request</td><td>exchangerate-api.com</td><td><span class="tag tag-no">No</span></td></tr>
-      <tr><td>Country name only</td><td>Financial news request</td><td>s.jina.ai</td><td><span class="tag tag-no">No</span></td></tr>
-      <tr><td>Country name only</td><td>Financial news request</td><td>Google News RSS</td><td><span class="tag tag-no">No</span></td></tr>
-      <tr><td>Promo code string</td><td>Affiliate code redemption</td><td>Private Google Apps Script</td><td><span class="tag tag-no">No</span></td></tr>
-    </table>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><h2>Third-Party Services</h2></div>
-    <table class="dtable">
-      <tr><th>Service</th><th>Purpose</th><th>Data involved</th></tr>
-      <tr><td><strong>Google Play Billing</strong></td><td>Subscription processing</td><td>Handled entirely by Google. We never see payment details.</td></tr>
-      <tr><td><strong>Firebase Auth</strong></td><td>Email verification for Cloud Backup</td><td>Email address only (opt-in).</td></tr>
-      <tr><td><strong>Firebase Firestore</strong></td><td>Cloud backup storage</td><td>App data (opt-in). Encrypted in transit.</td></tr>
-      <tr><td><strong>Capacitor</strong></td><td>Local notifications, file system</td><td>Local device only. No data transmitted.</td></tr>
-    </table>
-    <p style="margin-top:14px;">Hileon contains <strong>no advertising SDKs</strong>. There are zero advertisements in the app, ever.</p>
-  </div>
-
-  <div class="section-label">Hileon AI &amp; Features</div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg></div><h2>Hileon AI — Local Financial Analysis</h2></div>
-    <p>Hileon AI is a rule-based financial analysis engine that runs entirely on your device. It reads your locally stored financial data to generate insights, forecasts, and recommendations. No artificial intelligence model is used — all analysis is performed by deterministic mathematical formulas. Your data is never sent to any AI service or external server for processing. Hileon AI is not a licensed financial advisor.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg></div><h2>Subscriber Rewards Program</h2></div>
-    <p>Hileon may offer a Subscriber Rewards Program for active subscribers. If you participate, the following data is collected and stored in your cloud account: subscription plan and start date, app usage dates (for streak tracking), reward qualification status, and payment information you provide when claiming a reward (EcoCash number, Wise email, or cryptocurrency wallet address).</p>
-    <p>This data is used solely for program administration and reward distribution. Participation is voluntary. Full program terms are available at <a href="/subscriber-rewards">hileonapp.com/subscriber-rewards</a>.</p>
-  </div>
-
-  <div class="section-label">Purchases &amp; Subscriptions</div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><h2>Subscriptions &amp; Payments</h2></div>
-    <p>Hileon offers optional subscription plans. All purchases are processed entirely by Google Play Billing.</p>
-    <ul>
-      <li>We do not collect, store, or process payment card information</li>
-      <li>Subscriptions are managed through your Google Play account</li>
-      <li>Cancel at any time via Google Play → Subscriptions</li>
-      <li>Purchases restore automatically when you reinstall the app</li>
-      <li>Subscription status is synced to your cloud account if Cloud Backup is enabled</li>
-    </ul>
-  </div>
-
-  <div class="section-label">Your Rights &amp; Controls</div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div><h2>Data Export &amp; Deletion</h2></div>
-    <p>You have full control over your data at all times:</p>
-    <div class="badge-grid">
-      <div class="badge-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Export as JSON backup</div>
-      <div class="badge-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Export as CSV</div>
-      <div class="badge-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Delete individual records</div>
-      <div class="badge-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Delete all data from Settings</div>
-      <div class="badge-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Delete cloud data (if enabled)</div>
-      <div class="badge-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Request deletion via <a href="/data-deletion">data deletion page</a></div>
+<main class="wrap">
+  <header class="top">
+    <p class="eyebrow">Hileon Budget Tracker</p>
+    <h1>Privacy policy</h1>
+    <p class="date">Last updated December 2026 · Applies to Hileon Budget Tracker 2.0</p>
+    <p class="lead">Your privacy matters. This policy explains what Hileon keeps, where it is kept and what you control. Hileon was built to keep your money records private and in your hands.</p>
+  </header>
+  <div class="layout">
+    <aside class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#your-data-stays-on-your-phone">Your data stays on your phone</a></li>
+        <li><a href="#cloud-backup-optional">Cloud backup (optional)</a></li>
+        <li><a href="#account-and-email">Account and email</a></li>
+        <li><a href="#teams-and-family-budgets-optional">Teams and family budgets (optional)</a></li>
+        <li><a href="#hileon-ai-runs-on-your-phone">Hileon AI runs on your phone</a></li>
+        <li><a href="#microphone-and-voice-optional">Microphone and voice (optional)</a></li>
+        <li><a href="#camera-photos-and-receipt-scanning">Camera, photos and receipt scanning</a></li>
+        <li><a href="#exchange-rates">Exchange rates</a></li>
+        <li><a href="#payments-and-plans">Payments and plans</a></li>
+        <li><a href="#hileon-shop">Hileon Shop</a></li>
+        <li><a href="#files-printing-and-sharing">Files, printing and sharing</a></li>
+        <li><a href="#notifications-and-vibration">Notifications and vibration</a></li>
+        <li><a href="#moving-from-an-earlier-version">Moving from an earlier version</a></li>
+        <li><a href="#no-advertising-no-tracking">No advertising, no tracking</a></li>
+        <li><a href="#phone-permissions">Phone permissions</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#deleting-your-data">Deleting your data</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#changes-to-this-policy">Changes to this policy</a></li>
+        <li><a href="#questions-or-concerns">Questions or concerns?</a></li>
+      </ol>
+    </aside>
+    <div class="mx">
+      <details class="mtoc">
+        <summary>On this page</summary>
+        <ol>
+          <li><a href="#your-data-stays-on-your-phone">Your data stays on your phone</a></li>
+          <li><a href="#cloud-backup-optional">Cloud backup (optional)</a></li>
+          <li><a href="#account-and-email">Account and email</a></li>
+          <li><a href="#teams-and-family-budgets-optional">Teams and family budgets (optional)</a></li>
+          <li><a href="#hileon-ai-runs-on-your-phone">Hileon AI runs on your phone</a></li>
+          <li><a href="#microphone-and-voice-optional">Microphone and voice (optional)</a></li>
+          <li><a href="#camera-photos-and-receipt-scanning">Camera, photos and receipt scanning</a></li>
+          <li><a href="#exchange-rates">Exchange rates</a></li>
+          <li><a href="#payments-and-plans">Payments and plans</a></li>
+          <li><a href="#hileon-shop">Hileon Shop</a></li>
+          <li><a href="#files-printing-and-sharing">Files, printing and sharing</a></li>
+          <li><a href="#notifications-and-vibration">Notifications and vibration</a></li>
+          <li><a href="#moving-from-an-earlier-version">Moving from an earlier version</a></li>
+          <li><a href="#no-advertising-no-tracking">No advertising, no tracking</a></li>
+          <li><a href="#phone-permissions">Phone permissions</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#deleting-your-data">Deleting your data</a></li>
+          <li><a href="#children">Children</a></li>
+          <li><a href="#changes-to-this-policy">Changes to this policy</a></li>
+          <li><a href="#questions-or-concerns">Questions or concerns?</a></li>
+        </ol>
+      </details>
+      <div class="cards">
+    <section class="card" id="your-data-stays-on-your-phone">
+      <span class="num" aria-hidden="true">01</span><h2>Your data stays on your phone</h2>
+      <p>Everything you record in Hileon (expenses, income, budgets, account balances, recurring payments, invoices, stock, projects, goals, loans and business profiles) is kept in Hileon&#x27;s own storage on your phone. It leaves your phone only if you turn on cloud backup, share a book with a team, or export a file yourself.</p>
+    </section>
+    <section class="card" id="cloud-backup-optional">
+      <span class="num" aria-hidden="true">02</span><h2>Cloud backup (optional)</h2>
+      <p>Cloud backup is part of the paid plans. When you turn it on, each change you make is copied shortly afterwards to Google Firebase (Firestore) under your signed-in account, so a lost or new phone can get everything back. The copy holds your records, your settings and the words Hileon AI has learned from you. It is encrypted on its way to Firebase. You can turn cloud backup off, or delete your cloud copy, at any time in Settings, Data and help. If your plan ends, your cloud copy is kept rather than deleted, so it is there if you come back; you can still delete it whenever you wish.</p>
+    </section>
+    <section class="card" id="account-and-email">
+      <span class="num" aria-hidden="true">03</span><h2>Account and email</h2>
+      <p>Cloud backup and teams need a sign-in. You give an email address and Firebase Authentication sends a sign-in link to it; no password is created or stored. Your email is used only for signing in, for your backup and teams, and for messages about your account. It is never sold, never shared with other companies and never used for marketing without your consent.</p>
+    </section>
+    <section class="card" id="teams-and-family-budgets-optional">
+      <span class="num" aria-hidden="true">04</span><h2>Teams and family budgets (optional)</h2>
+      <p>When you share a business, a project or a family budget as a team, the records of that one shared book and the names of its members are stored in Google Firebase (Firestore), so everyone in the team can see and add to them as the lead allows. For a business that means its sales, invoices, expenses, stock and cash counts; for a project, its phases, expenses and contributions; for a family budget, the family&#x27;s spending and, as the family&#x27;s settings allow, income, account balances, recurring payments and goals. Your other records and any book you have not shared are never sent. People join only with an invite code or QR code that you give them. Members can leave at any time; the lead can remove members or close the team.</p>
+    </section>
+    <section class="card" id="hileon-ai-runs-on-your-phone">
+      <span class="num" aria-hidden="true">05</span><h2>Hileon AI runs on your phone</h2>
+      <p>Hileon AI works entirely on your phone. It reads your records there to answer questions and to make insights, forecasts, charts and reports. Amounts are worked out by fixed financial rules. To understand how a question is worded it uses small language models built into the app, which need no internet and are never sent your data. Words it learns from you stay on your phone, are included in your backup, and can be viewed or removed in Settings. Your data is never sent to any outside AI service. Hileon AI gives general information, not professional financial advice.</p>
+    </section>
+    <section class="card" id="microphone-and-voice-optional">
+      <span class="num" aria-hidden="true">06</span><h2>Microphone and voice (optional)</h2>
+      <p>Hileon asks for the microphone only when you tap a microphone button, in Hileon AI or when adding an expense. Your speech is turned into text by your phone&#x27;s own speech service; depending on your phone and language, that service (for example Google&#x27;s) may process the audio on the phone or on its own servers under its own privacy policy. Hileon itself never records, keeps or sends audio, and never listens in the background. You can turn the microphone off at any time in your phone&#x27;s settings.</p>
+    </section>
+    <section class="card" id="camera-photos-and-receipt-scanning">
+      <span class="num" aria-hidden="true">07</span><h2>Camera, photos and receipt scanning</h2>
+      <p>Hileon uses the camera only when you scan a receipt or a team QR code, and you can choose a photo instead. The text on a receipt is read on your phone by text recognition built into the app (Google ML Kit); the photo is not uploaded, and Hileon keeps only the rows you save.</p>
+    </section>
+    <section class="card" id="exchange-rates">
+      <span class="num" aria-hidden="true">08</span><h2>Exchange rates</h2>
+      <p>When you ask for an exchange rate, Hileon asks open.er-api.com for the rates of your currency, sending only the currency code. Nothing about you or your records is sent.</p>
+    </section>
+    <section class="card" id="payments-and-plans">
+      <span class="num" aria-hidden="true">09</span><h2>Payments and plans</h2>
+      <p>Plans are bought and managed through Google Play Billing. Hileon never sees or stores your card details. Your plan is checked with Google Play on your phone. You can change or cancel it at any time in Google Play, Payments and subscriptions.</p>
+    </section>
+    <section class="card" id="hileon-shop">
+      <span class="num" aria-hidden="true">10</span><h2>Hileon Shop</h2>
+      <p>The Hileon Shop card opens our Amazon storefront in your browser. As an Amazon Associate we earn from qualifying purchases. Nothing from your records is sent; Amazon&#x27;s own privacy policy applies on its site.</p>
+    </section>
+    <section class="card" id="files-printing-and-sharing">
+      <span class="num" aria-hidden="true">11</span><h2>Files, printing and sharing</h2>
+      <p>Backup files, spreadsheets (CSV), invoice and report PDFs are made on your phone and saved or shared only where you choose. Receipts can be printed on a Bluetooth printer that you pair yourself; Bluetooth is used only for that. Hileon does not upload or read your exported files.</p>
+    </section>
+    <section class="card" id="notifications-and-vibration">
+      <span class="num" aria-hidden="true">12</span><h2>Notifications and vibration</h2>
+      <p>Alerts and reminders are made on your phone; their content is never sent anywhere. Notifications are optional and you can switch them off at any time. Hileon also uses gentle vibration when you tap, handled by your phone alone.</p>
+    </section>
+    <section class="card" id="moving-from-an-earlier-version">
+      <span class="num" aria-hidden="true">13</span><h2>Moving from an earlier version</h2>
+      <p>If you update from an earlier version of Hileon, your records are moved into the new storage on your phone the first time it opens. Nothing is sent anywhere during the move.</p>
+    </section>
+    <section class="card" id="no-advertising-no-tracking">
+      <span class="num" aria-hidden="true">14</span><h2>No advertising, no tracking</h2>
+      <p>Hileon has no advertisements, no ad networks, no analytics or tracking tools and no tracking pixels. Your habits and your data are never sold or used for advertising.</p>
+    </section>
+    <section class="card" id="phone-permissions">
+      <span class="num" aria-hidden="true">15</span><h2>Phone permissions</h2>
+      <p>All are optional and asked for only when needed: camera (receipt and QR scanning), microphone (voice), notifications (alerts and reminders), biometrics (if you unlock with a fingerprint or your face), Bluetooth (receipt printers) and internet (cloud backup, teams, exchange rates and plans). Hileon never asks for your location, contacts or call history.</p>
+    </section>
+    <section class="card" id="security">
+      <span class="num" aria-hidden="true">16</span><h2>Security</h2>
+      <p>Everything sent between your phone and Firebase is encrypted (HTTPS). Firebase security rules let only you, and the members of teams you share, reach those records. If you turn on the app lock, your PIN is kept on your phone only as a protected code, never in plain form. Firebase runs on Google&#x27;s infrastructure, which is certified to ISO 27001, ISO 27017 and SOC 1, 2 and 3.</p>
+    </section>
+    <section class="card" id="deleting-your-data">
+      <span class="num" aria-hidden="true">17</span><h2>Deleting your data</h2>
+      <p>Delete everything on your phone at any time in Settings, Data and help, Delete all my data. Delete your cloud copy in Settings, Data and help, Delete my cloud backup, or by asking on our data deletion page (<a href="/data-deletion/">hileonapp.com/data-deletion</a>). Cloud data is removed for good within 30 days of a request.</p>
+    </section>
+    <section class="card" id="children">
+      <span class="num" aria-hidden="true">18</span><h2>Children</h2>
+      <p>Hileon is not meant for children under 13, and we do not knowingly collect information from them. If you think a child has used the app, contact us and we will act on it.</p>
+    </section>
+    <section class="card" id="changes-to-this-policy">
+      <span class="num" aria-hidden="true">19</span><h2>Changes to this policy</h2>
+      <p>We may update this policy as the app changes. The date at the top shows when it last changed. Continuing to use Hileon after a change means you accept the updated policy.</p>
+    </section>
+    <section class="card contact" id="questions-or-concerns">
+      <h2>Questions or concerns?</h2>
+      <p>If you have a question about this policy or about how your data is handled, write to us at <a href="mailto:support@hileonapp.com">support@hileonapp.com</a>.</p>
+    </section>
+      </div>
+      <p class="foot">Your data, your control. Built with privacy by design.</p>
     </div>
-    <p>Cloud data is permanently removed within 30 days of a deletion request.</p>
   </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h2>Data Security</h2></div>
-    <p>All data transmitted between your device and Firebase is encrypted using TLS/SSL (HTTPS). Cloud-stored data is protected by Firebase security rules, ensuring only you can access your own data through your authenticated account. Firebase infrastructure is managed by Google and complies with SOC 1, SOC 2, SOC 3, ISO 27001, and ISO 27017 standards.</p>
+</main>
+<footer class="sp-foot">
+  <div class="wrap">
+    <a href="/" class="foot-l" aria-label="Hileon home"><svg viewBox="0 0 120 96" fill="none" aria-hidden="true"><path d="M40 14 L96 30 L88 52 L32 36 Z" fill="#3e92dc"/><path d="M30 20 L86 30 L80 50 L26 42 Z" fill="#5bb0ee"/><rect x="14" y="30" width="84" height="54" rx="14" fill="#1a2a3d"/><text x="44" y="64" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="15.5" letter-spacing="-0.3" fill="#ffffff">Hileon</text><rect x="74" y="46" width="34" height="24" rx="9" fill="#ffffff"/><path d="M91 64 V52 M85.5 57 L91 50.5 L96.5 57" stroke="#1a2a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hileon</span></a>
+    <div class="rights">© 2026 Hileon Budget Tracker</div>
+    <div class="foot-badge"><a href="https://saasbrowser.com/en/saas/1533105/hileon-budget-tracker" target="_blank" rel="nofollow noopener noreferrer"><img src="https://files.saasbrowser.com/kdlxyhe4y2rimpfjx2dsb2ron439" alt="Hileon Budget Tracker - Discover new software products verified badge" width="200" height="133" onerror="this.onerror=null;this.src='../img/badges/saasbrowser-listed.png'" /></a></div>
+    <div class="foot-nav">
+      <a href="/privacy-policy/" aria-current="page">Privacy</a>
+      <a href="/terms-of-service/">Terms</a>
+      <a href="/subscriber-rewards/">Rewards</a>
+      <a href="/data-deletion/">Data Deletion</a>
+      <a href="mailto:support@hileonapp.com">Support</a>
+    </div>
   </div>
-
-  <div class="section-label">Additional Policies</div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><h2>Children's Privacy</h2></div>
-    <p>Hileon is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has used the app, please contact us at <a href="mailto:support@hileonapp.com">support@hileonapp.com</a>.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div><h2>International Users</h2></div>
-    <p>Hileon is designed for users across Africa and worldwide — with particular focus on Zimbabwe, Mozambique, South Africa, Kenya, and Ethiopia. The App supports <strong>14 languages</strong> and <strong>150+ currencies</strong>. Your data remains under your control regardless of your location. If Cloud Backup is enabled, data is stored in Google's cloud infrastructure.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h2>Device Permissions</h2></div>
-    <p>Hileon may request the following device permissions, all optional: Storage access (for backup export/import), Notification permission (for budget alerts and reminders), Internet access (for Cloud Backup, exchange rates, news, and subscription verification), and Vibration (for haptic feedback). No camera, microphone, location, or contact permissions are ever requested.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-head"><div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></div><h2>Changes to This Policy</h2></div>
-    <p>We may update this Privacy Policy as the app evolves. Any changes will be reflected with an updated effective date at the top of this page. Continued use of Hileon after changes constitutes acceptance of the revised policy.</p>
-  </div>
-
-  <div class="contact">
-    <h3>Questions?</h3>
-    <p>We're happy to help with any privacy-related questions.</p>
-    <a href="mailto:support@hileonapp.com" class="contact-btn">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      support@hileonapp.com
-    </a>
-    <div class="contact-loc">Hileon · Zimbabwe</div>
-  </div>
-</div>
-
-<footer>
-<a class="foot-badge" href="https://saasbrowser.com/en/saas/1533105/hileon-budget-tracker" target="_blank" rel="noopener"><img src="https://files.saasbrowser.com/kdlxyhe4y2rimpfjx2dsb2ron439" alt="Hileon Budget Tracker - Discover new software products verified badge" width="200" height="133" /></a>
-<p>© 2026 Hileon Budget Tracker · <a href="/">hileonapp.com</a> · <a href="mailto:support@hileonapp.com">support@hileonapp.com</a></p></footer>
-
+</footer>
 <script>
 (function(){
-  var nav=document.getElementById('nav');
-  function s(){ nav.classList.toggle('scrolled', (window.scrollY||window.pageYOffset)>20); }
-  s(); window.addEventListener('scroll',s,{passive:true});
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cards=[].slice.call(document.querySelectorAll('.card'));
-  if(!reduce && 'IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px -8% 0px'});
-    cards.forEach(function(c,i){c.classList.add('reveal');c.style.transitionDelay=(Math.min(i,5)*0.04)+'s';io.observe(c);});
-  }
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(!('IntersectionObserver' in window)||!links.length)return;
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a)a.classList.add('on')}
+  })},{rootMargin:'-30% 0px -60% 0px'});
+  document.querySelectorAll('.card[id]').forEach(function(s){io.observe(s)});
+  document.querySelectorAll('.mtoc a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false})});
 })();
 </script>
+<script src="../js/subpage.js" defer></script>
 </body>
 </html>
