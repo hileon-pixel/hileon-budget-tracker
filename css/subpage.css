@@ -72,7 +72,9 @@ footer.sp-foot{position:relative;z-index:4;border-top:1px solid var(--line);padd
 .sp-foot .foot-l span{font:700 1.05rem 'Outfit',system-ui,sans-serif}
 .sp-foot .rights{font-size:.84rem;color:var(--ink-mute)}
 .sp-foot .foot-badge{line-height:0;flex:none}
-.sp-foot .foot-badge img{display:block;width:96px;height:auto;border-radius:6px}
+.sp-foot .foot-badge a{display:inline-block;line-height:0;background:#fff;border:1px solid rgba(26,42,61,.12);border-radius:12px;padding:6px 12px;box-shadow:0 1px 3px rgba(26,42,61,.08);transition:box-shadow .3s,transform .3s}
+.sp-foot .foot-badge a:hover{box-shadow:0 4px 12px rgba(26,42,61,.14);transform:translateY(-1px)}
+.sp-foot .foot-badge img{display:block;width:120px;height:auto}
 .sp-foot .foot-nav{display:flex;gap:20px;flex-wrap:wrap}
 .sp-foot .foot-nav a{font-size:.84rem;color:var(--ink-mute);text-decoration:none;transition:color .3s}
 .sp-foot .foot-nav a:hover,.sp-foot .foot-nav a[aria-current]{color:var(--jade-ink)}
@@ -83,7 +85,7 @@ footer.sp-foot{position:relative;z-index:4;border-top:1px solid var(--line);padd
   .sp-foot .wrap{gap:8px 16px}
   .sp-foot .foot-nav{gap:6px 16px;justify-content:center;width:100%}
   .sp-foot .rights{order:3;width:100%;text-align:center}
-  .sp-foot .foot-badge img{width:84px}
+  .sp-foot .foot-badge img{width:108px}
 }
 @media (prefers-reduced-motion:reduce){
   .sp-motes{display:none}
