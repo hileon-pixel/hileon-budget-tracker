@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Hileon blog</title>
+  <link>https://hileonapp.com/blog/</link>
+  <atom:link href="https://hileonapp.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Practical guides to budgeting, running a small business and planning big goals, from the team behind Hileon Budget Tracker.</description>
+  <language>en</language>
+  <lastBuildDate>Sun, 13 Dec 2026 18:00:00 GMT</lastBuildDate>
+  <image><url>https://hileonapp.com/favicon.png</url><title>Hileon blog</title><link>https://hileonapp.com/blog/</link></image>
+  <item>
+    <title>Your phone became your bank. Can it be your budget too?</title>
+    <link>https://hileonapp.com/blog/phone-banking-mobile-money-budget/</link>
+    <guid isPermaLink="true">https://hileonapp.com/blog/phone-banking-mobile-money-budget/</guid>
+    <pubDate>Sun, 13 Dec 2026 18:00:00 GMT</pubDate>
+    <category>Guides</category>
+    <description>The World Bank found that formal saving jumped 16 points in three years in developing economies, driven by mobile phones. Saving is the first step. Knowing where the rest goes is the next.</description>
+    <content:encoded><![CDATA[<p>Something big has happened to money in the last few years, and it happened on our phones. The World Bank&#x27;s Global Findex 2025 found that 40 percent of adults in low- and middle-income economies saved money in a financial account in 2024, a rise of 16 percentage points since 2021. Saving through mobile money alone doubled to 10 percent of adults.</p>
+<aside class="stat"><span class="st-num" data-to="40" data-pre="" data-unit="%">40%</span><span class="st-what">of adults in low- and middle-income economies saved in a financial account in 2024, up 16 points since 2021</span><span class="st-src">World Bank, Global Findex 2025</span></aside>
+<figure class="chart tone-steel"><figcaption class="ch-title">Adults saving in a financial account, low- and middle-income economies</figcaption><div class="ch-row"><span class="ch-label">Any account, 2021</span><span class="ch-track"><span class="ch-fill" style="--w:24.0%"></span></span><span class="ch-val" data-to="24" data-unit="%">24%</span></div><div class="ch-row"><span class="ch-label">Any account, 2024</span><span class="ch-track"><span class="ch-fill" style="--w:40.0%"></span></span><span class="ch-val" data-to="40" data-unit="%">40%</span></div><div class="ch-row"><span class="ch-label">Mobile money, 2021</span><span class="ch-track"><span class="ch-fill" style="--w:5.0%"></span></span><span class="ch-val" data-to="5" data-unit="%">5%</span></div><div class="ch-row"><span class="ch-label">Mobile money, 2024</span><span class="ch-track"><span class="ch-fill" style="--w:10.0%"></span></span><span class="ch-val" data-to="10" data-unit="%">10%</span></div><p class="ch-src">Source: World Bank, Global Findex 2025</p></figure>
+<p>Nearly 80 percent of adults worldwide now have a financial account, and 86 percent own a mobile phone. For many people, the phone is the bank, the wallet and the payment card at once.</p>
+<p>Yet a phone wallet tells you your balance. It does not tell you whether this month is going to plan.</p>
+<h2 id="a-balance-is-not-a-budget">A balance is not a budget</h2>
+<p>A wallet app shows what came in and what went out, in a long list. It does not tell you that food is running 20 percent over, that airtime and data are creeping up, or that you will be short in the last week of the month. A budget answers those questions before the money runs out.</p>
+<h2 id="step-1-give-your-money-categories">Step 1: Give your money categories</h2>
+<p>Take last month&#x27;s wallet history and sort it into a handful of categories: food, transport, housing and bills, airtime and data, family, health, personal spending and savings. Most people are surprised by at least one of them.</p>
+<h2 id="step-2-set-a-limit-for-each-one">Step 2: Set a limit for each one</h2>
+<p>Use last month&#x27;s real numbers as a starting point, then trim a little where you can. A limit you can keep is worth more than a strict one you abandon after a week.</p>
+<h2 id="step-3-record-as-you-pay-even-with-no-signal">Step 3: Record as you pay, even with no signal</h2>
+<p>The best time to record a payment is right after you make it, at the market, on the bus or at the shop. Those are often the places with the weakest connection. A budget app that needs the internet to save a record will leave gaps exactly where you spend most.</p>
+<blockquote class="tip"><p>Try your budget app in flight mode. If you can&#x27;t add an expense, you will miss expenses.</p></blockquote>
+<h2 id="step-4-use-more-than-one-currency-if-you-need-to">Step 4: Use more than one currency if you need to</h2>
+<p>Many people now earn, send and spend across borders: money from family abroad, online work paid in dollars, shopping in a neighbouring country. Record each payment in the currency you actually used, and convert when you compare.</p>
+<h2 id="step-5-make-saving-a-line-in-the-budget">Step 5: Make saving a line in the budget</h2>
+<p>The Findex numbers show people are saving more. Keep that going by treating savings as a category with its own target, paid first, rather than whatever is left at the end of the month.</p>
+
+<aside class="appbox"><span class="appbox-mark" aria-hidden="true"><svg viewBox="0 0 120 96" fill="none" aria-hidden="true"><path d="M40 14 L96 30 L88 52 L32 36 Z" fill="#3e92dc"/><path d="M30 20 L86 30 L80 50 L26 42 Z" fill="#5bb0ee"/><rect x="14" y="30" width="84" height="54" rx="14" fill="#1a2a3d"/><text x="44" y="64" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="15.5" letter-spacing="-0.3" fill="#ffffff">Hileon</text><rect x="74" y="46" width="34" height="24" rx="9" fill="#ffffff"/><path d="M91 64 V52 M85.5 57 L91 50.5 L96.5 57" stroke="#1a2a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p><strong>Try it in Hileon.</strong> Hileon runs fully offline, so you can record a payment the moment you make it, with or without signal. Set a limit for each spending category and watch live progress rings fill. It handles more than 150 currencies, fetches the latest exchange rates when you are online, and works in 14 languages.</p><a class="cta" href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>Get Hileon free</a></div></aside>
+<h2 id="the-short-version">The short version</h2>
+<p>Phones have made saving easier for hundreds of millions of people. The next step is a budget that lives on the same phone: categories, limits, records made on the spot, and savings paid first.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.worldbank.org/en/news/press-release/2025/07/16/mobile-phone-technology-powers-saving-surge-in-developing-economies" target="_blank" rel="noopener">World Bank press release, 16 July 2025: mobile phone technology powers saving surge in developing economies (Global Findex 2025)</a></li></ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>Owed money by your clients? How small businesses can get paid faster in 2027</title>
+    <link>https://hileonapp.com/blog/get-paid-faster-small-business-invoices/</link>
+    <guid isPermaLink="true">https://hileonapp.com/blog/get-paid-faster-small-business-invoices/</guid>
+    <pubDate>Sun, 13 Dec 2026 12:00:00 GMT</pubDate>
+    <category>Business</category>
+    <description>More small businesses are waiting on overdue invoices than a year ago, and many owners skip their own pay to cover the gap. The fastest-paid businesses do a few simple things differently.</description>
+    <content:encoded><![CDATA[<p>Late payment has become one of the biggest worries for small business owners. Intuit QuickBooks&#x27; 2026 late payments report found that 59 percent of small businesses have invoices more than 30 days overdue, up from 47 percent a year earlier. Businesses with unpaid invoices are owed $17,700 on average.</p>
+<aside class="stat"><span class="st-num" data-to="59" data-pre="" data-unit="%">59%</span><span class="st-what">of small businesses have invoices more than 30 days overdue, up from 47 percent a year earlier</span><span class="st-src">Intuit QuickBooks, 2026</span></aside>
+<p>The money arrives eventually, but the wait has a cost. In the same report, 26 percent of owners said they delayed their own salary because payments came in slowly, and 19 percent took on debt or used a credit card they otherwise would not have.</p>
+
+<p>The encouraging part is that the businesses with the fewest late payments are not bigger or better funded. They simply run their invoicing differently.</p>
+<h2 id="ask-for-payment-sooner">Ask for payment sooner</h2>
+<p>The report&#x27;s clearest finding: among businesses with no overdue invoices, 64 percent ask for payment straight away, compared with 34 percent of those that do have overdue invoices. Only 26 percent of businesses on immediate terms have overdue invoices, against 55 percent of those offering 30 days.</p>
+<figure class="chart tone-brass"><figcaption class="ch-title">Businesses with overdue invoices, by the payment terms they offer</figcaption><div class="ch-row"><span class="ch-label">Ask for payment immediately</span><span class="ch-track"><span class="ch-fill" style="--w:26.0%"></span></span><span class="ch-val" data-to="26" data-unit="%">26%</span></div><div class="ch-row"><span class="ch-label">Offer 30-day terms</span><span class="ch-track"><span class="ch-fill" style="--w:55.0%"></span></span><span class="ch-val" data-to="55" data-unit="%">55%</span></div><p class="ch-src">Source: Intuit QuickBooks, Small business late payments report 2026</p></figure>
+<p>If 30-day terms are normal in your trade, try 14. For new clients and small jobs, ask for payment on delivery, or a deposit before you start.</p>
+<h2 id="send-the-invoice-the-same-day">Send the invoice the same day</h2>
+<p>An invoice that goes out a week after the job is a week of waiting you added yourself. Send it the day the work is done, while the client is still pleased with it. Itemise it clearly, show tax separately, and include a reference so the client&#x27;s accounts team can match the payment quickly.</p>
+<h2 id="follow-up-on-a-schedule-not-a-feeling">Follow up on a schedule, not a feeling</h2>
+<p>Many owners wait until they feel awkward enough to chase. A fixed schedule takes the emotion out of it:</p>
+<ol><li>A friendly reminder three days before the due date.</li><li>A short note on the due date with the invoice attached again.</li><li>A phone call or message seven days after it is due.</li><li>A firm final notice at 30 days, stating what happens next.</li></ol>
+<blockquote class="tip"><p>Chasing a payment is not rude. It is part of running a business, and most clients pay faster once they know you track every invoice.</p></blockquote>
+<h2 id="know-who-owes-you-at-a-glance">Know who owes you, at a glance</h2>
+<p>You cannot follow up on what you cannot see. Keep one list of every unpaid invoice, with its amount and due date, and mark each one paid the moment the money lands. Once a week, look at the list and act on anything overdue.</p>
+<h2 id="pay-yourself-first-on-purpose">Pay yourself first, on purpose</h2>
+<p>If late payments keep pushing your own salary back, keep a small cash buffer in the business, even one month of your pay. Build it from the jobs that pay promptly, so a slow client doesn&#x27;t decide when you get paid.</p>
+<aside class="appbox"><span class="appbox-mark" aria-hidden="true"><svg viewBox="0 0 120 96" fill="none" aria-hidden="true"><path d="M40 14 L96 30 L88 52 L32 36 Z" fill="#3e92dc"/><path d="M30 20 L86 30 L80 50 L26 42 Z" fill="#5bb0ee"/><rect x="14" y="30" width="84" height="54" rx="14" fill="#1a2a3d"/><text x="44" y="64" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="15.5" letter-spacing="-0.3" fill="#ffffff">Hileon</text><rect x="74" y="46" width="34" height="24" rx="9" fill="#ffffff"/><path d="M91 64 V52 M85.5 57 L91 50.5 L96.5 57" stroke="#1a2a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p><strong>Try it in Hileon.</strong> In Business mode you can create itemised invoices with tax lines and references, preview and print them, and mark them paid as money comes in, so you always know who still owes you. Your live profit and loss view shows what the business really earned, and it all works offline on your phone.</p><a class="cta" href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>Get Hileon free</a></div></aside>
+<h2 id="the-short-version">The short version</h2>
+<p>Shorter terms, same-day invoices, a fixed follow-up schedule and one clear list of who owes you. None of it costs money, and together they are what separates the fastest-paid businesses from the rest.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://quickbooks.intuit.com/r/small-business-data/small-business-late-payments-report-2026/" target="_blank" rel="noopener">Intuit QuickBooks, Small business late payments report 2026</a></li></ul>]]></content:encoded>
+  </item>
+  <item>
+    <title>Pay later, pay attention: how to keep every instalment in your budget</title>
+    <link>https://hileonapp.com/blog/buy-now-pay-later-instalments-budget/</link>
+    <guid isPermaLink="true">https://hileonapp.com/blog/buy-now-pay-later-instalments-budget/</guid>
+    <pubDate>Sun, 13 Dec 2026 06:00:00 GMT</pubDate>
+    <category>Personal</category>
+    <description>Shoppers put a record amount on pay-later plans this season, and many are still paying for last year&#x27;s gifts. The risk is not one plan. It is five small ones nobody adds up.</description>
+    <content:encoded><![CDATA[<p>This holiday season, buy now, pay later broke another record. Adobe Analytics, reported by Fortune on 10 December, counted $1.1 billion of pay-later spending on Cyber Monday alone in the United States, up 6 percent on last year. The same pattern is spreading wherever pay-later buttons sit beside the checkout, from fashion sites to phone shops.</p>
+<p>On its own, one plan is easy to manage. Four small payments, no interest, done. The trouble starts when there are several.</p>
+<h2 id="the-problem-is-the-total-not-the-plan">The problem is the total, not the plan</h2>
+<p>Credit Karma&#x27;s latest consumer report found that the average pay-later borrower among its members had 4.72 open loans in the third quarter of 2026, up from 4.21 at the start of the year. A survey by Compare.com in October found that 58 percent of borrowers were still paying off last year&#x27;s holiday shopping, and that 59 percent of pay-later users had missed a payment at least once.</p>
+<p>Researchers quoted by Fortune point to the same habit: people track each plan on its own, in its own app, and never add up what they owe in total. Each instalment looks small. Together they can take a large bite out of a month.</p>
+<aside class="stat"><span class="st-num" data-to="4.72" data-pre="" data-unit="">4.72</span><span class="st-what">open pay-later loans per borrower in the third quarter of 2026, up from 4.21 at the start of the year</span><span class="st-src">Credit Karma, reported by Fortune</span></aside>
+<figure class="chart tone-jade"><figcaption class="ch-title">How pay-later borrowers are doing</figcaption><div class="ch-row"><span class="ch-label">Still paying for last year&#x27;s holiday shopping</span><span class="ch-track"><span class="ch-fill" style="--w:58.0%"></span></span><span class="ch-val" data-to="58" data-unit="%">58%</span></div><div class="ch-row"><span class="ch-label">Have missed a pay-later payment at least once</span><span class="ch-track"><span class="ch-fill" style="--w:59.0%"></span></span><span class="ch-val" data-to="59" data-unit="%">59%</span></div><div class="ch-row"><span class="ch-label">Plan to use pay-later this season</span><span class="ch-track"><span class="ch-fill" style="--w:64.0%"></span></span><span class="ch-val" data-to="64" data-unit="%">64%</span></div><p class="ch-src">Source: Compare.com holiday finance survey, October 2026</p></figure>
+<blockquote class="tip"><p>If you can&#x27;t say, without checking, how much you owe across every pay-later plan this month, that is the first thing to fix.</p></blockquote>
+<h2 id="step-1-write-every-plan-down-in-one-place">Step 1: Write every plan down in one place</h2>
+<p>Open each pay-later app and list every active plan: what you bought, the amount of each instalment, and the dates left. Put them all in one list. This is often the moment people realise they have more plans than they thought.</p>
+<h2 id="step-2-count-instalments-where-the-money-really-goes">Step 2: Count instalments where the money really goes</h2>
+<p>A pay-later instalment is spending. Count it against the category it belongs to. A jacket paid in four parts is clothing spending in each of those four months, not a one-off in the month you bought it.</p>
+<p>When you plan next month&#x27;s budget, take your instalments off the top first. What is left is what you really have to spend.</p>
+<h2 id="step-3-set-a-ceiling-for-pay-later">Step 3: Set a ceiling for pay-later</h2>
+<p>Decide on a maximum share of your monthly income that can go to instalments, and keep to it. Many people find that one plan at a time is the simplest rule of all. If a new plan would push you over the ceiling, wait until an old one ends.</p>
+
+<h2 id="step-4-line-up-the-dates">Step 4: Line up the dates</h2>
+<p>Missed payments usually happen when an instalment falls just before payday. Check each due date against when your money arrives. If a date falls in the gap, set a reminder a few days ahead, or ask the provider whether you can move it.</p>
+<h2 id="step-5-look-one-year-ahead">Step 5: Look one year ahead</h2>
+<p>Before you start a new plan, look forward, not just at this month. Will the instalments overlap with rent going up, school fees, or a big bill in March? A simple forecast for the next few months shows the squeeze before it arrives.</p>
+<aside class="appbox"><span class="appbox-mark" aria-hidden="true"><svg viewBox="0 0 120 96" fill="none" aria-hidden="true"><path d="M40 14 L96 30 L88 52 L32 36 Z" fill="#3e92dc"/><path d="M30 20 L86 30 L80 50 L26 42 Z" fill="#5bb0ee"/><rect x="14" y="30" width="84" height="54" rx="14" fill="#1a2a3d"/><text x="44" y="64" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="15.5" letter-spacing="-0.3" fill="#ffffff">Hileon</text><rect x="74" y="46" width="34" height="24" rx="9" fill="#ffffff"/><path d="M91 64 V52 M85.5 57 L91 50.5 L96.5 57" stroke="#1a2a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p><strong>Try it in Hileon.</strong> Record each instalment as spending in the right category, and Hileon&#x27;s per-category limits and live progress rings show how much room is really left this month. Personal mode&#x27;s 12-month projection helps you see whether a new plan fits before you agree to it. Everything stays on your phone, and it works offline.</p><a class="cta" href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>Get Hileon free</a></div></aside>
+<h2 id="the-short-version">The short version</h2>
+<p>Pay-later is not the enemy. Not knowing your total is. Keep every plan in one list, count each instalment as spending, set a ceiling, and check the dates against payday.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://fortune.com/2026/12/10/buy-now-pay-later-cyber-monday-record-bnpl-spending/" target="_blank" rel="noopener">Fortune, 10 December 2026: record buy now, pay later spending on Cyber Monday, with Adobe Analytics and Credit Karma figures</a></li><li><a href="https://www.compare.com/savings/research/holiday-finance-survey-2026" target="_blank" rel="noopener">Compare.com holiday finance survey 2026, 1,500 borrowers, October 2026</a></li></ul>]]></content:encoded>
+  </item>
+</channel>
+</rss>

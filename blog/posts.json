@@ -1,0 +1,44 @@
+[
+ {
+  "slug": "phone-banking-mobile-money-budget",
+  "url": "/blog/phone-banking-mobile-money-budget/",
+  "title": "Your phone became your bank. Can it be your budget too?",
+  "excerpt": "The World Bank found that formal saving jumped 16 points in three years in developing economies, driven by mobile phones. Saving is the first step. Knowing where the rest goes is the next.",
+  "category": "Guides",
+  "tone": "steel",
+  "date": "13 December 2026",
+  "iso": "2026-12-13T18:00:00Z",
+  "mins": 3,
+  "img": "/img/blog/phone-banking-mobile-money-budget-720.webp",
+  "srcset": "/img/blog/phone-banking-mobile-money-budget-720.webp 720w, /img/blog/phone-banking-mobile-money-budget-960.webp 960w, /img/blog/phone-banking-mobile-money-budget-1600.webp 1600w",
+  "alt": "A phone lies on a mossy stone in a misty valley, its screen a still pool with gold coins, and mist rising into a row of growing gold bars"
+ },
+ {
+  "slug": "get-paid-faster-small-business-invoices",
+  "url": "/blog/get-paid-faster-small-business-invoices/",
+  "title": "Owed money by your clients? How small businesses can get paid faster in 2027",
+  "excerpt": "More small businesses are waiting on overdue invoices than a year ago, and many owners skip their own pay to cover the gap. The fastest-paid businesses do a few simple things differently.",
+  "category": "Business",
+  "tone": "brass",
+  "date": "13 December 2026",
+  "iso": "2026-12-13T12:00:00Z",
+  "mins": 3,
+  "img": "/img/blog/get-paid-faster-small-business-invoices-720.webp",
+  "srcset": "/img/blog/get-paid-faster-small-business-invoices-720.webp 720w, /img/blog/get-paid-faster-small-business-invoices-960.webp 960w, /img/blog/get-paid-faster-small-business-invoices-1600.webp 1600w",
+  "alt": "Paper boats folded from invoices float down a blue stream under a gold sky, one sailing upstream toward a brass cash box"
+ },
+ {
+  "slug": "buy-now-pay-later-instalments-budget",
+  "url": "/blog/buy-now-pay-later-instalments-budget/",
+  "title": "Pay later, pay attention: how to keep every instalment in your budget",
+  "excerpt": "Shoppers put a record amount on pay-later plans this season, and many are still paying for last year's gifts. The risk is not one plan. It is five small ones nobody adds up.",
+  "category": "Personal",
+  "tone": "jade",
+  "date": "13 December 2026",
+  "iso": "2026-12-13T06:00:00Z",
+  "mins": 4,
+  "img": "/img/blog/buy-now-pay-later-instalments-budget-720.webp",
+  "srcset": "/img/blog/buy-now-pay-later-instalments-budget-720.webp 720w, /img/blog/buy-now-pay-later-instalments-budget-960.webp 960w, /img/blog/buy-now-pay-later-instalments-budget-1600.webp 1600w",
+  "alt": "Five paper shopping bags in a row on a stone ledge against gold leaf, casting one shared shadow shaped like a single heavy bag"
+ }
+]
