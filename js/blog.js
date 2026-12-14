@@ -103,6 +103,16 @@
       if (wrap.children.length !== 12) { wrap.innerHTML = ''; for (var i = 0; i < 12; i++) wrap.appendChild(doc.createElement('i')); }
       $$('i', wrap).forEach(function (el, i) { el.style.height = Math.max(4, (start + m * (i + 1)) / top * 100) + '%'; });
       out.innerHTML = 'Saving <strong>' + money(m) + '</strong> a month takes you to <strong>' + money(end) + '</strong> in a year, and ' + money(start + m * 24) + ' in two years.';
+    },
+    transfer: function (box) {
+      var amt = val(box, 'amount'), times = val(box, 'times'), pct = val(box, 'pct');
+      var sent = amt * times, cost = sent * pct / 100, at46 = sent * 4.6 / 100, b = $('[data-bar]', box), out = $('[data-out]', box);
+      b.style.width = Math.min(100, pct / 12 * 100) + '%';
+      b.classList.toggle('over', pct > 4.6);
+      out.classList.toggle('warn', pct > 4.6);
+      if (!sent) { out.textContent = 'Type what you send to see the yearly cost.'; return; }
+      out.innerHTML = 'Sending ' + money(sent) + ' a year costs about <strong>' + money(cost) + '</strong> in fees and exchange rate gaps.' +
+        (pct > 4.6 ? ' At the 4.6% average for digital transfers it would be ' + money(at46) + ', so <strong>' + money(cost - at46) + '</strong> more would reach your family.' : ' That is at or below the 4.6% average for digital transfers.');
     }
   };
   $$('.calc[data-calc]').forEach(function (box) {
