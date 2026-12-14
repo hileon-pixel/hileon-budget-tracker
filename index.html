@@ -774,6 +774,26 @@ footer{position:relative;z-index:5;border-top:1px solid var(--line);padding:50px
   @keyframes pineSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-1.1deg)}}
 }
 @media (orientation:portrait){ .hero-mist.m1{top:50%} .hero-mist.m2{top:72%} }
+/* Step 40: painted side branches, wide computer screens only */
+.br{display:none}
+@media (min-width:1440px){
+  .br{display:block;position:absolute;z-index:-1;pointer-events:none;--brw:clamp(180px,calc((100vw - 1160px) / 2 + 24px),460px);width:var(--brw)}
+  .br img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(42,33,23,.12))}
+  .br-l{left:calc(50% - 50vw);top:6%}
+  .br-r{right:calc(50% - 50vw);top:40%}
+  .br-l img{transform-origin:0% 40%}
+  .br-r img{transform-origin:100% 40%}
+  .br-willow.br-l{top:2%}
+  .br-willow.br-r,.br-bamboo.br-r{top:30%}
+  .download .br-l{top:-2%}
+  .download .br-r{top:26%}
+}
+@media (min-width:1440px) and (prefers-reduced-motion:no-preference){
+  .br img{animation:brSway 11s ease-in-out infinite}
+  .br-r img{animation-duration:13s;animation-delay:-4s}
+  .br-maple img,.br-willow img{animation-delay:-7s}
+  @keyframes brSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-.8deg)}}
+}
 @media (max-width:1023px){ .pine-wrap{width:44vw;bottom:-40px;right:-4vw} }
 @media (max-width:639px){ .pine-wrap{width:62vw;bottom:-28px;right:-8vw} .hero-mist{--mh:clamp(90px,28vw,160px)} .hero-mist.m2{--mh:clamp(70px,20vw,120px)} }
 
@@ -1368,6 +1388,8 @@ footer{padding:12px 0}
 
 <!-- ░░ HILEON AI ░░ -->
 <section class="ai" id="ai">
+  <div class="br br-l br-plum" aria-hidden="true"><img src="img/branches/plum-left-480.webp" srcset="img/branches/plum-left-480.webp 480w, img/branches/plum-left-840.webp 840w" sizes="(min-width:1440px) 30vw, 1px" width="840" height="860" alt="" loading="lazy" decoding="async"/></div>
+  <div class="br br-r br-plum" aria-hidden="true"><img src="img/branches/plum-right-480.webp" srcset="img/branches/plum-right-480.webp 480w, img/branches/plum-right-840.webp 840w" sizes="(min-width:1440px) 30vw, 1px" width="840" height="637" alt="" loading="lazy" decoding="async"/></div>
   <div class="wrap">
     <div class="ai-grid">
       <div>
@@ -1428,6 +1450,8 @@ footer{padding:12px 0}
 
 <!-- ░░ FEATURES ░░ -->
 <section class="features" id="features">
+  <div class="br br-l br-maple" aria-hidden="true"><img src="img/branches/maple-left-480.webp" srcset="img/branches/maple-left-480.webp 480w, img/branches/maple-left-840.webp 840w" sizes="(min-width:1440px) 30vw, 1px" width="840" height="892" alt="" loading="lazy" decoding="async"/></div>
+  <div class="br br-r br-maple" aria-hidden="true"><img src="img/branches/maple-right-480.webp" srcset="img/branches/maple-right-480.webp 480w, img/branches/maple-right-840.webp 840w" sizes="(min-width:1440px) 30vw, 1px" width="840" height="646" alt="" loading="lazy" decoding="async"/></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow" data-r><span class="dot"></span>Everything you need</div>
@@ -1476,6 +1500,8 @@ footer{padding:12px 0}
 
 <!-- ░░ MODES ░░ -->
 <section class="modes" id="modes">
+  <div class="br br-l br-bamboo" aria-hidden="true"><img src="img/branches/bamboo-left-480.webp" srcset="img/branches/bamboo-left-480.webp 480w, img/branches/bamboo-left-840.webp 840w" sizes="(min-width:1440px) 30vw, 1px" width="840" height="996" alt="" loading="lazy" decoding="async"/></div>
+  <div class="br br-r br-bamboo" aria-hidden="true"><img src="img/branches/bamboo-right-480.webp" srcset="img/branches/bamboo-right-480.webp 480w, img/branches/bamboo-right-840.webp 840w" sizes="(min-width:1440px) 30vw, 1px" width="840" height="1180" alt="" loading="lazy" decoding="async"/></div>
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow" data-r><span class="dot"></span>One app, three modes</div>
@@ -1536,6 +1562,8 @@ footer{padding:12px 0}
 
 <!-- ░░ LANGUAGES ░░ -->
 <section class="languages" id="languages">
+  <div class="br br-l br-willow" aria-hidden="true"><img src="img/branches/willow-left-480.webp" srcset="img/branches/willow-left-480.webp 480w, img/branches/willow-left-840.webp 840w" sizes="(min-width:1440px) 30vw, 1px" width="840" height="1004" alt="" loading="lazy" decoding="async"/></div>
+  <div class="br br-r br-willow" aria-hidden="true"><img src="img/branches/willow-right-480.webp" srcset="img/branches/willow-right-480.webp 480w, img/branches/willow-right-840.webp 840w" sizes="(min-width:1440px) 30vw, 1px" width="840" height="948" alt="" loading="lazy" decoding="async"/></div>
   <div class="wrap">
     <div class="sec-head" style="text-align:center">
       <div class="eyebrow" data-r style="margin-left:auto;margin-right:auto"><span class="dot"></span>Speaks your language</div>
@@ -1612,6 +1640,8 @@ footer{padding:12px 0}
 
 <!-- ░░ DOWNLOAD ░░ -->
 <section class="download wrap" id="download">
+  <div class="br br-l br-cherry" aria-hidden="true"><img src="img/branches/cherry-left-480.webp" srcset="img/branches/cherry-left-480.webp 480w, img/branches/cherry-left-840.webp 840w" sizes="(min-width:1440px) 30vw, 1px" width="840" height="578" alt="" loading="lazy" decoding="async"/></div>
+  <div class="br br-r br-cherry" aria-hidden="true"><img src="img/branches/cherry-right-480.webp" srcset="img/branches/cherry-right-480.webp 480w, img/branches/cherry-right-840.webp 840w" sizes="(min-width:1440px) 30vw, 1px" width="840" height="704" alt="" loading="lazy" decoding="async"/></div>
   <div class="terminal finale" id="finale">
     <figure class="fin-art">
       <img class="fin-lake" src="img/finale/lake-1600.webp" srcset="img/finale/lake-960.webp 960w, img/finale/lake-1600.webp 1600w, img/finale/lake-2560.webp 2560w" sizes="(max-width:1023px) 100vw, 1240px" width="2560" height="1440" alt="A jade crane gliding home over a still lake at dusk" loading="lazy" decoding="async"/>
@@ -1932,6 +1962,13 @@ footer{padding:12px 0}
     gsap.to('.hero-mist.m2',{yPercent:30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     gsap.to('.pine-wrap',{y:-140,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:0.4}});
     gsap.to('.crane-wrap',{yPercent:-55,xPercent:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:0.6}});
+    // step 40: side branches drift in from the screen edge, then float gently with the scroll (wide screens only)
+    gsap.matchMedia().add('(min-width:1440px)',function(){
+      document.querySelectorAll('.br').forEach(function(b){ var sec=b.closest('section'), d=b.classList.contains('br-l')?-1:1;
+        gsap.fromTo(b,{opacity:0,x:80*d},{opacity:1,x:0,duration:1.8,ease:'power2.out',scrollTrigger:{trigger:sec,start:'top 72%',once:true}});
+        gsap.fromTo(b,{y:50},{y:-70,ease:'none',scrollTrigger:{trigger:sec,start:'top bottom',end:'bottom top',scrub:0.5}});
+      });
+    });
     // text flows in: headings word by word inside masked lines, paragraphs line by line
     var soft=matchMedia('(max-width:639px)').matches;
     function flowHead(el,trig,delay){
