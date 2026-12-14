@@ -730,6 +730,8 @@ footer{position:relative;z-index:5;border-top:1px solid var(--line);padding:50px
 
 /* ░░ STEP 3: HERO SKY + CRANE ░░ */
 .hero{isolation:isolate}
+/* Step 39: keep pieces that sit past the right edge (crane, pine, chips) from letting phones slide sideways */
+@media (max-width:1023px){main.hero,body>section,body>footer{overflow-x:clip}}
 .hero-sky{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;overflow:hidden;pointer-events:none;
   background:#D6BC80 url("data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASogABIAPu1mqk2ppaQiMAgBMB2JYgCxH1XDTpYwLRwP2FToZndAAP5S9NC05bckbMIqn1v5tr6HycmsXVHI25LhJfuE2j1D8skmrC2NSeb3oTkevPMA/euIR3r8WQW32FGrcInyQCAAnFAA") center top/cover no-repeat}
 .hero-sky picture{display:block;width:100%;height:100%}
