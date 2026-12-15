@@ -113,6 +113,19 @@
       if (!sent) { out.textContent = 'Type what you send to see the yearly cost.'; return; }
       out.innerHTML = 'Sending ' + money(sent) + ' a year costs about <strong>' + money(cost) + '</strong> in fees and exchange rate gaps.' +
         (pct > 4.6 ? ' At the 4.6% average for digital transfers it would be ' + money(at46) + ', so <strong>' + money(cost - at46) + '</strong> more would reach your family.' : ' That is at or below the 4.6% average for digital transfers.');
+    },
+    sidehustle: function (box) {
+      var inc = val(box, 'income'), costs = val(box, 'costs'), hrs = val(box, 'hours'), tax = val(box, 'tax');
+      var profit = inc - costs, keep = profit > 0 ? profit * (1 - tax / 100) : profit, monthHrs = hrs * 52 / 12;
+      var b = $('[data-bar]', box), out = $('[data-out]', box);
+      b.style.width = (inc > 0 ? Math.max(0, Math.min(100, keep / inc * 100)) : 0) + '%';
+      b.classList.toggle('over', keep <= 0);
+      out.classList.toggle('warn', keep <= 0);
+      if (!inc) { out.textContent = 'Type what came in this month to see what is really yours.'; return; }
+      if (keep <= 0) { out.innerHTML = 'Your costs are higher than what came in, so this month the side hustle <strong>lost ' + money(-keep) + '</strong>. Check your prices and your biggest costs.'; return; }
+      out.innerHTML = 'About <strong>' + money(keep) + '</strong> a month is really yours after costs and tax' +
+        (monthHrs ? ', or <strong>' + money(keep / monthHrs) + '</strong> for each hour you put in.' : '.') +
+        ' Costs and tax take ' + fmt((inc - keep) / inc * 100, 0) + '% of what comes in.';
     }
   };
   $$('.calc[data-calc]').forEach(function (box) {
