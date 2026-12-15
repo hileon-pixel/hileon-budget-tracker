@@ -798,7 +798,7 @@ footer{position:relative;z-index:5;border-top:1px solid var(--line);padding:50px
   @keyframes brSway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-.8deg)}}
 }
 @media (max-width:1023px){ .pine-wrap{width:44vw;bottom:-40px;right:-4vw} }
-@media (max-width:639px){ .pine-wrap{width:62vw;bottom:-28px;right:-8vw} .hero-mist{--mh:clamp(90px,28vw,160px)} .hero-mist.m2{--mh:clamp(70px,20vw,120px)} }
+@media (max-width:639px){ .pine-wrap{display:none} .hero-mist{--mh:clamp(90px,28vw,160px)} .hero-mist.m2{--mh:clamp(70px,20vw,120px)} }
 
 /* STEP 4: MOTION SYSTEM */
 :root{--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-in:cubic-bezier(0.7,0,0.84,0);--dur-fast:.25s;--dur-base:.6s;--dur-slow:1.2s}
@@ -1295,7 +1295,7 @@ footer{padding:12px 0}
   <div class="hero-mist m1" aria-hidden="true"></div>
   <div class="hero-mist m2" aria-hidden="true"></div>
   <div class="pine-wrap" aria-hidden="true">
-    <img class="pine" src="img/hero/pine-960.webp" srcset="img/hero/pine-560.webp 560w, img/hero/pine-960.webp 960w" sizes="(max-width:639px) 62vw, (max-width:1023px) 44vw, 32vw" width="960" height="861" alt="" fetchpriority="low" decoding="async"/>
+    <img class="pine" src="img/hero/pine-960.webp" srcset="img/hero/pine-560.webp 560w, img/hero/pine-960.webp 960w" sizes="(max-width:639px) 62vw, (max-width:1023px) 44vw, 32vw" width="960" height="861" alt="" loading="lazy" fetchpriority="low" decoding="async"/>
   </div>
   <div class="hero-text">
     <div class="eyebrow"><span class="dot"></span>Offline-first · Budget · Invoice · Projects</div>
