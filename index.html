@@ -1852,7 +1852,7 @@ footer{padding:12px 0}
       .from('.pill',{opacity:0,y:14,duration:0.5,stagger:0.06},'-=0.4')
       .from('.phone',{opacity:0,y:40,rotationY:-26,rotationX:12,duration:1.1},'-=0.9')
       .from('.chip',{opacity:0,scale:0.7,y:16,duration:0.6,stagger:0.12},'-=0.5')
-      .from('.pine-wrap',{opacity:0,x:60,duration:1.6,ease:'power2.out'},0.2)
+      .from('.pine-wrap',matchMedia('(min-width:1024px)').matches?{x:function(i,el){ return el.offsetWidth*1.15; },duration:1.8,ease:'power2.out'}:{opacity:0,x:60,duration:1.6,ease:'power2.out'},0.2)
       .from('.crane-in',{opacity:0,x:-90,y:40,rotation:-4,duration:1.8,ease:'power2.out'},0.35)
       .add(heroMetrics,'-=0.9')
       .from('.cue',{opacity:0,duration:0.6},'-=0.3');
@@ -1903,6 +1903,15 @@ footer{padding:12px 0}
         snap:{snapTo:function(p){ var d=tl.duration(), best=times[0]/d; times.forEach(function(t){ if(Math.abs(t/d-p)<Math.abs(best-p))best=t/d; }); return best; },duration:{min:0.25,max:0.7},delay:0.08,ease:'power2.inOut'},
         onUpdate:function(){ var t=tl.time(), bi=0; times.forEach(function(x,i){ if(Math.abs(x-t)<Math.abs(times[bi]-t))bi=i; }); setActive(bi); }});
       setActive(0);
+      // step 48: wide screens, the bamboo branches draw out as the chapter arrives, stay while Personal and Business play,
+      // and draw back off screen once Project starts, finishing just after the chapter lets go
+      var brs=matchMedia('(min-width:1440px)').matches?$$('.br',mx):[];
+      brs.forEach(function(b){ var d=b.classList.contains('br-l')?-1:1;
+        gsap.fromTo(b,{xPercent:112*d},{xPercent:0,ease:'power2.out',scrollTrigger:{trigger:mx,start:'top bottom',end:'top top',scrub:0.6,invalidateOnRefresh:true}});
+        gsap.fromTo(b,{xPercent:0},{xPercent:112*d,ease:'power2.in',immediateRender:false,scrollTrigger:{
+          start:function(){ return st?st.start+(st.end-st.start)*(times[n-1]/tl.duration()):0; },
+          end:function(){ return st?st.end+innerHeight*0.5:0; },scrub:0.6,invalidateOnRefresh:true,refreshPriority:-1}});
+      });
       return function(){ mx.classList.remove('is-pinned'); st=null; tl=null; items.forEach(function(it){ it.style.zIndex=''; it.removeAttribute('aria-hidden'); }); cur=-1; };
     });
     mm.add('(max-width:639px), (max-height:559px)',function(){
@@ -1964,12 +1973,18 @@ footer{padding:12px 0}
     gsap.to('.hero-mist.m1',{yPercent:60,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     gsap.to('.hero-mist.m2',{yPercent:30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     gsap.to('.pine-wrap',{y:-140,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:0.4}});
+    // step 48: on computers the pine branch draws back off screen past the right edge as you scroll away, and out again as you scroll back up
+    gsap.matchMedia().add('(min-width:1024px)',function(){
+      gsap.fromTo('.pine-wrap',{xPercent:0},{xPercent:115,ease:'power2.in',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:0.6}});
+    });
     gsap.to('.crane-wrap',{yPercent:-55,xPercent:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:0.6}});
     }
     // step 47: side branches draw out from beyond the screen edge as they come into view, and draw back off screen as you scroll away, tied to the scroll both ways (wide screens only)
     gsap.matchMedia().add('(min-width:1440px)',function(){
       document.querySelectorAll('.br').forEach(function(b){ var d=b.classList.contains('br-l')?-1:1;
-        gsap.timeline({scrollTrigger:{trigger:b,start:'top bottom',end:'bottom top',scrub:0.6,invalidateOnRefresh:true}})
+        if(b.closest('#mx')&&matchMedia('(min-height:560px)').matches)return; // the modes chapter moves its own branches
+        // refreshPriority -1: measured after the modes chapter adds its pinned scroll, so lower branches keep their real place
+        gsap.timeline({scrollTrigger:{trigger:b,start:'top bottom',end:'bottom top',scrub:0.6,invalidateOnRefresh:true,refreshPriority:-1}})
           .fromTo(b,{xPercent:112*d},{xPercent:0,ease:'power2.out',duration:0.38},0)
           .to(b,{xPercent:112*d,ease:'power2.in',duration:0.34},0.66)
           .fromTo(b,{y:50},{y:-70,ease:'none',duration:1},0);
