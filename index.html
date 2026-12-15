@@ -1194,6 +1194,10 @@ footer{padding:12px 0}
   nav.scrolled{background:rgba(246,239,228,.97)}
   .scene-bg{bottom:auto;height:100vh;height:100lvh}
   .sb,.sb-in{will-change:auto}
+  /* step 43: lighter phone scrolling. The faint grain, grid and vignette sheets sat over the whole screen and were
+     redrawn while scrolling; on small screens they are barely visible, so they go. */
+  .grain,.grid,.vignette{display:none}
+  .sw{will-change:auto}
   .lang,.lang:hover,.lang.on{transform:none;transition:background-color .25s ease,color .25s ease,border-color .25s ease}
   .lang.on{box-shadow:none;text-shadow:none}
   .languages .lang-head{text-shadow:none}
@@ -1767,7 +1771,7 @@ footer{padding:12px 0}
 
   /* Lenis */
   var lenis=null;
-  if(fancy&&typeof Lenis!=='undefined'){
+  if(fancy&&!coarse&&typeof Lenis!=='undefined'){
     try{ lenis=new Lenis({lerp:0.1,smoothWheel:true,wheelMultiplier:1,autoRaf:false});
       if(hasGSAP&&hasST){ lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(function(t){lenis.raf(t*1000);}); gsap.ticker.lagSmoothing(0); }
       else { var raf=function(t){lenis.raf(t);requestAnimationFrame(raf);}; requestAnimationFrame(raf); }
@@ -1784,20 +1788,11 @@ footer{padding:12px 0}
     if(y>lastY&&y>260){ nav.classList.add('hide'); } else { nav.classList.remove('hide'); }
     lastY=y;
     if(cue) cue.style.opacity = y>80?'0':'1';
-    if(ambient){ var po; for(var i=0;i<pars.length;i++){ po=-y*pars[i].rate*0.045; if(po<-70)po=-70; if(po>70)po=70; pars[i].el.style.transform='translateY('+po+'px)'; } }
+    if(ambient&&!calm){ var po; for(var i=0;i<pars.length;i++){ po=-y*pars[i].rate*0.045; if(po<-70)po=-70; if(po>70)po=70; pars[i].el.style.transform='translateY('+po+'px)'; } }
   }
   if(lenis){ lenis.on('scroll',function(e){onScroll(e.scroll);}); }
   else { window.addEventListener('scroll',function(){onScroll(window.scrollY);},{passive:true}); }
 
-  /* device tilt -> bg shift (mobile) */
-  if(ambient&&coarse&&window.DeviceOrientationEvent){
-    window.addEventListener('deviceorientation',function(e){
-      var g=Math.max(-1,Math.min(1,(e.gamma||0)/35)), b=Math.max(-1,Math.min(1,((e.beta||0)-45)/45));
-      var a1=$('.a1'),a2=$('.a2'); 
-      if(a1)a1.style.marginLeft=(g*16)+'px'; if(a1)a1.style.marginTop=(b*12)+'px';
-      if(a2)a2.style.marginLeft=(-g*14)+'px';
-    },true);
-  }
 
   /* cursor: normal system pointer, with a light ring that sits right on it */
   var spot=(ambient&&!coarse)?$('#spotlight'):null, ring=pointerFX?$('#cRing'):null;
@@ -1909,7 +1904,8 @@ footer{padding:12px 0}
       items.forEach(function(it){
         var sc=$('.mx-scene',it), img=$('img',it), cp=$('.mode',it);
         if(!calm)gsap.fromTo(sc,{clipPath:'inset(14% 7% 14% 7% round 22px)'},{clipPath:'inset(0% 0% 0% 0% round 22px)',ease:'none',scrollTrigger:{trigger:sc,start:'top 94%',end:'top 50%',scrub:0.5}});
-        gsap.fromTo(img,{scale:1.2,yPercent:-4},{scale:1.02,yPercent:4,ease:'none',scrollTrigger:{trigger:sc,start:'top bottom',end:'bottom top',scrub:true}});
+        if(!calm)gsap.fromTo(img,{scale:1.2,yPercent:-4},{scale:1.02,yPercent:4,ease:'none',scrollTrigger:{trigger:sc,start:'top bottom',end:'bottom top',scrub:true}});
+        else gsap.from(img,{scale:1.12,duration:1.4,ease:M.ease,scrollTrigger:{trigger:sc,start:'top 88%',once:true}});
         gsap.from(cp.children,{autoAlpha:0,y:24,stagger:M.stagger,duration:M.base*1.4,ease:M.ease,scrollTrigger:{trigger:cp,start:'top 90%',once:true}});
       });
     });
@@ -1923,7 +1919,7 @@ footer{padding:12px 0}
     var layers=[['ai','#ai'],['features','#features'],['modes','#modes'],['languages','#languages'],['final','#reviews']].map(function(p){
       return {el:$('.sb[data-for="'+p[0]+'"]',bg),sec:$(p[1])}; }).filter(function(L){ return L.el&&L.sec; });
     if(!layers.length)return;
-    if(fancy&&hasST){
+    if(fancy&&hasST&&!calm){
       layers.forEach(function(L){
         gsap.fromTo(L.el,{opacity:0},{opacity:1,ease:'none',scrollTrigger:{trigger:L.sec,start:'top 92%',end:'top 20%',scrub:0.6}});
         if(!calm)gsap.fromTo($('.sb-in',L.el),{scale:1.1,yPercent:-1.5},{scale:1,yPercent:1.5,ease:'none',scrollTrigger:{trigger:L.sec,start:'top bottom',end:'bottom top',scrub:0.8}});
@@ -1958,11 +1954,13 @@ footer{padding:12px 0}
   function reveals(){
     if(!fancy||!hasST){ sceneBg(); return; }
     // hero sky drifts slower than the page; crane lifts away
+    if(!calm){
     gsap.fromTo('.hero-sky img',{yPercent:-6},{yPercent:2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     gsap.to('.hero-mist.m1',{yPercent:60,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     gsap.to('.hero-mist.m2',{yPercent:30,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     gsap.to('.pine-wrap',{y:-140,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:0.4}});
     gsap.to('.crane-wrap',{yPercent:-55,xPercent:18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:0.6}});
+    }
     // step 40: side branches drift in from the screen edge, then float gently with the scroll (wide screens only)
     gsap.matchMedia().add('(min-width:1440px)',function(){
       document.querySelectorAll('.br').forEach(function(b){ var sec=b.closest('section'), d=b.classList.contains('br-l')?-1:1;
@@ -2019,18 +2017,19 @@ footer{padding:12px 0}
       ltl.from('.l-stone',{y:26,opacity:0,duration:M.slow,ease:M.ease})
          .from('.l-orb',{opacity:0,scale:0.3,duration:1.1,ease:M.ease},'-=0.5')
          .fromTo('.l-ribbon',{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:2,ease:'power2.inOut'},'-=0.4');
-      gsap.to('.lantern',{y:-18,ease:'none',scrollTrigger:{trigger:'.advisor',start:'top bottom',end:'bottom top',scrub:0.5}});
+      if(!calm)gsap.to('.lantern',{y:-18,ease:'none',scrollTrigger:{trigger:'.advisor',start:'top bottom',end:'bottom top',scrub:0.5}});
     }
     // finale: the lake settles into place and the coin moon rises over it
     if($('#finale')){
-      var ftl=gsap.timeline({scrollTrigger:{trigger:'#finale',start:'top bottom',end:'center 55%',scrub:0.6}});
-      ftl.fromTo('.fin-lake',{scale:1.14},{scale:1,ease:'none',duration:1},0)
-         .fromTo('.fin-moon',{scale:1.14,yPercent:16},{scale:1,yPercent:0,ease:'none',duration:1},0)
-         .fromTo('.fin-moon',{opacity:0},{opacity:1,ease:'none',duration:0.45},0.1);
+      var ftl=gsap.timeline(calm?{defaults:{ease:'power2.out'},scrollTrigger:{trigger:'#finale',start:'top 80%',once:true}}:{scrollTrigger:{trigger:'#finale',start:'top bottom',end:'center 55%',scrub:0.6}});
+      var fe=calm?'power2.out':'none', fk=calm?1.6:1;
+      ftl.fromTo('.fin-lake',{scale:1.14},{scale:1,ease:fe,duration:fk},0)
+         .fromTo('.fin-moon',{scale:1.14,yPercent:16},{scale:1,yPercent:0,ease:fe,duration:fk},0)
+         .fromTo('.fin-moon',{opacity:0},{opacity:1,ease:fe,duration:0.45*fk},0.1);
       // coins drift down through the dusk sky at different speeds and settle
       var drop=[-230,-170,-260,-300,-150], spin=[-38,26,-20,44,-30];
       $$('.fin-coin').forEach(function(c,i){
-        ftl.fromTo(c,{y:drop[i],rotation:spin[i],opacity:0},{y:0,rotation:0,opacity:1,ease:'none',duration:0.7+i*0.06},0.12+i*0.04);
+        ftl.fromTo(c,{y:drop[i],rotation:spin[i],opacity:0},{y:0,rotation:0,opacity:1,ease:fe,duration:(0.7+i*0.06)*fk},(0.12+i*0.04)*fk);
       });
     }
     modesChapter();
