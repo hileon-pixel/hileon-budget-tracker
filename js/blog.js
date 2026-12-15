@@ -126,6 +126,18 @@
       out.innerHTML = 'About <strong>' + money(keep) + '</strong> a month is really yours after costs and tax' +
         (monthHrs ? ', or <strong>' + money(keep / monthHrs) + '</strong> for each hour you put in.' : '.') +
         ' Costs and tax take ' + fmt((inc - keep) / inc * 100, 0) + '% of what comes in.';
+    },
+    fairshare: function (box) {
+      var total = val(box, 'total'), paid = val(box, 'paid'), homes = Math.max(1, val(box, 'homes'));
+      var share = total / homes, diff = paid - share, b = $('[data-bar]', box), out = $('[data-out]', box);
+      b.style.width = (total ? Math.min(100, paid / total * 100) : 0) + '%';
+      b.classList.toggle('over', paid > share);
+      out.classList.toggle('warn', false);
+      if (!total) { out.textContent = 'Type the total cost to see each fair share.'; return; }
+      out.innerHTML = 'Each household\'s fair share is <strong>' + money(share) + '</strong>. ' +
+        (Math.abs(diff) < 0.005 ? 'You have paid exactly your share.' :
+         diff > 0 ? 'You have paid ' + money(paid) + ', so the others owe you <strong>' + money(diff) + '</strong> between them.' :
+         'You have paid ' + money(paid) + ', so you still owe <strong>' + money(-diff) + '</strong>.');
     }
   };
   $$('.calc[data-calc]').forEach(function (box) {

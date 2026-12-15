@@ -1,5 +1,19 @@
 [
  {
+  "slug": "shared-holiday-budget",
+  "url": "/blog/shared-holiday-budget/",
+  "title": "Hosting the holidays together? Run it like a shared project, with one budget everyone can see",
+  "excerpt": "When costs are shared, nobody owns the total and the gaps land on the host. Give the gathering its own budget, agree the shares early and settle up with a quick fair-share calculator.",
+  "category": "Personal",
+  "tone": "jade",
+  "date": "15 December 2026",
+  "iso": "2026-12-15T11:00:00Z",
+  "mins": 4,
+  "img": "/img/blog/shared-holiday-budget-720.webp",
+  "srcset": "/img/blog/shared-holiday-budget-720.webp 720w, /img/blog/shared-holiday-budget-960.webp 960w, /img/blog/shared-holiday-budget-1600.webp 1600w",
+  "alt": "A roast dinner platter floats above a wooden table in the snow, held up by red threads rising from four coloured bowls of coins beside a handwritten list"
+ },
+ {
   "slug": "side-hustle-own-budget",
   "url": "/blog/side-hustle-own-budget/",
   "title": "Got a side hustle? Give it its own budget so you can see what it really pays",
