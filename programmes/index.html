@@ -1,320 +1,594 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hileon for programmes</title>
-<meta name="description" content="Hileon Budget Tracker is a phone app for people who live on cash transfers, group savings, harvests and small trade. What it does, and why programmes share it.">
-<link rel="icon" href="img/logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hileon for programmes | Hileon Budget Tracker</title>
+<meta name="description" content="Hileon for humanitarian and development programmes: an offline money app in 14 languages that helps participants budget, run a small business, save and keep group records, with every record on their own phone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hileon Budget Tracker">
+<meta property="og:title" content="Hileon for programmes: money that lasts until the next payment">
+<meta property="og:description" content="An offline money app in 14 languages for people on cash transfers, savings groups, harvests and small trade. Records stay on their own phone.">
+<meta property="og:url" content="https://hileonapp.com/programmes/">
+<meta property="og:image" content="https://hileonapp.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6EFE4">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="canonical" href="https://hileonapp.com/programmes/">
+<link rel="preload" as="font" type="font/woff2" href="/fonts/shippori-mincho-latin-800-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fonts/hanken-grotesk-latin-400-normal.woff2" crossorigin>
 <style>
-@font-face{font-family:"Outfit";src:url(fonts/outfit-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-/* Layout: navy opener with one annotated phone, then a white page of
-   hairline lists; each book carries its own colour down the left edge. */
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-102-700-normal.woff2) format('woff2');unicode-range:U+3d,U+5e,U+25cf,U+4e0e,U+4e5d,U+4e73,U+4e94,U+4f3c,U+5009,U+5145,U+51ac,U+5238,U+524a,U+53f3,U+547c,U+5802,U+5922,U+5a66,U+5c0e,U+5de6,U+5fd8,U+5feb,U+6797,U+685c,U+6b7b,U+6c5f-6c60,U+6cc9,U+6ce2,U+6d17,U+6e21,U+7167,U+7642,U+76db,U+8001,U+821e,U+8857,U+89d2,U+8b1b,U+8b70,U+8cb4,U+8cde,U+8f03,U+8f2a,U+968e,U+9b54,U+9e7f,U+9ebb,U+ff05,U+ff33}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-105-700-normal.woff2) format('woff2');unicode-range:U+25,U+25a0,U+4e26,U+4f4e,U+5341,U+56f2,U+5bbf,U+5c45,U+5c55,U+5c5e,U+5dee,U+5e9c,U+5f7c,U+6255,U+627f,U+62bc,U+65cf,U+661f,U+666e,U+66dc,U+67fb,U+6975,U+6a4b,U+6b32,U+6df1,U+6e29,U+6fc0,U+738b,U+7686,U+7a76,U+7a81,U+7c73,U+7d75,U+7dd2,U+82e5,U+82f1,U+85ac,U+888b,U+899a,U+8a31,U+8a8c,U+8ab0,U+8b58,U+904a,U+9060,U+9280,U+95b2,U+984d,U+9ce5,U+ff18}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-107-700-normal.woff2) format('woff2');unicode-range:U+23,U+3c,U+2192,U+4e45,U+4efb,U+4f50,U+4f8b,U+4fc2,U+5024,U+5150,U+5272,U+5370,U+53bb,U+542b,U+56db,U+56e3,U+57ce,U+5bc4,U+5bcc,U+5f71,U+60aa,U+6238,U+6280,U+629c,U+6539,U+66ff,U+670d,U+677e-677f,U+6839,U+69cb,U+6b4c,U+6bb5,U+6e96,U+6f14,U+72ec,U+7389,U+7814,U+79cb,U+79d1,U+79fb,U+7a0e,U+7d0d,U+85e4,U+8d64,U+9632,U+96e2,U+9805,U+99ac,U+ff1e}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-110-700-normal.woff2) format('woff2');unicode-range:U+40,U+4e86,U+4e95,U+4f01,U+4f1d,U+4fbf,U+5099,U+5171,U+5177,U+53cb,U+53ce,U+53f0,U+5668,U+5712,U+5ba4,U+5ca1,U+5f85,U+60f3,U+653e,U+65ad,U+65e9,U+6620,U+6750,U+6761,U+6b62,U+6b74,U+6e08,U+6e80,U+7248,U+7531,U+7533,U+753a,U+77f3,U+798f,U+7f6e,U+8449,U+88fd,U+89b3,U+8a55,U+8ac7,U+8b77,U+8db3,U+8efd,U+8fd4,U+9031-9032,U+9580,U+9589,U+96d1,U+985e}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-111-700-normal.woff2) format('woff2');unicode-range:U+2b,U+d7,U+300e-300f,U+4e07,U+4e8c,U+512a,U+5149,U+518d,U+5236,U+52b9,U+52d9,U+5468,U+578b,U+57fa,U+5b8c,U+5ba2,U+5c02,U+5de5,U+5f37,U+5f62,U+623b,U+63d0,U+652f,U+672a,U+6848,U+6d41,U+7136,U+7537,U+754c,U+76f4,U+79c1,U+7ba1,U+7d44,U+7d4c,U+7dcf,U+7dda,U+7de8,U+82b1,U+897f,U+8ca9,U+8cfc,U+904e,U+9664,U+982d,U+9858,U+98a8,U+9a13,U+ff13,U+ff5c}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-113-700-normal.woff2) format('woff2');unicode-range:U+26,U+5f,U+2026,U+203b,U+4e09,U+4eac,U+4ed5,U+4fa1,U+5143,U+5199,U+5207,U+539f,U+53e3,U+53f7,U+5411,U+5473,U+5546,U+55b6,U+5929,U+597d,U+5bb9,U+5c11,U+5c4b,U+5ddd,U+5f97,U+5fc5,U+6295,U+6301,U+6307,U+671b,U+76f8,U+78ba,U+795e,U+7d30,U+7d39,U+7d9a,U+89e3,U+8a00,U+8a73,U+8a8d,U+8a9e,U+8aad,U+8abf,U+8cea,U+8eca,U+8ffd,U+904b,U+9650,U+ff11-ff12}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-114-700-normal.woff2) format('woff2');unicode-range:U+3e,U+3005,U+4e0d,U+4e88,U+4ecb,U+4ee3,U+4ef6,U+4fdd,U+4fe1,U+500b,U+50cf,U+5186,U+5316,U+53d7,U+540c,U+544a,U+54e1,U+5728,U+58f2,U+5973,U+5b89,U+5c71,U+5e02,U+5e97,U+5f15,U+5fc3,U+5fdc,U+601d,U+611b,U+611f,U+671f,U+6728,U+6765,U+683c,U+6b21,U+6ce8,U+6d3b,U+6d77,U+7530,U+7740,U+7acb,U+7d50,U+826f,U+8f09,U+8fbc,U+9001,U+9053,U+91ce,U+9762,U+98df}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-115-700-normal.woff2) format('woff2');unicode-range:U+7c,U+3080,U+4ee5,U+5148,U+516c,U+521d,U+5225,U+529b,U+52a0,U+53ef,U+56de,U+56fd,U+5909,U+591a,U+5b66,U+5b9f,U+5bb6,U+5bfe,U+5e73,U+5e83,U+5ea6,U+5f53,U+6027,U+610f,U+6210,U+6240,U+660e,U+66f4,U+66f8,U+6709,U+6771,U+697d,U+69d8,U+6a5f,U+6c34,U+6cbb,U+73fe,U+756a,U+7684,U+771f,U+793a,U+7f8e,U+898f,U+8a2d,U+8a71,U+8fd1,U+9078,U+9577,U+96fb,U+ff5e}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-116-700-normal.woff2) format('woff2');unicode-range:U+a9,U+3010-3011,U+30e2,U+4e0b,U+4eca,U+4ed6,U+4ed8,U+4f53,U+4f5c,U+4f7f,U+53d6,U+540d,U+54c1,U+5730,U+5916,U+5b50,U+5c0f,U+5f8c,U+624b,U+6570,U+6587,U+6599,U+691c,U+696d,U+6cd5,U+7269,U+7279,U+7406,U+767a-767b,U+77e5,U+7d04,U+7d22,U+8005,U+80fd,U+81ea,U+8868,U+8981,U+89a7,U+901a,U+9023,U+90e8,U+91d1,U+9332,U+958b,U+96c6,U+9ad8,U+ff1a,U+ff1f}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-117-700-normal.woff2) format('woff2');unicode-range:U+4e,U+a0,U+3000,U+300c-300d,U+4e00,U+4e0a,U+4e2d,U+4e8b,U+4eba,U+4f1a,U+5165,U+5168,U+5185,U+51fa,U+5206,U+5229,U+524d,U+52d5,U+5408,U+554f,U+5831,U+5834,U+5927,U+5b9a,U+5e74,U+5f0f,U+60c5,U+65b0,U+65b9,U+6642,U+6700,U+672c,U+682a,U+6b63,U+6c17,U+7121,U+751f,U+7528,U+753b,U+76ee,U+793e,U+884c,U+898b,U+8a18,U+9593,U+95a2,U+ff01,U+ff08-ff09}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-118-700-normal.woff2) format('woff2');unicode-range:U+21-22,U+27-2a,U+2c-3b,U+3f,U+41-4d,U+4f-5d,U+61-7b,U+7d,U+ab,U+ae,U+b2-b3,U+b7,U+bb,U+c9,U+cd,U+d6,U+d8,U+dc,U+e0-e5,U+e7-ed,U+ef,U+f1-f4,U+f6,U+f8,U+fa,U+fc-fd,U+103,U+14d,U+1b0,U+300-301,U+1ebf,U+1ec7,U+2013-2014,U+201c-201d,U+2039-203a,U+203c,U+2048-2049,U+2113,U+2122,U+65e5,U+6708,U+70b9}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-119-700-normal.woff2) format('woff2');unicode-range:U+20,U+2027,U+3001-3002,U+3041-307f,U+3081-308f,U+3091-3093,U+3099-309a,U+309d-309e,U+30a1-30e1,U+30e3-30ed,U+30ef-30f0,U+30f2-30f4,U+30fb-30fe,U+ff0c,U+ff0e}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/shippori-mincho-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-102-800-normal.woff2) format('woff2');unicode-range:U+3d,U+5e,U+25cf,U+4e0e,U+4e5d,U+4e73,U+4e94,U+4f3c,U+5009,U+5145,U+51ac,U+5238,U+524a,U+53f3,U+547c,U+5802,U+5922,U+5a66,U+5c0e,U+5de6,U+5fd8,U+5feb,U+6797,U+685c,U+6b7b,U+6c5f-6c60,U+6cc9,U+6ce2,U+6d17,U+6e21,U+7167,U+7642,U+76db,U+8001,U+821e,U+8857,U+89d2,U+8b1b,U+8b70,U+8cb4,U+8cde,U+8f03,U+8f2a,U+968e,U+9b54,U+9e7f,U+9ebb,U+ff05,U+ff33}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-105-800-normal.woff2) format('woff2');unicode-range:U+25,U+25a0,U+4e26,U+4f4e,U+5341,U+56f2,U+5bbf,U+5c45,U+5c55,U+5c5e,U+5dee,U+5e9c,U+5f7c,U+6255,U+627f,U+62bc,U+65cf,U+661f,U+666e,U+66dc,U+67fb,U+6975,U+6a4b,U+6b32,U+6df1,U+6e29,U+6fc0,U+738b,U+7686,U+7a76,U+7a81,U+7c73,U+7d75,U+7dd2,U+82e5,U+82f1,U+85ac,U+888b,U+899a,U+8a31,U+8a8c,U+8ab0,U+8b58,U+904a,U+9060,U+9280,U+95b2,U+984d,U+9ce5,U+ff18}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-107-800-normal.woff2) format('woff2');unicode-range:U+23,U+3c,U+2192,U+4e45,U+4efb,U+4f50,U+4f8b,U+4fc2,U+5024,U+5150,U+5272,U+5370,U+53bb,U+542b,U+56db,U+56e3,U+57ce,U+5bc4,U+5bcc,U+5f71,U+60aa,U+6238,U+6280,U+629c,U+6539,U+66ff,U+670d,U+677e-677f,U+6839,U+69cb,U+6b4c,U+6bb5,U+6e96,U+6f14,U+72ec,U+7389,U+7814,U+79cb,U+79d1,U+79fb,U+7a0e,U+7d0d,U+85e4,U+8d64,U+9632,U+96e2,U+9805,U+99ac,U+ff1e}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-110-800-normal.woff2) format('woff2');unicode-range:U+40,U+4e86,U+4e95,U+4f01,U+4f1d,U+4fbf,U+5099,U+5171,U+5177,U+53cb,U+53ce,U+53f0,U+5668,U+5712,U+5ba4,U+5ca1,U+5f85,U+60f3,U+653e,U+65ad,U+65e9,U+6620,U+6750,U+6761,U+6b62,U+6b74,U+6e08,U+6e80,U+7248,U+7531,U+7533,U+753a,U+77f3,U+798f,U+7f6e,U+8449,U+88fd,U+89b3,U+8a55,U+8ac7,U+8b77,U+8db3,U+8efd,U+8fd4,U+9031-9032,U+9580,U+9589,U+96d1,U+985e}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-111-800-normal.woff2) format('woff2');unicode-range:U+2b,U+d7,U+300e-300f,U+4e07,U+4e8c,U+512a,U+5149,U+518d,U+5236,U+52b9,U+52d9,U+5468,U+578b,U+57fa,U+5b8c,U+5ba2,U+5c02,U+5de5,U+5f37,U+5f62,U+623b,U+63d0,U+652f,U+672a,U+6848,U+6d41,U+7136,U+7537,U+754c,U+76f4,U+79c1,U+7ba1,U+7d44,U+7d4c,U+7dcf,U+7dda,U+7de8,U+82b1,U+897f,U+8ca9,U+8cfc,U+904e,U+9664,U+982d,U+9858,U+98a8,U+9a13,U+ff13,U+ff5c}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-113-800-normal.woff2) format('woff2');unicode-range:U+26,U+5f,U+2026,U+203b,U+4e09,U+4eac,U+4ed5,U+4fa1,U+5143,U+5199,U+5207,U+539f,U+53e3,U+53f7,U+5411,U+5473,U+5546,U+55b6,U+5929,U+597d,U+5bb9,U+5c11,U+5c4b,U+5ddd,U+5f97,U+5fc5,U+6295,U+6301,U+6307,U+671b,U+76f8,U+78ba,U+795e,U+7d30,U+7d39,U+7d9a,U+89e3,U+8a00,U+8a73,U+8a8d,U+8a9e,U+8aad,U+8abf,U+8cea,U+8eca,U+8ffd,U+904b,U+9650,U+ff11-ff12}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-114-800-normal.woff2) format('woff2');unicode-range:U+3e,U+3005,U+4e0d,U+4e88,U+4ecb,U+4ee3,U+4ef6,U+4fdd,U+4fe1,U+500b,U+50cf,U+5186,U+5316,U+53d7,U+540c,U+544a,U+54e1,U+5728,U+58f2,U+5973,U+5b89,U+5c71,U+5e02,U+5e97,U+5f15,U+5fc3,U+5fdc,U+601d,U+611b,U+611f,U+671f,U+6728,U+6765,U+683c,U+6b21,U+6ce8,U+6d3b,U+6d77,U+7530,U+7740,U+7acb,U+7d50,U+826f,U+8f09,U+8fbc,U+9001,U+9053,U+91ce,U+9762,U+98df}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-115-800-normal.woff2) format('woff2');unicode-range:U+7c,U+3080,U+4ee5,U+5148,U+516c,U+521d,U+5225,U+529b,U+52a0,U+53ef,U+56de,U+56fd,U+5909,U+591a,U+5b66,U+5b9f,U+5bb6,U+5bfe,U+5e73,U+5e83,U+5ea6,U+5f53,U+6027,U+610f,U+6210,U+6240,U+660e,U+66f4,U+66f8,U+6709,U+6771,U+697d,U+69d8,U+6a5f,U+6c34,U+6cbb,U+73fe,U+756a,U+7684,U+771f,U+793a,U+7f8e,U+898f,U+8a2d,U+8a71,U+8fd1,U+9078,U+9577,U+96fb,U+ff5e}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-116-800-normal.woff2) format('woff2');unicode-range:U+a9,U+3010-3011,U+30e2,U+4e0b,U+4eca,U+4ed6,U+4ed8,U+4f53,U+4f5c,U+4f7f,U+53d6,U+540d,U+54c1,U+5730,U+5916,U+5b50,U+5c0f,U+5f8c,U+624b,U+6570,U+6587,U+6599,U+691c,U+696d,U+6cd5,U+7269,U+7279,U+7406,U+767a-767b,U+77e5,U+7d04,U+7d22,U+8005,U+80fd,U+81ea,U+8868,U+8981,U+89a7,U+901a,U+9023,U+90e8,U+91d1,U+9332,U+958b,U+96c6,U+9ad8,U+ff1a,U+ff1f}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-117-800-normal.woff2) format('woff2');unicode-range:U+4e,U+a0,U+3000,U+300c-300d,U+4e00,U+4e0a,U+4e2d,U+4e8b,U+4eba,U+4f1a,U+5165,U+5168,U+5185,U+51fa,U+5206,U+5229,U+524d,U+52d5,U+5408,U+554f,U+5831,U+5834,U+5927,U+5b9a,U+5e74,U+5f0f,U+60c5,U+65b0,U+65b9,U+6642,U+6700,U+672c,U+682a,U+6b63,U+6c17,U+7121,U+751f,U+7528,U+753b,U+76ee,U+793e,U+884c,U+898b,U+8a18,U+9593,U+95a2,U+ff01,U+ff08-ff09}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-118-800-normal.woff2) format('woff2');unicode-range:U+21-22,U+27-2a,U+2c-3b,U+3f,U+41-4d,U+4f-5d,U+61-7b,U+7d,U+ab,U+ae,U+b2-b3,U+b7,U+bb,U+c9,U+cd,U+d6,U+d8,U+dc,U+e0-e5,U+e7-ed,U+ef,U+f1-f4,U+f6,U+f8,U+fa,U+fc-fd,U+103,U+14d,U+1b0,U+300-301,U+1ebf,U+1ec7,U+2013-2014,U+201c-201d,U+2039-203a,U+203c,U+2048-2049,U+2113,U+2122,U+65e5,U+6708,U+70b9}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-119-800-normal.woff2) format('woff2');unicode-range:U+20,U+2027,U+3001-3002,U+3041-307f,U+3081-308f,U+3091-3093,U+3099-309a,U+309d-309e,U+30a1-30e1,U+30e3-30ed,U+30ef-30f0,U+30f2-30f4,U+30fb-30fe,U+ff0c,U+ff0e}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Shippori Mincho';font-style:normal;font-display:swap;font-weight:800;src:url(/fonts/shippori-mincho-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/outfit-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/outfit-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/outfit-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/outfit-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/hanken-grotesk-cyrillic-ext-400-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/hanken-grotesk-vietnamese-400-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/hanken-grotesk-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/hanken-grotesk-cyrillic-ext-500-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/hanken-grotesk-vietnamese-500-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/hanken-grotesk-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/hanken-grotesk-cyrillic-ext-600-normal.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/hanken-grotesk-vietnamese-600-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/hanken-grotesk-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/hanken-grotesk-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+@view-transition{navigation:auto}
 :root{
-  --navy:#10243A; --navy-2:#0A1828; --ink:#16283B; --soft:#56677A; --line:#D9E1EA; --mist:#F1F5F9;
-  --emerald:#0A9D6E; --glow:#2BE89B; --personal:#15A08F; --business:#B87508; --project:#7557E8; --team:#2380C4; --goals:#D6458F; --loan:#0A9D6E;
-  --display:"Outfit","Trebuchet MS",sans-serif; --body:"Hanken Grotesk","Segoe UI",Arial,sans-serif;
+  --bg:#F6EFE4;--bg-2:#EFE5D3;--paper-hi:#FBF7EF;--ink:#2A2117;--ink-soft:#5B4A35;--ink-mute:#7A6A53;
+  --jade:#7FCBA8;--jade-a:#4FA584;--jade-b:#1F5A46;--brass:#D9B46C;--brass-a:#E7C886;--brass-b:#9A7434;--cream:#F6EFE4;
+  --line:rgba(91,74,53,0.14);--line-2:rgba(91,74,53,0.22);
+  --fill-jade:linear-gradient(180deg,var(--jade-a),var(--jade-b));
+  --lit:inset 0 1px 0 rgba(255,255,255,0.28),inset 0 -2px 0 rgba(0,0,0,0.18),0 1px 0 rgba(42,33,23,0.10),0 10px 24px -10px rgba(31,90,70,0.55);
+  --lit-press:inset 0 1px 0 rgba(255,255,255,0.18),inset 0 2px 6px rgba(0,0,0,0.22),0 1px 0 rgba(42,33,23,0.08);
+  --raised:inset 0 1px 0 rgba(255,255,255,0.85),0 0 0 1px var(--line),0 14px 30px -22px rgba(42,33,23,0.45);
+  --serif:'Shippori Mincho','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --display:'Outfit',system-ui,sans-serif;--body:'Hanken Grotesk',system-ui,sans-serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --gut:clamp(18px,4vw,40px);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-a{color:inherit}
-a:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;word-spacing:.04em}
-h1{font-weight:800;font-size:clamp(38px,6.2vw,68px);line-height:1.02}
-h2{font-weight:800;font-size:clamp(28px,3.8vw,42px);line-height:1.08}
-h3{font-weight:700;font-size:clamp(30px,4.4vw,46px);line-height:1}
-p{margin:0}
-.lede{font-size:clamp(17px,1.6vw,20px);max-width:36em}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink-soft);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;min-height:100vh;font:400 16.5px/1.7 var(--body);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(110% 60% at 85% -10%,var(--paper-hi) 0,transparent 60%),radial-gradient(90% 50% at 0% 105%,var(--bg-2) 0,transparent 60%),var(--bg) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--jade-b);text-decoration-color:rgba(31,90,70,.35);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--jade-a);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(127,203,168,.45);color:var(--ink)}
 
-.ph{border-radius:34px;padding:7px;background:#060D16;box-shadow:0 30px 60px -24px rgba(6,13,22,.55),0 0 0 1px rgba(255,255,255,.08)}
-.ph img{border-radius:28px;width:100%}
+nav{position:sticky;top:0;z-index:10;background:rgba(246,239,228,.82);-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px max(var(--gut),env(safe-area-inset-right)) 12px max(var(--gut),env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.25rem var(--display);color:var(--ink);text-decoration:none;view-transition-name:brand}
+.brand svg{width:34px;height:auto}
+.nav-r{display:flex;align-items:center;gap:18px}
+.back{font:600 .92rem var(--display);color:var(--ink-soft);text-decoration:none}
+.back:hover{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:var(--fill-jade);color:var(--cream);font:700 .86rem var(--display);
+  padding:0 20px;border-radius:100px;box-shadow:var(--lit);text-decoration:none;text-shadow:0 1px 0 rgba(20,40,30,.35);transition:filter .25s ease,box-shadow .25s var(--ease)}
+.cta:hover{filter:brightness(1.06)}
+.cta:active{box-shadow:var(--lit-press);filter:brightness(.97)}
+.cta svg{width:14px;height:14px}
+.cta.big{min-height:52px;padding:0 26px;font-size:.98rem}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:100px;font:600 .95rem var(--display);color:var(--ink);text-decoration:none;
+  background:rgba(251,247,239,.78);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px var(--line-2),0 10px 22px -16px rgba(42,33,23,.5)}
+.ghost:hover{background:#FBF7EF}
+.ghost svg{width:16px;height:16px;color:var(--brass-b)}
+.ghost small{font:500 .8rem var(--body);color:var(--ink-mute)}
 
-/* opener */
-.top{background:linear-gradient(160deg,#143049 0%,var(--navy) 46%,var(--navy-2) 100%);color:#fff;overflow:hidden}
-.brand{display:flex;align-items:center;gap:10px;padding-block:26px;font:700 20px var(--display);text-decoration:none}
-.brand img{width:40px}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;padding-top:36px}
-.hero .lede{color:#C4D2E0;margin-top:22px}
-.cta{display:inline-block;margin-top:30px;background:var(--glow);color:#06281C;font:700 17px var(--display);padding:15px 24px;border-radius:12px;text-decoration:none}
-.cta:hover{background:#5BF0B4}
-.sub{display:inline-block;margin:30px 0 0 18px;color:#C4D2E0;font-weight:500}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0 22px;margin:54px 0 56px}
-.facts div{border-top:1px solid #3A536B;padding-top:12px}
-.facts b{display:block;font:700 19px var(--display)}
-.facts span{font-size:14px;color:#A9BACB}
-.hero .ph{max-width:330px;justify-self:center;margin-bottom:-90px}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 max(var(--gut),env(safe-area-inset-right)) 0 max(var(--gut),env(safe-area-inset-left))}
+header.top{max-width:780px;padding:clamp(48px,9vw,104px) 0 clamp(28px,5vw,48px)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:600 .86rem var(--body);color:var(--ink-soft);margin:0 0 18px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 3px rgba(217,180,108,.25)}
+h1{font:800 clamp(2.5rem,7vw,4.4rem)/1.04 var(--serif);color:var(--ink);letter-spacing:-.015em;margin:0 0 18px}
+.lead{font-size:clamp(1.06rem,1.6vw,1.18rem);line-height:1.65;color:var(--ink-soft);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.facts li{font:600 .84rem var(--body);color:var(--ink);padding:7px 14px;border-radius:100px;background:rgba(251,247,239,.82);box-shadow:0 0 0 1px var(--line-2)}
 
-/* lists */
-section{padding-block:clamp(56px,8vw,96px)}
-.fn{display:grid;grid-template-columns:repeat(2,1fr);gap:0 44px;margin-top:34px}
-.fn div{border-top:1px solid var(--line);padding:16px 0 20px}
-.fn b{display:block;font:600 17px var(--body);color:var(--ink)}
-.fn span{display:block;color:var(--soft);font-size:15.5px;margin-top:3px}
-.fn .full b::after,.key em{content:"Full";font:600 11px var(--body);font-style:normal;border:1px solid currentColor;border-radius:5px;padding:1px 6px;margin-left:8px;color:var(--emerald);vertical-align:2px}
-.key{font-size:14px;color:var(--soft);margin-top:6px}
-.key em{margin:0 8px 0 0}
+/* sections */
+.sec{padding:clamp(40px,7vw,84px) 0 0}
+.sec-h{max-width:720px;margin:0 0 24px}
+.kicker{display:block;font:700 .78rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--brass-b);margin:0 0 10px}
+h2{font:800 clamp(1.8rem,4.2vw,2.7rem)/1.12 var(--serif);color:var(--ink);letter-spacing:-.01em;margin:0 0 12px}
+.sec-h p{margin:0;font-size:1.06rem}
+h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
+.card{position:relative;border-radius:22px;padding:24px 26px}
+.card p{margin:0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
-.three .ph{max-width:230px}
-.three b{display:block;font:700 22px var(--display);margin-top:20px}
-.three p{font-size:15.5px;color:var(--soft)}
+/* which programme are you */
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:100px;font:600 .88rem var(--display);color:var(--ink);text-decoration:none;
+  background:rgba(251,247,239,.82);box-shadow:0 0 0 1px var(--line-2)}
+.jump a:hover{background:#FBF7EF;box-shadow:0 0 0 1px var(--brass-b)}
+.prog{scroll-margin-top:96px}
+.prog .tag{display:inline-block;font:700 .74rem var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--brass-b);margin:0 0 8px}
+.prog .need{color:var(--ink);font-weight:500;margin:0 0 10px}
+.prog .story{font-size:.95rem;border-left:2px solid rgba(154,116,52,.4);padding-left:14px;margin:12px 0 0}
+.books{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.books li a{display:inline-flex;align-items:center;gap:6px;font:600 .8rem var(--display);color:var(--ink);text-decoration:none;padding:4px 11px 4px 9px;border-radius:100px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px var(--line)}
+.books li a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
 
-.book{border-left:10px solid var(--c);padding-block:0}
-.book .in{display:grid;grid-template-columns:270px 1fr;gap:56px;align-items:start;padding-block:clamp(48px,7vw,84px)}
-.book h3{color:var(--c)}
-.book .lede{margin-top:12px}
-.book .fn{gap:0 36px}
+/* book colours: the approved mineral palette */
+.k-personal{--k:#7FCBA8;--ka:#4FA584;--kb:#1F5A46;--ki:#2F7A5E}
+.k-business{--k:#D9B46C;--ka:#E7C886;--kb:#9A7434;--ki:#8A6626}
+.k-project{--k:#C59AC0;--ka:#8D5C89;--kb:#4D2C4C;--ki:#7A4B76}
+.k-team{--k:#93B8D4;--ka:#517C99;--kb:#294257;--ki:#3F6683}
+.k-goals{--k:#DDA0A6;--ka:#A8616C;--kb:#6E3A44;--ki:#94505B}
+.k-loans{--k:#D9986C;--ka:#B0703F;--kb:#6A3F1F;--ki:#955A2E}
 
-.every{background:var(--mist)}
-.langs{margin-top:44px;font:500 19px/2 var(--body)}
-.langs{display:flex;flex-wrap:wrap;gap:0 22px}
+/* problems */
+.prob blockquote{margin:0 0 10px;font:700 1.08rem/1.4 var(--serif);color:var(--ink)}
+.prob blockquote::before{content:"\201C"}.prob blockquote::after{content:"\201D"}
 
-table{width:100%;border-collapse:collapse;margin-top:30px;font-size:16px}
-th{font:700 17px var(--display);text-align:left;padding:0 0 10px;border-bottom:2px solid var(--ink)}
-th+th{color:var(--emerald);border-color:var(--emerald)}
-td{padding:11px 0;border-bottom:1px solid var(--line);width:50%;vertical-align:top}
-td+td,th+th{padding-left:28px}
-.small{font-size:14.5px;color:var(--soft);margin-top:16px;max-width:46em}
+/* books */
+.book{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start;padding:clamp(24px,4vw,36px);margin:0 0 16px;scroll-margin-top:96px}
+.book::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,var(--ka),var(--kb))}
+.shot{margin:0;position:sticky;top:96px}
+.shot img{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 0 0 6px #2A2117,0 0 0 7px rgba(255,255,255,.4),0 30px 50px -28px rgba(42,33,23,.6);background:#1a2a3d}
+.shot figcaption{font-size:.8rem;color:var(--ink-mute);margin:16px 4px 0;line-height:1.45}
+.book-h{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 13px;border-radius:100px;font:700 .8rem var(--display);color:var(--cream);background:linear-gradient(180deg,var(--ka),var(--kb));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -8px var(--kb);text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.book h3{font-size:clamp(1.35rem,2.4vw,1.6rem);margin:0}
+.book .intro{font-size:1.04rem;color:var(--ink);margin:6px 0 18px}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px 22px;margin:0;padding:0;list-style:none}
+.feats li{padding-left:16px;position:relative;font-size:.95rem;line-height:1.55}
+.feats li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.feats b{display:block;font:600 .98rem var(--body);color:var(--ink)}
+.note{margin:18px 0 0;font-size:.9rem;color:var(--ink-mute)}
 
-.end{background:var(--navy);color:#fff}
-.end .lede{color:#C4D2E0;margin-top:14px}
-.end dl{display:grid;grid-template-columns:auto 1fr;gap:8px 22px;margin:34px 0 0;font-size:16px}
-.end dt{color:#8FA3B8}
-.end dd{margin:0;overflow-wrap:anywhere}
-.end .by{color:#8FA3B8;font-size:14.5px;margin-top:34px;max-width:40em}
+/* every book */
+.every .card h3{display:flex;align-items:center;gap:10px}
+.every .card h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 3px rgba(217,180,108,.25);flex:none}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.langs li{font-size:.86rem;padding:3px 10px;border-radius:100px;background:rgba(255,255,255,.55);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+.ask{display:inline-block;margin:14px 0 0;font:600 .92rem var(--display)}
 
-@media (max-width:820px){
-  .hero{grid-template-columns:1fr;gap:28px}
-  .hero .ph{margin-bottom:-60px;max-width:270px}
-  .facts{grid-template-columns:repeat(2,1fr);gap:18px 22px;margin:40px 0 44px}
-  .fn,.book .fn{grid-template-columns:1fr}
-  .three{grid-template-columns:1fr;gap:44px}
-  .book .in{grid-template-columns:1fr;gap:32px}
-  .book .ph{max-width:240px}
-  .sub{margin-left:0;display:block;margin-top:16px}
-  td+td,th+th{padding-left:14px}
+/* steps */
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin:0;padding:0;list-style:none}
+.steps .card{padding-top:22px}
+.steps .card::before{counter-increment:s;content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;margin:0 0 12px;
+  font:700 .95rem var(--display);color:var(--cream);background:var(--fill-jade);box-shadow:var(--lit)}
+
+/* what the programme sees */
+.sees{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.sees .main h3{font-size:1.4rem}
+.sees .main p+p{margin-top:12px}
+.ticks{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:26px;font-size:.95rem}
+.ticks li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:7px;border-left:2px solid var(--jade-a);border-bottom:2px solid var(--jade-a);transform:rotate(-45deg)}
+
+/* end */
+.end{text-align:center;max-width:820px;margin:clamp(48px,8vw,96px) auto clamp(56px,8vw,96px);padding:clamp(32px,5vw,52px) clamp(22px,4vw,48px)}
+.end h2{margin-bottom:10px}
+.end .acts{justify-content:center}
+.end .mail{margin:22px 0 0;font-size:.98rem}
+.founder{margin:26px auto 0;max-width:600px;font:700 1rem/1.55 var(--serif);color:var(--ink-soft)}
+
+@media (prefers-reduced-motion:no-preference){
+  .card{animation:rise .7s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:1023px){
+  .sees{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:767px){
+  .book{grid-template-columns:minmax(0,1fr)}
+  .shot{position:static;max-width:220px;margin:0 auto}
+  .shot figcaption{text-align:center}
+  .book::before{top:0;bottom:auto;left:26px;right:26px;width:auto;height:4px;border-radius:0 0 4px 4px}
+}
+@media (max-width:639px){
+  body{font-size:16px}
+  .back{display:none}
+  .card{padding:20px;border-radius:18px}
+  .book{padding:24px 20px}
+  .acts{flex-direction:column;align-items:stretch}
+  .grid,.steps{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  nav,body::before,.acts,.jump{display:none}
+  body{background:#fff}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid;animation:none}
+  .shot{position:static}
+}
+</style>
+<link rel="stylesheet" href="../css/subpage.css">
+<style>
+/* phones: solid cards instead of glass, for smooth scrolling */
+@media (max-width:1023px){.card{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(165deg,rgba(251,247,239,.95),rgba(242,233,217,.92))}}
 </style>
 </head>
 <body>
+<div class="sp-bg" aria-hidden="true"><picture>
+  <source media="(max-width:1023px) and (orientation:portrait)" srcset="../img/scenes/terraces-tall.webp">
+  <img src="../img/scenes/terraces-1920.webp" srcset="../img/scenes/terraces-1280.webp 1280w, ../img/scenes/terraces-1920.webp 1920w, ../img/scenes/terraces-2688.webp 2688w" sizes="100vw" alt="" decoding="async" fetchpriority="high">
+</picture></div>
+<div class="sp-motes" aria-hidden="true"></div>
+<nav>
+  <div class="nav-in">
+    <a href="/" class="brand" aria-label="Hileon home">
+      <svg viewBox="0 0 120 96" fill="none" aria-hidden="true"><path d="M40 14 L96 30 L88 52 L32 36 Z" fill="#3e92dc"/><path d="M30 20 L86 30 L80 50 L26 42 Z" fill="#5bb0ee"/><rect x="14" y="30" width="84" height="54" rx="14" fill="#1a2a3d"/><text x="44" y="64" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="15.5" letter-spacing="-0.3" fill="#ffffff">Hileon</text><rect x="74" y="46" width="34" height="24" rx="9" fill="#ffffff"/><path d="M91 64 V52 M85.5 57 L91 50.5 L96.5 57" stroke="#1a2a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Hileon
+    </a>
+    <div class="nav-r">
+      <a href="/blog/" class="back">Blog</a>
+      <a href="/" class="back">Back to Hileon</a>
+      <a href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker" target="_blank" rel="noopener" class="cta">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>Get the app
+      </a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+  <header class="top">
+    <p class="eyebrow">Hileon for programmes</p>
+    <h1>Money that lasts until the next payment.</h1>
+    <p class="lead">Hileon helps the people your programme serves see where their money goes, plan for the next payment and keep honest records for a shop, a harvest or a savings group. It works offline, speaks their language and keeps every record on their own phone.</p>
+    <div class="acts">
+      <a href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker" target="_blank" rel="noopener" class="cta big">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>Get it on Google Play
+      </a>
+      <a href="Hileon-Guide-for-Programmes.pdf" class="ghost" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Programme guide <small>PDF, 0.8 MB</small>
+      </a>
+    </div>
+    <ul class="facts" aria-label="At a glance">
+      <li>Works offline</li>
+      <li>Hileon AI on the phone</li>
+      <li>14 languages</li>
+      <li>150+ currencies</li>
+      <li>No account needed</li>
+      <li>No adverts</li>
+    </ul>
+  </header>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="https://hileonapp.com"><img src="img/logo.png" alt="">Hileon</a>
-    <div class="hero">
+  <section class="sec" id="your-programme" aria-labelledby="h-prog">
+    <div class="sec-h">
+      <span class="kicker">Start here</span>
+      <h2 id="h-prog">Which programme are you?</h2>
+      <p>Pick the closest match to see which parts of Hileon your participants will use first.</p>
+    </div>
+    <ul class="jump">
+      <li><a href="#cash-transfers">Cash transfers</a></li>
+      <li><a href="#savings-groups">Savings groups</a></li>
+      <li><a href="#livelihoods">Livelihoods and small business</a></li>
+      <li><a href="#farming">Farming and harvests</a></li>
+      <li><a href="#community-projects">Community projects</a></li>
+      <li><a href="#financial-literacy">Financial literacy</a></li>
+    </ul>
+    <div class="grid">
+      <article class="card prog" id="cash-transfers">
+        <span class="tag">Cash transfers</span>
+        <h3>Make each transfer last to the next one</h3>
+        <p class="need">Participants plan the money the day it arrives, set a limit for food, school and transport, and see each day what is left.</p>
+        <p class="story">Grace in Linden Vale sets her month's budget when her transfer lands. The ring on her home screen shows how much is left, and a warning comes while there is still time to adjust.</p>
+        <ul class="books"><li class="k-personal"><a href="#book-personal">Personal</a></li><li class="k-goals"><a href="#book-goals">Goals</a></li></ul>
+      </article>
+      <article class="card prog" id="savings-groups">
+        <span class="tag">Savings groups</span>
+        <h3>One shared book for the group's money</h3>
+        <p class="need">Every contribution, loan and repayment is written down once, and every member sees the same totals at the meeting.</p>
+        <p class="story">The Willow Creek savings group keeps its contributions in a shared project. Members join with a code, and each loan shows its repayments until it is paid.</p>
+        <ul class="books"><li class="k-team"><a href="#book-team">Team</a></li><li class="k-project"><a href="#book-project">Project</a></li><li class="k-loans"><a href="#book-loans">Loans</a></li></ul>
+      </article>
+      <article class="card prog" id="livelihoods">
+        <span class="tag">Livelihoods and small business</span>
+        <h3>Know what the business really makes</h3>
+        <p class="need">Sales, stock and money owed are kept apart from the home's money, so the owner sees the real profit.</p>
+        <p class="story">Daniel runs a phone-repair stall in Harbourton. He logs each sale in two taps, sees when a part is running low and knows who still owes him.</p>
+        <ul class="books"><li class="k-business"><a href="#book-business">Business</a></li><li class="k-personal"><a href="#book-personal">Personal</a></li><li class="k-loans"><a href="#book-loans">Loans</a></li></ul>
+      </article>
+      <article class="card prog" id="farming">
+        <span class="tag">Farming and harvests</span>
+        <h3>Stretch one harvest across the lean months</h3>
+        <p class="need">Farmers plan harvest income month by month, track seed and labour costs by season, and save toward inputs for the next planting.</p>
+        <p class="story">Ruth in Fernhill tracks each season as a project, from land preparation to market, and puts part of every good month toward next year's seed.</p>
+        <ul class="books"><li class="k-project"><a href="#book-project">Project</a></li><li class="k-goals"><a href="#book-goals">Goals</a></li><li class="k-business"><a href="#book-business">Business</a></li></ul>
+      </article>
+      <article class="card prog" id="community-projects">
+        <span class="tag">Community projects</span>
+        <h3>Show the community what its money paid for</h3>
+        <p class="need">A committee tracks each phase of the work, every cost with its supplier and every contribution, and shares a clear report.</p>
+        <p class="story">The Stonebridge water committee tracks its borehole in three phases: survey, drilling and pump. The treasurer prints a report for the community meeting.</p>
+        <ul class="books"><li class="k-project"><a href="#book-project">Project</a></li><li class="k-team"><a href="#book-team">Team</a></li></ul>
+      </article>
+      <article class="card prog" id="financial-literacy">
+        <span class="tag">Financial literacy</span>
+        <h3>Turn a training session into a daily habit</h3>
+        <p class="need">Participants leave the session with a first budget on their own phone, and a daily streak keeps them practising what they learned.</p>
+        <p class="story">After a session in Brookmere, each participant logs three real expenses in the room. A week later, the group compares where its money went.</p>
+        <ul class="books"><li class="k-personal"><a href="#book-personal">Personal</a></li><li class="k-goals"><a href="#book-goals">Goals</a></li><li><a href="#every-book">Hileon AI</a></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-prob">
+    <div class="sec-h">
+      <span class="kicker">What participants say</span>
+      <h2 id="h-prob">Programmes put money in people's hands. Keeping track of it is left to memory.</h2>
+      <p>These are the six things participants say most often, and what Hileon does about each one.</p>
+    </div>
+    <div class="grid">
+      <div class="card prob"><blockquote>The money is finished before the next payment.</blockquote><p>A monthly budget, a limit for each category, and a warning while there is still time to adjust.</p></div>
+      <div class="card prob"><blockquote>I can't say where it went.</blockquote><p>Spending is logged in seconds, by typing, by voice or from a photo of the receipt, and shown by category and by month.</p></div>
+      <div class="card prob"><blockquote>The shop's money and the home's money are mixed.</blockquote><p>Separate Personal and Business books. The business shows its own profit.</p></div>
+      <div class="card prob"><blockquote>I keep stock, credit and debts in my head.</blockquote><p>Stock counts with low-stock alerts, invoices, and money lent or borrowed with each repayment.</p></div>
+      <div class="card prob"><blockquote>Nobody knows what the group's money paid for.</blockquote><p>A project has a budget, phases and a record of every contribution and cost.</p></div>
+      <div class="card prob"><blockquote>Notebooks get lost, and data costs money.</blockquote><p>Everything is kept on the phone, works with no internet and can be locked with a PIN or fingerprint.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-books">
+    <div class="sec-h">
+      <span class="kicker">Six books, one app</span>
+      <h2 id="h-books">Every part of a household's money, kept apart and kept honest.</h2>
+      <p>Each book has its own colour in the app. A participant can start with one and add the others as their life needs them.</p>
+    </div>
+
+    <article class="card book k-personal" id="book-personal">
+      <figure class="shot"><img src="img/personal-home.jpg" width="520" height="1125" loading="lazy" decoding="async" alt="Hileon home screen showing how much of the month's budget is used and what is left"><figcaption>The home screen: how much of the month's budget is used, and what is left.</figcaption></figure>
       <div>
-        <h1>Money that lasts until the next payment.</h1>
-        <p class="lede">Hileon Budget Tracker is a phone app for people who live on cash transfers, group savings, harvests and small trade. This page shows what it does and why programmes share it.</p>
-        <a class="cta" href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker">Get it on Google Play</a>
-        <a class="sub" href="Hileon-Guide-for-Programmes.pdf">Download the 15-page guide (PDF)</a>
-        <div class="facts">
-          <div><b>Offline</b><span>No data or account needed</span></div>
-          <div><b>14 languages</b><span>Swahili, French, Arabic, Hindi and more</span></div>
-          <div><b>150+ currencies</b><span>Local money, shown properly</span></div>
-          <div><b>Free to start</b><span>No adverts, ever</span></div>
-        </div>
+        <div class="book-h"><span class="chip">Personal</span><h3>A household budget that warns early</h3></div>
+        <p class="intro">In the person's own language and currency, with every account in one place.</p>
+        <ul class="feats">
+          <li><b>A budget for each month</b>Set once, or change it month by month when income changes.</li>
+          <li><b>Limits by category</b>The bar turns amber as a limit gets close.</li>
+          <li><b>Log an expense in seconds</b>Amount, category, done. Everyday categories, each with its own picture.</li>
+          <li><b>Account balances</b>Cash, mobile money and bank accounts, each with its own balance.</li>
+          <li><b>History that can be searched</b>Every entry by day, with search and filters. Anything can be edited or removed.</li>
+          <li><b>A streak and daily reminders</b>A gentle nudge to log each day, so the habit sticks after training ends.</li>
+          <li><b>Insights in plain words</b>A spending health score, this month against last, busiest days and where the money goes.</li>
+          <li><b>Regular payments</b>Rent and school fees entered once, with the days until each is due.</li>
+          <li><b>Receipt scanning</b>Photograph a till slip and the items, prices and date are filled in.</li>
+          <li><b>Any period</b>A month, a quarter, a year or a chosen range, with clear charts for each.</li>
+        </ul>
       </div>
-      <div class="ph"><img src="img/personal-home.jpg" width="520" height="1125" alt="Hileon home screen showing how much of the month's budget is used and what is left"></div>
-    </div>
-  </div>
-</header>
+    </article>
 
-<section>
+    <article class="card book k-business" id="book-business">
+      <figure class="shot"><img src="img/business-dashboard.jpg" width="520" height="1125" loading="lazy" decoding="async" alt="Business dashboard with profit margin ring and net profit for the month"><figcaption>The business dashboard: how much of each sale the business keeps.</figcaption></figure>
+      <div>
+        <div class="book-h"><span class="chip">Business</span><h3>Sales, costs, stock and profit</h3></div>
+        <p class="intro">For a shop, a market stall or a farm, kept apart from household money.</p>
+        <ul class="feats">
+          <li><b>Profit at a glance</b>The ring shows how much of each sale the business keeps, with net profit for the month.</li>
+          <li><b>Sales and invoices</b>A quick sale in two taps, or a full invoice with the customer's name, paid or unpaid, to share or print.</li>
+          <li><b>Stock that counts itself</b>Each sale reduces stock. Cost, selling price and margin per item, with a low-stock alert.</li>
+          <li><b>Costs by type</b>Rent, wages, supplies, transport and more, so the owner sees what is eating the profit.</li>
+          <li><b>Tax set aside</b>Enter the local VAT or tax rate once and the app shows how much to reserve.</li>
+          <li><b>Scan supplier invoices</b>Till slips and full A4 invoices are read into separate cost lines.</li>
+          <li><b>Recurring costs, with approval</b>Rent and wages are set up once. The app asks before logging each payment.</li>
+          <li><b>Business insights</b>Profit and loss by month, a financial health score, and sales and costs by category.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card book k-project" id="book-project">
+      <figure class="shot"><img src="img/project-overview.jpg" width="520" height="1125" loading="lazy" decoding="async" alt="Project overview for a community borehole with budget used and days left"><figcaption>A community borehole: budget used and days left.</figcaption></figure>
+      <div>
+        <div class="book-h"><span class="chip">Project</span><h3>Money a group manages together</h3></div>
+        <p class="intro">A borehole, a classroom block, a farming season or a bulk purchase of inputs.</p>
+        <ul class="feats">
+          <li><b>A budget and a deadline</b>How much is spent, how much is left and how many days remain.</li>
+          <li><b>Phases</b>Survey, drilling, pump. Each with its own budget and status.</li>
+          <li><b>Every cost on record</b>Labour, materials, transport and permits, with the supplier's name.</li>
+          <li><b>Contributions</b>What each member, household or funder has put in.</li>
+          <li><b>Paid from the right book</b>A cost can come from the project, the Personal budget or a Business, or be split.</li>
+          <li><b>Linked books</b>Project spending can also show in the Personal or Business book that paid for it.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card book k-team" id="book-team">
+      <figure class="shot"><img src="img/team-overview.jpg" width="520" height="1125" loading="lazy" decoding="async" alt="Team overview for a shop: team sales, what needs attention and performance by person"><figcaption>A shop's team: sales, what needs attention and who logged what.</figcaption></figure>
+      <div>
+        <div class="book-h"><span class="chip">Team</span><h3>One dashboard, many phones</h3></div>
+        <p class="intro">For a shop, a project committee or a household. Each person logs on their own phone, and the lead sees it all in one place.</p>
+        <ul class="feats">
+          <li><b>Three kinds of team</b>A shop's staff, a project committee, or a family sharing one household budget.</li>
+          <li><b>Join with a code</b>The lead makes a code or QR for each person. It works once, for 48 hours.</li>
+          <li><b>Each person's permissions</b>Add sales, add expenses (or only with approval), manage stock, see totals.</li>
+          <li><b>Approvals</b>Entries that need the lead's approval wait until approved or rejected.</li>
+          <li><b>Cash up at the end of the day</b>Staff count the cash and send it. The lead sees whether it is exact, over or short.</li>
+          <li><b>Performance by person</b>Who logged what in the period, with every entry in the activity list.</li>
+          <li><b>Works with weak signal</b>Entries are saved on the phone and sent when a connection returns.</li>
+          <li><b>Clear about who sees what</b>A shop's cost prices stay on the owner's phone. In a family budget, the family's own settings decide who sees income, balances and goals.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card book k-goals" id="book-goals">
+      <figure class="shot"><img src="img/goals.jpg" width="520" height="1125" loading="lazy" decoding="async" alt="Savings goals funded from the month's surplus, with progress and an estimated finish date"><figcaption>Savings goals, each with its progress and an estimated finish date.</figcaption></figure>
+      <div>
+        <div class="book-h"><span class="chip">Goals</span><h3>Saving from what is left each month</h3></div>
+        <p class="intro">School fees, an emergency fund, solar lights or next season's seed.</p>
+        <ul class="feats">
+          <li><b>A target and a deadline</b>Name the goal, the amount needed and, if wanted, the date to reach it.</li>
+          <li><b>Split the surplus</b>Each goal takes a share of what is left at month end, set as a percentage.</li>
+          <li><b>Saved at month end</b>On the last day of the month each goal collects its share, recorded as a real entry.</li>
+          <li><b>Honest about hard months</b>When spending reaches the budget there is no surplus, so the goal skips that month.</li>
+          <li><b>An estimated finish date</b>Worked out from how much goes in each month.</li>
+          <li><b>From goal to project</b>A reached goal can become a project, ready to track the spending.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card book k-loans" id="book-loans">
+      <figure class="shot"><img src="img/loans.jpg" width="520" height="1125" loading="lazy" decoding="async" alt="Loan Center showing the net position and each loan with its repayments"><figcaption>The Loan Center: what is owed both ways, and every repayment.</figcaption></figure>
+      <div>
+        <div class="book-h"><span class="chip">Loans</span><h3>Money lent and borrowed, written down</h3></div>
+        <p class="intro">Money lent to neighbours and borrowed from a savings group, with every repayment on record.</p>
+        <ul class="feats">
+          <li><b>Lent or borrowed</b>The name of the person or group, the amount, the date given and the date due.</li>
+          <li><b>Interest, if any</b>None, or a flat amount on top of what was lent.</li>
+          <li><b>Repayments in parts</b>Each payment with its date, until the loan shows as paid.</li>
+          <li><b>Outside the budget</b>Loans are kept apart from spending, so the month's budget stays honest.</li>
+          <li><b>Business loans</b>Kept separate for the business. Only the interest counts in profit and loss.</li>
+          <li><b>The net position</b>What is owed to the person against what they owe, in one number.</li>
+        </ul>
+      </div>
+    </article>
+    <p class="note">Screens show the current version of the app. Hileon 2.0 refreshes the look, and these pictures will be updated when it arrives.</p>
+  </section>
+
+  <section class="sec every" id="every-book" aria-labelledby="h-every">
+    <div class="sec-h">
+      <span class="kicker">In every book</span>
+      <h2 id="h-every">Built for people who cannot afford to lose a record.</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Hileon AI, with no internet</h3>
+        <p>Participants ask questions about their own money in their own words, and get answers worked out from their own records. Hileon AI makes insights, forecasts and PDF reports, and can log an entry from a typed line such as "add sale 150 to Daniel". It runs entirely on the phone and never sends anything to an outside AI service.</p>
+      </div>
+      <div class="card">
+        <h3>Private and locked</h3>
+        <p>Records stay on the person's own phone, behind a PIN, fingerprint or face unlock. Hileon has no adverts, no tracking and never sells anyone's data.</p>
+      </div>
+      <div class="card">
+        <h3>Backup and export</h3>
+        <p>Records can be backed up to a file or to an encrypted cloud copy with a sign-in link, moved to a new phone, and exported to a spreadsheet or PDF.</p>
+      </div>
+      <div class="card">
+        <h3>Alerts that come in time</h3>
+        <p>A budget nearly used, stock running low, a payment due or a project deadline coming up, each while there is still time to act.</p>
+      </div>
+      <div class="card" id="languages">
+        <h3>Their language, their money</h3>
+        <p>Fourteen languages and more than 150 currencies, with each amount shown the way people write it locally. If your participants need a language that is not here, we are open to adding it.</p>
+        <ul class="langs" aria-label="Languages in Hileon">
+          <li>English</li><li lang="fr">Français</li><li lang="pt">Português</li><li lang="sw">Kiswahili</li><li lang="es">Español</li><li lang="de">Deutsch</li><li lang="id">Indonesia</li><li lang="ru">Русский</li><li lang="ar" dir="rtl">العربية</li><li lang="ur" dir="rtl">اردو</li><li lang="am">አማርኛ</li><li lang="hi">हिन्दी</li><li lang="bn">বাংলা</li><li lang="ja">日本語</li>
+        </ul>
+        <a class="ask" href="mailto:support@hileonapp.com?subject=Language%20request%20for%20Hileon">Ask for a language</a>
+      </div>
+      <div class="card">
+        <h3>Made for the phones people have</h3>
+        <p>Budgets, records and Hileon AI work offline. Hileon adjusts itself to the phone it runs on, so it stays smooth on a low-cost Android and makes full use of a newer one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="getting-started" aria-labelledby="h-steps">
+    <div class="sec-h">
+      <span class="kicker">In a training session</span>
+      <h2 id="h-steps">Bringing Hileon into a programme, in six steps.</h2>
+      <p>No accounts, servers or set-up for the programme. Participants install it from Google Play and start in the room.</p>
+    </div>
+    <ol class="steps">
+      <li class="card"><h3>Install together</h3><p>Install Hileon from Google Play, then choose a language and a currency. No account is needed.</p></li>
+      <li class="card"><h3>Set the first budget</h3><p>Enter the income expected this month, and a limit for two or three categories that matter most.</p></li>
+      <li class="card"><h3>Log three expenses in the room</h3><p>One from today, one from yesterday and one from last week, so everyone sees how quick it is.</p></li>
+      <li class="card"><h3>Keep the streak going</h3><p>Log something each day. The streak and the ring on the home screen show the habit growing.</p></li>
+      <li class="card"><h3>Look back together</h3><p>At the next session, compare where the money went, what changed and what to plan for next month.</p></li>
+      <li class="card"><h3>Add the shop and the group</h3><p>Participants with a business add a Business book. Savings groups and committees use Project and Team.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="what-the-programme-sees" aria-labelledby="h-sees">
+    <div class="sec-h">
+      <span class="kicker">Safeguarding and data</span>
+      <h2 id="h-sees">What the programme sees: nothing, unless the participant chooses to share.</h2>
+    </div>
+    <div class="sees">
+      <div class="card main">
+        <h3>Each person's records stay on their own phone.</h3>
+        <p>Hileon does not send participants' records to the programme or to anyone else. There is no programme dashboard and no data collection running in the background.</p>
+        <p>When a participant wants to show their progress, they choose how: show their screen, share a weekly recap or a PDF report, or join a team for a group's shared money.</p>
+      </div>
+      <div class="card">
+        <ul class="ticks">
+          <li>No account needed to start. A sign-in link is used only for backup and teams.</li>
+          <li>No adverts, no tracking tools and no data sold, ever.</li>
+          <li>Hileon AI reads records on the phone only, never on a server.</li>
+          <li>Backups and teams are encrypted on their way to the cloud.</li>
+          <li>Hileon never asks for a person's location, contacts or call history.</li>
+          <li>Anyone can delete everything on their phone, and their cloud copy, at any time.</li>
+        </ul>
+        <p class="note">Full details are in the <a href="/privacy-policy/">privacy policy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-why">
+    <div class="sec-h">
+      <span class="kicker">Why programmes share it</span>
+      <h2 id="h-why">Why programmes share Hileon with participants.</h2>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Training turns into habit</h3><p>What a financial literacy session teaches gets practised every day, on the participant's own phone.</p></div>
+      <div class="card"><h3>There is nothing to run</h3><p>People install it from Google Play. No accounts, servers or licences for the programme to manage.</p></div>
+      <div class="card"><h3>It works where signal doesn't</h3><p>Budgets, records and Hileon AI all work with no internet and no data bundle.</p></div>
+      <div class="card"><h3>It respects privacy</h3><p>Each person's records stay on their own phone, behind their own lock.</p></div>
+      <div class="card"><h3>It speaks their language</h3><p>Fourteen languages and more than 150 currencies, with more languages added on request.</p></div>
+      <div class="card"><h3>It grows with the person</h3><p>A first budget today, then a shop, a savings goal or a group project, all in the same app.</p></div>
+    </div>
+  </section>
+
+  <section class="card end contact" id="contact" aria-labelledby="h-end">
+    <h2 id="h-end">Share Hileon with your participants.</h2>
+    <p>Send them the Google Play link, or ask them to search Google Play for "Hileon Budget Tracker".</p>
+    <div class="acts">
+      <a href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker" target="_blank" rel="noopener" class="cta big">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>Get it on Google Play
+      </a>
+      <a href="Hileon-Guide-for-Programmes.pdf" class="ghost" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Programme guide <small>PDF, 0.8 MB</small>
+      </a>
+    </div>
+    <p class="mail"><a href="mailto:support@hileonapp.com?subject=Hileon%20for%20our%20programme">Talk to us about your programme</a> at support@hileonapp.com</p>
+    <p class="founder">Hileon was built by Terrence Kagurabadza after nine years in monitoring, evaluation and learning on humanitarian and development programmes.</p>
+  </section>
+</main>
+<footer class="sp-foot">
   <div class="wrap">
-    <h2 style="max-width:19em;margin-top:40px">Programmes put money in people's hands. Keeping track of it is left to memory.</h2>
-    <p class="lede" style="margin-top:18px">These are the six things participants say most often, and what Hileon does about each one.</p>
-    <div class="fn">
-      <div><b>"The money is finished before the next payment."</b><span>A monthly budget, a limit for each category, and a warning while there is still time to adjust.</span></div>
-      <div><b>"I can't say where it went."</b><span>Spending is logged in seconds, or read from a photo of the receipt, and shown by category and by month.</span></div>
-      <div><b>"The shop's money and the home's money are mixed."</b><span>Separate Personal and Business books. The business shows its own profit.</span></div>
-      <div><b>"I keep stock, credit and debts in my head."</b><span>Stock counts with low-stock alerts, invoices, and money lent or borrowed with each repayment.</span></div>
-      <div><b>"Nobody knows what the group's money paid for."</b><span>A project has a budget, phases and a record of every contribution and cost.</span></div>
-      <div><b>"Notebooks get lost, and data costs money."</b><span>Everything is kept on the phone, works offline and can be locked with a PIN or fingerprint.</span></div>
+    <a href="/" class="foot-l" aria-label="Hileon home"><svg viewBox="0 0 120 96" fill="none" aria-hidden="true"><path d="M40 14 L96 30 L88 52 L32 36 Z" fill="#3e92dc"/><path d="M30 20 L86 30 L80 50 L26 42 Z" fill="#5bb0ee"/><rect x="14" y="30" width="84" height="54" rx="14" fill="#1a2a3d"/><text x="44" y="64" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="15.5" letter-spacing="-0.3" fill="#ffffff">Hileon</text><rect x="74" y="46" width="34" height="24" rx="9" fill="#ffffff"/><path d="M91 64 V52 M85.5 57 L91 50.5 L96.5 57" stroke="#1a2a3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hileon</span></a>
+    <div class="rights">© 2026 Hileon Budget Tracker</div>
+    <div class="foot-badge"><a href="https://saasbrowser.com/en/saas/1533105/hileon-budget-tracker" target="_blank" rel="nofollow noopener noreferrer"><img src="https://files.saasbrowser.com/kdlxyhe4y2rimpfjx2dsb2ron439" alt="Hileon Budget Tracker - Discover new software products verified badge" width="200" height="133" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/img/badges/saasbrowser-listed.png'" /></a></div>
+    <div class="foot-nav">
+      <a href="/blog/">Blog</a>
+      <a href="/programmes/" aria-current="page">For programmes</a>
+      <a href="/privacy-policy/">Privacy</a>
+      <a href="/terms-of-service/">Terms</a>
+      <a href="/subscriber-rewards/">Rewards</a>
+      <a href="/data-deletion/">Data Deletion</a>
+      <a href="mailto:support@hileonapp.com">Support</a>
     </div>
   </div>
-</section>
-
-<section class="book" style="--c:var(--personal)">
-  <div class="wrap in">
-    <div class="ph"><img src="img/personal-budget.jpg" width="520" height="1125" alt="Budget screen with monthly budget, regular payments and category limits"></div>
-    <div>
-      <h3>Personal</h3>
-      <p class="lede">A household budget that warns early, in the person's own language and currency.</p>
-      <div class="fn">
-        <div><b>A budget for each month</b><span>Set once, or change it month by month when income changes.</span></div>
-        <div><b>Limits by category</b><span>The bar turns amber as a limit gets close.</span></div>
-        <div><b>Log an expense in seconds</b><span>Amount, category, done. Thirteen everyday categories, each with its own picture.</span></div>
-        <div><b>History that can be searched</b><span>Every entry by day, with search and filters. Anything can be edited or removed.</span></div>
-        <div><b>A streak and daily reminders</b><span>A streak on the edge of the screen, and a daily nudge to log (full app), so the habit sticks after training ends.</span></div>
-        <div class="full"><b>Insights in plain words</b><span>A spending health score, this month against last, busiest days, and where the money goes.</span></div>
-        <div class="full"><b>Regular payments</b><span>Rent and school fees entered once, with the days until each is due.</span></div>
-        <div class="full"><b>Receipt scanning</b><span>Photograph a till slip and the items, prices and date are filled in.</span></div>
-        <div><b>Any period</b><span>See a month, a quarter, a year or a chosen range, with clear charts for each.</span></div>
-      </div>
-      <p class="key"><em>Full</em>Part of the full app. Everything else here is free.</p>
-    </div>
-  </div>
-</section>
-
-<section class="book" style="--c:var(--business)">
-  <div class="wrap in">
-    <div class="ph"><img src="img/business-dashboard.jpg" width="520" height="1125" alt="Business dashboard with profit margin ring and net profit for the month"></div>
-    <div>
-      <h3>Business</h3>
-      <p class="lede">For a shop, a market stall or a farm: sales, costs, stock and profit, kept apart from household money.</p>
-      <div class="fn">
-        <div><b>Profit at a glance</b><span>The ring shows how much of each sale the business keeps, with net profit for the month.</span></div>
-        <div><b>Sales and invoices</b><span>A quick sale in two taps, or a full invoice with the customer's name, paid or unpaid, to share or print.</span></div>
-        <div><b>Stock that counts itself</b><span>Each sale reduces stock. Cost, selling price and margin per item, with a low-stock alert.</span></div>
-        <div><b>Costs by type</b><span>Rent, wages, supplies, transport and more, so the owner sees what is eating the profit.</span></div>
-        <div><b>Tax set aside</b><span>Enter the local VAT or tax rate once and the app shows how much to reserve.</span></div>
-        <div class="full"><b>Scan supplier invoices</b><span>Till slips and full A4 invoices are read into separate cost lines.</span></div>
-        <div class="full"><b>Recurring costs, with approval</b><span>Rent and wages are set up once. The app asks before logging each payment.</span></div>
-        <div class="full"><b>Business insights</b><span>Profit and loss by month, a financial health score, and sales and costs by category.</span></div>
-      </div>
-      <p class="key"><em>Full</em>Part of the full app. The free app includes 50 business entries a month.</p>
-    </div>
-  </div>
-</section>
-
-<section class="book" style="--c:var(--project)">
-  <div class="wrap in">
-    <div class="ph"><img src="img/project-overview.jpg" width="520" height="1125" alt="Project overview for a community borehole with budget used and days left"></div>
-    <div>
-      <h3>Project</h3>
-      <p class="lede">For money a group manages together: a borehole, a classroom block, a bulk purchase of inputs.</p>
-      <div class="fn">
-        <div><b>A budget and a deadline</b><span>How much is spent, how much is left and how many days remain.</span></div>
-        <div><b>Phases</b><span>Survey, drilling, pump. Each with its own budget and status.</span></div>
-        <div><b>Every cost on record</b><span>Labour, materials, transport, permits, with the supplier's name.</span></div>
-        <div><b>Contributions</b><span>What each member, household or funder has put in.</span></div>
-        <div><b>Paid from the right book</b><span>A cost can come from the project, the Personal budget, a Business, or be split.</span></div>
-        <div><b>Linked books</b><span>Project spending can also show in the Personal or Business book that paid for it.</span></div>
-      </div>
-      <p class="key"><em>Full</em>Project mode is part of the full app: up to 5 projects on Profile Pro or Business Pro, unlimited on Ultimate.</p>
-    </div>
-  </div>
-</section>
-
-<section class="book" style="--c:var(--team)">
-  <div class="wrap in">
-    <div class="ph"><img src="img/team-overview.jpg" width="520" height="1125" alt="Team overview for a shop: team sales, what needs attention and performance by person"></div>
-    <div>
-      <h3>Team</h3>
-      <p class="lede">One dashboard for a shop, a project or a household. Each person logs on their own phone; the lead sees everything in one place.</p>
-      <div class="fn">
-        <div><b>Three kinds of team</b><span>A shop's staff, a project committee, or a family sharing one household budget.</span></div>
-        <div><b>Join with a code</b><span>The lead makes a code or QR for each person. It works once, for 48 hours.</span></div>
-        <div><b>Each person's permissions</b><span>Add sales, add expenses (or only with approval), manage stock, see totals, edit their own entries for 24 hours.</span></div>
-        <div><b>Approvals</b><span>Entries that need the lead's approval wait until approved or rejected.</span></div>
-        <div><b>Cash up at the end of the day</b><span>Staff count the cash and send it. The lead sees whether it is exact, over or short.</span></div>
-        <div><b>Performance by person</b><span>Who logged what in the period, with every entry in the activity list.</span></div>
-        <div><b>Works with weak signal</b><span>Entries are saved on the phone and sent when a connection returns.</span></div>
-        <div><b>Private where it matters</b><span>A shop's cost prices stay on the owner's phone. A family member's own spending stays private.</span></div>
-      </div>
-      <p class="key"><em>Full</em>Everyone in a team needs a paid plan: Business Pro for a shop, Profile Pro for a family budget, a plan with projects for a project. Teams use the internet to sync.</p>
-    </div>
-  </div>
-</section>
-
-<section class="book" style="--c:var(--goals)">
-  <div class="wrap in">
-    <div class="ph"><img src="img/goals.jpg" width="520" height="1125" alt="Savings goals funded from the month's surplus, with progress and an estimated finish date"></div>
-    <div>
-      <h3>Goals</h3>
-      <p class="lede">Saving for school fees, an emergency fund or solar lights, from what is left of each month's budget.</p>
-      <div class="fn">
-        <div><b>A target and a deadline</b><span>Name the goal, the amount needed and, if wanted, the date to reach it.</span></div>
-        <div><b>Split the surplus</b><span>Each goal takes a share of what is left at month end, set as a percentage.</span></div>
-        <div><b>Saved at month end</b><span>On the last day of the month each goal collects its share, recorded as a real entry.</span></div>
-        <div><b>Honest about hard months</b><span>When spending reaches the budget there is no surplus, so the goal skips that month.</span></div>
-        <div><b>An estimated finish date</b><span>Worked out from how much goes in each month.</span></div>
-        <div><b>From goal to project</b><span>A reached goal can become a project, ready to track the spending.</span></div>
-      </div>
-      <p class="key"><em>Full</em>Goals are part of the full app (Profile Pro and Ultimate).</p>
-    </div>
-  </div>
-</section>
-
-<section class="book" style="--c:var(--loan)">
-  <div class="wrap in">
-    <div class="ph"><img src="img/loans.jpg" width="520" height="1125" alt="Loan Center showing the net position and each loan with its repayments"></div>
-    <div>
-      <h3>Loans</h3>
-      <p class="lede">Money lent to neighbours and borrowed from a savings group, with every repayment written down.</p>
-      <div class="fn">
-        <div><b>Lent or borrowed</b><span>The name of the person or group, the amount, the date given and the date due.</span></div>
-        <div><b>Interest, if any</b><span>None, or a flat amount on top of what was lent.</span></div>
-        <div><b>Repayments in parts</b><span>Each payment with its date, until the loan shows as paid.</span></div>
-        <div><b>Outside the budget</b><span>Loans are kept apart from spending, so the month's budget stays honest.</span></div>
-        <div><b>Business loans</b><span>Kept separate for the business. Only the interest counts in profit and loss.</span></div>
-        <div><b>The net position</b><span>What is owed to the person against what they owe, in one number.</span></div>
-      </div>
-      <p class="key"><em>Full</em>The Loan Center is part of the full app: personal loans on Profile Pro, business loans on Business Pro, both on Ultimate.</p>
-    </div>
-  </div>
-</section>
-
-<section class="every">
-  <div class="wrap">
-    <h2>In every book</h2>
-    <div class="fn">
-      <div class="full"><b>Hileon AI</b><span>Answers money questions, gives tips and makes PDF reports. It runs on the phone itself and uses no outside AI service.</span></div>
-      <div><b>Private and locked</b><span>Records stay on the person's phone, behind a PIN or fingerprint.</span></div>
-      <div class="full"><b>Backup and export</b><span>Back up to a file or to the cloud with an email link, and export to a spreadsheet.</span></div>
-      <div class="full"><b>Alerts</b><span>Budget nearly used, stock running low, a project deadline coming up.</span></div>
-    </div>
-    <p class="langs" aria-label="Fourteen languages">
-      <span>English</span><span lang="fr">Français</span><span lang="pt">Português</span><span lang="sw">Kiswahili</span><span lang="es">Español</span><span lang="de">Deutsch</span><span lang="id">Indonesia</span><span lang="ru">Русский</span><span lang="ar">العربية</span><span lang="ur">اردو</span><span lang="am">አማርኛ</span><span lang="hi">हिन्दी</span><span lang="bn">বাংলা</span><span lang="ja">日本語</span>
-    </p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Why programmes share Hileon with participants</h2>
-    <div class="fn">
-      <div><b>It costs the programme nothing</b><span>The core of the app is free for every participant, for good.</span></div>
-      <div><b>There is nothing to run</b><span>People install it from Google Play. No accounts, servers or licences to manage.</span></div>
-      <div><b>Training turns into habit</b><span>What a financial literacy session teaches gets practised every day.</span></div>
-      <div><b>It respects privacy</b><span>Each person's records stay on their own phone.</span></div>
-      <div><b>It speaks their language</b><span>Fourteen languages and more than 150 currencies.</span></div>
-      <div><b>It works where signal doesn't</b><span>Everything runs offline, on low-cost Android phones.</span></div>
-    </div>
-
-    <h2 style="margin-top:72px;font-size:clamp(24px,3vw,32px)">What is free, and what the full app adds</h2>
-    <table>
-      <tr><th>Free for everyone</th><th>The full app adds</th></tr>
-      <tr><td>Unlimited personal spending records</td><td>Receipt and invoice scanning</td></tr>
-      <tr><td>Monthly budget, charts and category limits</td><td>Hileon AI and PDF reports on the phone</td></tr>
-      <tr><td>History, search and any period</td><td>Personal and business insights</td></tr>
-      <tr><td>Invoices and stock, 50 business entries a month</td><td>Project mode and savings goals</td></tr>
-      <tr><td>Streak and the weekly recap</td><td>Loans, recurring payments and costs</td></tr>
-      <tr><td>PIN or fingerprint lock</td><td>Teams for shops, projects and families</td></tr>
-      <tr><td>Offline use, 14 languages, no adverts</td><td>Alerts, backups, spreadsheet export, more businesses</td></tr>
-    </table>
-    <p class="small">Every new user gets the full app free for the first 7 days. After that it is a subscription through Google Play, priced in local currency. The free app keeps working without one.</p>
-  </div>
-</section>
-
-<section class="end">
-  <div class="wrap">
-    <h2>Share it with your participants</h2>
-    <p class="lede">Send them the Google Play link, or ask them to search Google Play for "Hileon Budget Tracker".</p>
-    <a class="cta" href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker">Get it on Google Play</a>
-    <a class="sub" href="Hileon-Guide-for-Programmes.pdf">Download the 15-page guide (PDF)</a>
-    <dl>
-      <dt>Questions</dt><dd><a href="mailto:support@hileonapp.com">support@hileonapp.com</a></dd>
-      <dt>Website</dt><dd><a href="https://hileonapp.com">hileonapp.com</a></dd>
-    </dl>
-    <p class="by">Hileon was built by Terrence Kagurabadza after nine years in monitoring, evaluation and learning on humanitarian and development programmes.</p>
-  </div>
-</section>
-
+</footer>
+<script src="../js/subpage.js" defer></script>
 </body>
 </html>
