@@ -172,7 +172,6 @@ body{min-height:100vh;overflow-x:hidden;position:relative;line-height:1.6}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 ::selection{background:rgba(var(--emerald-rgb),0.28);color:var(--ink)}
-body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor .magnetic, body.has-cursor .lang{cursor:none}
 
 /* ═══════════ LIVING AGATE BACKGROUND ═══════════ */
 .bg-field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
@@ -184,8 +183,8 @@ body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor .mag
 .motes{will-change:transform}
 .mote{position:absolute;width:3px;height:3px;border-radius:1px;background:rgba(var(--gold-rgb),0.55);animation:floatm linear infinite}
 @keyframes floatm{0%{transform:translateY(20px);opacity:0}10%{opacity:.7}90%{opacity:.7}100%{transform:translateY(-120px);opacity:0}}
-.spotlight{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s ease;
-  background:radial-gradient(440px circle at var(--mx,50%) var(--my,50%),rgba(var(--gold-rgb),0.06),transparent 60%)}
+.spotlight{position:fixed;top:0;left:0;width:880px;height:880px;margin:-440px 0 0 -440px;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s ease;will-change:transform;
+  background:radial-gradient(circle,rgba(var(--gold-rgb),0.06),transparent 60%)}
 .grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.045;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
@@ -195,9 +194,11 @@ body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor .mag
   background-size:54px 54px;
   -webkit-mask:radial-gradient(125% 85% at 50% 0%,#000 0%,transparent 72%);mask:radial-gradient(125% 85% at 50% 0%,#000 0%,transparent 72%)}
 .vignette{position:fixed;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 200px 30px rgba(120,90,50,0.10)}
-.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:9000;pointer-events:none;border-radius:50%}
+
+.cursor-ring{position:fixed;top:0;left:0;z-index:9000;pointer-events:none;border-radius:50%;will-change:transform;opacity:0;transition:opacity .2s ease}
+.cursor-ring.on{opacity:1}
 .cursor-dot{width:6px;height:6px;background:var(--emerald);margin:-3px 0 0 -3px}
-.cursor-ring{width:34px;height:34px;border:1.5px solid rgba(var(--emerald-rgb),0.6);margin:-17px 0 0 -17px;transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),border-color .25s ease,background .25s ease}
+.cursor-ring{width:30px;height:30px;border:1.5px solid rgba(var(--emerald-rgb),0.5);margin:-15px 0 0 -15px;transition:opacity .2s ease,width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),border-color .25s ease,background .25s ease}
 .cursor-ring.hot{width:54px;height:54px;margin:-27px 0 0 -27px;background:rgba(var(--emerald-rgb),0.08);border-color:rgba(var(--emerald-rgb),0.9)}
 
 /* ═══════════ PRELOADER: gold leaf, first visit only (step 10) ═══════════ */
@@ -1223,7 +1224,6 @@ footer{padding:12px 0}
 
 <!-- cursor -->
 <div class="cursor-ring" id="cRing" aria-hidden="true"></div>
-<div class="cursor-dot" id="cDot" aria-hidden="true"></div>
 
 <!-- preloader -->
 <div class="preloader" id="pre" aria-hidden="true">
@@ -1799,17 +1799,16 @@ footer{padding:12px 0}
     },true);
   }
 
-  /* cursor */
-  if(pointerFX){
-    document.body.classList.add('has-cursor');
-    var dot=$('#cDot'),ring=$('#cRing'),mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
-    window.addEventListener('pointermove',function(e){ mx=e.clientX;my=e.clientY; dot.style.transform='translate('+mx+'px,'+my+'px)'; });
-    (function loop(){ rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18; ring.style.transform='translate('+rx+'px,'+ry+'px)'; requestAnimationFrame(loop); })();
-    $$('a,button,.magnetic,.lang').forEach(function(el){ el.addEventListener('pointerenter',function(){ring.classList.add('hot');}); el.addEventListener('pointerleave',function(){ring.classList.remove('hot');}); });
+  /* cursor: normal system pointer, with a light ring that sits right on it */
+  var spot=(ambient&&!coarse)?$('#spotlight'):null, ring=pointerFX?$('#cRing'):null;
+  if(spot) spot.style.opacity='1';
+  if(spot||ring){
+    var px=innerWidth/2, py=innerHeight/2, queued=false;
+    var paint=function(){ queued=false; var t='translate3d('+px+'px,'+py+'px,0)'; if(ring) ring.style.transform=t; if(spot) spot.style.transform=t; };
+    window.addEventListener('pointermove',function(e){ if(e.pointerType&&e.pointerType!=='mouse'&&e.pointerType!=='pen') return; px=e.clientX; py=e.clientY; if(ring&&!ring.classList.contains('on')) ring.classList.add('on'); if(!queued){ queued=true; requestAnimationFrame(paint); } },{passive:true});
+    document.addEventListener('pointerleave',function(){ if(ring) ring.classList.remove('on'); });
+    if(ring) $$('a,button,.magnetic,.lang').forEach(function(el){ el.addEventListener('pointerenter',function(){ring.classList.add('hot');}); el.addEventListener('pointerleave',function(){ring.classList.remove('hot');}); });
   }
-
-  /* spotlight */
-  if(ambient&&!coarse){ var spot=$('#spotlight'); if(spot){ spot.style.opacity='1'; window.addEventListener('pointermove',function(e){ spot.style.setProperty('--mx',e.clientX+'px'); spot.style.setProperty('--my',e.clientY+'px'); }); } }
 
   /* magnetic */
   if(pointerFX&&hasGSAP){
