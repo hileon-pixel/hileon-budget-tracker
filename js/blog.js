@@ -138,6 +138,20 @@
         (Math.abs(diff) < 0.005 ? 'You have paid exactly your share.' :
          diff > 0 ? 'You have paid ' + money(paid) + ', so the others owe you <strong>' + money(diff) + '</strong> between them.' :
          'You have paid ' + money(paid) + ', so you still owe <strong>' + money(-diff) + '</strong>.');
+    },
+    pots: function (box) {
+      var names = ['car upkeep', 'insurance', 'gifts', 'school costs', 'home repairs'], year = 0, top = 0, topName = '';
+      for (var n = 1; n <= 5; n++) {
+        var v = val(box, 'p' + n); year += v;
+        if (v > top) { top = v; topName = names[n - 1]; }
+      }
+      var b = $('[data-bar]', box), out = $('[data-out]', box);
+      b.style.width = (year ? top / year * 100 : 0) + '%';
+      b.classList.toggle('over', false);
+      out.classList.toggle('warn', false);
+      if (!year) { out.textContent = 'Type a yearly cost in any box to see what to set aside.'; return; }
+      out.innerHTML = 'Set aside about <strong>' + money(year / 12) + '</strong> a month in total, which covers <strong>' + money(year) + '</strong> of bills a year.' +
+        ' Your biggest pot is ' + topName + ', at ' + money(top / 12) + ' a month.';
     }
   };
   $$('.calc[data-calc]').forEach(function (box) {
