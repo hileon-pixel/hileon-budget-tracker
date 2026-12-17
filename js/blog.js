@@ -152,6 +152,59 @@
       if (!year) { out.textContent = 'Type a yearly cost in any box to see what to set aside.'; return; }
       out.innerHTML = 'Set aside about <strong>' + money(year / 12) + '</strong> a month in total, which covers <strong>' + money(year) + '</strong> of bills a year.' +
         ' Your biggest pot is ' + topName + ', at ' + money(top / 12) + ' a month.';
+    },
+    payoff: function (box) {
+      var owed = val(box, 'owed'), rate = val(box, 'rate'), pay = val(box, 'pay'), r = rate / 1200;
+      var b = $('[data-bar]', box), out = $('[data-out]', box);
+      var run = function (p) { var bal = owed, m = 0, i = 0; while (bal > 0.005 && m < 600) { var it = bal * r; if (p <= it) return null; i += it; bal = bal + it - p; m++; } return { m: m, i: i }; };
+      if (!owed) { b.style.width = '0%'; out.classList.toggle('warn', false); out.textContent = 'Type what you owe to see how long it takes.'; return; }
+      var a = run(pay), dbl = run(pay * 2);
+      out.classList.toggle('warn', !a);
+      b.classList.toggle('over', !a);
+      if (!a) { b.style.width = '100%'; out.innerHTML = 'At ' + money(pay) + ' a month the interest grows faster than you pay, so the balance <strong>never clears</strong>. Raise the monthly amount.'; return; }
+      b.style.width = Math.min(100, a.i / owed * 100) + '%';
+      var yrs = a.m >= 12 ? ' (about ' + fmt(a.m / 12, 1) + ' years)' : '';
+      out.innerHTML = 'Paying ' + money(pay) + ' a month clears it in <strong>' + a.m + ' months</strong>' + yrs + ', with about <strong>' + money(a.i) + '</strong> in interest.' +
+        (dbl ? ' Paying ' + money(pay * 2) + ' instead would take ' + dbl.m + ' months and save you ' + money(a.i - dbl.i) + '.' : '');
+    },
+    subs: function (box) {
+      var all = val(box, 'all'), unused = Math.min(val(box, 'unused'), val(box, 'all')), yrs = Math.max(1, val(box, 'yrs'));
+      var b = $('[data-bar]', box), out = $('[data-out]', box);
+      b.style.width = (all ? unused / all * 100 : 0) + '%';
+      b.classList.toggle('over', all > 0 && unused / all > 0.25);
+      out.classList.toggle('warn', false);
+      if (!all) { out.textContent = 'Type what your subscriptions cost each month.'; return; }
+      out.innerHTML = 'Your subscriptions cost <strong>' + money(all * 12) + '</strong> a year. The ones you don\'t use take <strong>' + money(unused * 12) + '</strong> of that, which is ' +
+        money(unused * 12 * yrs) + ' over ' + fmt(yrs) + (yrs === 1 ? ' year' : ' years') + ' if nothing changes.';
+    },
+    runway: function (box) {
+      var cash = val(box, 'cash'), costs = val(box, 'costs'), target = Math.max(1, val(box, 'target'));
+      var b = $('[data-bar]', box), out = $('[data-out]', box);
+      if (!costs) { b.style.width = '0%'; out.classList.toggle('warn', false); out.textContent = 'Type your monthly costs to see how long your cash lasts.'; return; }
+      var week = costs * 12 / 52, weeks = cash / week, gap = target * week - cash;
+      b.style.width = Math.min(100, weeks / target * 100) + '%';
+      b.classList.toggle('over', weeks < 4);
+      out.classList.toggle('warn', weeks < 4);
+      out.innerHTML = 'Your cash covers about <strong>' + fmt(weeks, 1) + ' weeks</strong> of costs. ' +
+        (gap > 0 ? 'To reach ' + fmt(target) + ' weeks you need <strong>' + money(gap) + '</strong> more, or ' + money(gap / 12) + ' a month put aside for a year.' : 'That already meets your target of ' + fmt(target) + ' weeks.');
+    },
+    buffer: function (box) {
+      var total = val(box, 'total'), pct = val(box, 'pct'), b = $('[data-bar]', box), out = $('[data-out]', box);
+      var hold = total * pct / 100, plan = total - hold;
+      b.style.width = Math.min(100, pct / 30 * 100) + '%';
+      b.classList.toggle('over', pct < 10);
+      out.classList.toggle('warn', false);
+      if (!total) { out.textContent = 'Type what you can spend to see the split.'; return; }
+      out.innerHTML = 'Plan the work around <strong>' + money(plan) + '</strong> and keep <strong>' + money(hold) + '</strong> untouched for surprises. If nothing goes wrong, that money is yours to keep or put toward finishing touches.';
+    },
+    shop: function (box) {
+      var week = val(box, 'week'), pct = val(box, 'pct'), b = $('[data-bar]', box), out = $('[data-out]', box);
+      var save = week * pct / 100;
+      b.style.width = Math.min(100, pct / 30 * 100) + '%';
+      b.classList.toggle('over', false);
+      out.classList.toggle('warn', false);
+      if (!week) { out.textContent = 'Type a normal week of food shopping to see the yearly saving.'; return; }
+      out.innerHTML = 'Spending ' + money(save) + ' less each week saves about <strong>' + money(save * 52) + '</strong> a year. A 2.4% price rise would add about ' + money(week * 52 * 0.024) + ' to the same shop' + (pct > 2.4 ? ', so the cut more than covers it.' : '.');
     }
   };
   $$('.calc[data-calc]').forEach(function (box) {
