@@ -177,6 +177,20 @@
       out.innerHTML = 'Your subscriptions cost <strong>' + money(all * 12) + '</strong> a year. The ones you don\'t use take <strong>' + money(unused * 12) + '</strong> of that, which is ' +
         money(unused * 12 * yrs) + ' over ' + fmt(yrs) + (yrs === 1 ? ' year' : ' years') + ' if nothing changes.';
     },
+    giftcards: function (box) {
+      var cards = [], total = 0, soon = 0;
+      for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      bar.style.width = (total ? soon / total * 100 : 0) + '%';
+      bar.classList.toggle('over', soon > 0);
+      out.classList.toggle('warn', false);
+      if (!total) { out.textContent = 'Type a balance in any card to see what they are worth.'; return; }
+      cards.sort(function (a, c) { return (a.m > 0 ? a.m : 999) - (c.m > 0 ? c.m : 999); });
+      var first = cards[0];
+      out.innerHTML = 'Your cards are worth <strong>' + money(total) + '</strong>. Use <strong>card ' + first.n + '</strong> first' +
+        (first.m > 0 ? ', since it expires in ' + fmt(first.m) + (first.m === 1 ? ' month' : ' months') + '.' : '. None of them expire, so give each a spend-by date anyway.') +
+        (soon > 0 ? ' ' + money(soon) + ' of it expires within three months.' : '');
+    },
     runway: function (box) {
       var cash = val(box, 'cash'), costs = val(box, 'costs'), target = Math.max(1, val(box, 'target'));
       var b = $('[data-bar]', box), out = $('[data-out]', box);
