@@ -225,6 +225,18 @@
       out.innerHTML = left >= 0 ? 'You have <strong>' + money(left) + '</strong> for everyday spending, about <strong>' + money(left / days) + '</strong> a day for ' + fmt(days) + ' days.' :
         'Your bills and festive amount come to <strong>' + money(-left) + '</strong> more than you have. Trim the festive amount first.';
     },
+    schoolyear: function (box) {
+      var fees = val(box, 'fees'), terms = Math.max(1, val(box, 'terms')), uni = val(box, 'uni'), books = val(box, 'books'),
+        bus = val(box, 'bus'), months = val(box, 'months'), other = val(box, 'other'), kids = Math.max(1, val(box, 'kids'));
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      var total = (fees + uni + books + bus * months + other) * kids, first = (fees / terms + uni + books + (months > 0 ? bus : 0)) * kids, rest = total - first;
+      out.classList.toggle('warn', false);
+      if (!total) { bar.style.width = '0%'; out.textContent = 'Type the school costs for one child.'; return; }
+      bar.style.width = Math.min(100, first / total * 100) + '%';
+      bar.classList.toggle('over', false);
+      out.innerHTML = 'The school year costs <strong>' + money(total) + '</strong>. About <strong>' + money(first) + '</strong> is due before the first day, and the other ' +
+        money(rest) + ' works out to <strong>' + money(rest / 12) + '</strong> a month if you start setting it aside now.';
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
