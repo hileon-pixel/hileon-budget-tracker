@@ -202,6 +202,29 @@
         (diff >= 0 ? 'That is ' + money(diff) + ' more each month, or <strong>' + money(yr) + '</strong> a year.' : 'That is ' + money(-diff) + ' less each month, or ' + money(-yr) + ' a year.') +
         (yr > a ? ' The extra in a year is more than one month\'s repayment, so put the new amount in your budget now.' : '');
     },
+    bonussplit: function (box) {
+      var bonus = val(box, 'bonus'), need = val(box, 'need'), debt = val(box, 'debt');
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      if (!bonus) { bar.style.width = '0%'; out.classList.toggle('warn', false); out.textContent = 'Type your bonus to see a split.'; return; }
+      var jan = Math.min(need, bonus), rest = bonus - jan, d = Math.min(debt, rest / 2); rest -= d;
+      var each = rest / 3;
+      bar.style.width = Math.min(100, (jan + d) / bonus * 100) + '%';
+      bar.classList.toggle('over', need > bonus);
+      out.classList.toggle('warn', need > bonus);
+      if (need >= bonus) { out.innerHTML = 'All of it, <strong>' + money(bonus) + '</strong>, goes to what January needs' + (need > bonus ? ', and you are still ' + money(need - bonus) + ' short, so look at those bills first.' : '.'); return; }
+      out.innerHTML = 'Put <strong>' + money(jan) + '</strong> aside for January' + (d > 0 ? ', <strong>' + money(d) + '</strong> against the debt' : '') +
+        ', then about <strong>' + money(each) + '</strong> each to your safety net, one goal and something to enjoy. Change the split to suit you.';
+    },
+    paygap: function (box) {
+      var now = val(box, 'now'), bills = val(box, 'bills'), fest = val(box, 'fest'), days = Math.max(1, val(box, 'days'));
+      var bar = $('[data-bar]', box), out = $('[data-out]', box), left = now - bills - fest;
+      if (!now) { bar.style.width = '0%'; out.classList.toggle('warn', false); out.textContent = 'Type the money you have now.'; return; }
+      bar.style.width = Math.max(0, Math.min(100, left / now * 100)) + '%';
+      bar.classList.toggle('over', left < 0);
+      out.classList.toggle('warn', left < 0);
+      out.innerHTML = left >= 0 ? 'You have <strong>' + money(left) + '</strong> for everyday spending, about <strong>' + money(left / days) + '</strong> a day for ' + fmt(days) + ' days.' :
+        'Your bills and festive amount come to <strong>' + money(-left) + '</strong> more than you have. Trim the festive amount first.';
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
