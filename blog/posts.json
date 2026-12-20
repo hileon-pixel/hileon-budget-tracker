@@ -1,5 +1,33 @@
 [
  {
+  "slug": "loan-rates-2027-repayments",
+  "url": "/blog/loan-rates-2027-repayments/",
+  "title": "Interest rates went up in much of the world this year. Check what your loan costs in January",
+  "excerpt": "A rate change in a press release feels far away until the January repayment leaves your account. A ten-minute check for every loan you have.",
+  "category": "Loans",
+  "tone": "garnet",
+  "date": "20 December 2026",
+  "iso": "2026-12-20T13:00:00Z",
+  "mins": 5,
+  "img": "/img/blog/loan-rates-2027-repayments-720.webp",
+  "srcset": "/img/blog/loan-rates-2027-repayments-720.webp 720w, /img/blog/loan-rates-2027-repayments-960.webp 960w, /img/blog/loan-rates-2027-repayments-1600.webp 1600w",
+  "alt": "A brass house key on a ring lies on a blank ledger sheet on a blue stepping stone, tied by a thin red thread that rises into a gold-leaf sky to an outlined percent sign, beside a plum garden wall and a red maple tree"
+ },
+ {
+  "slug": "post-christmas-sales-list",
+  "url": "/blog/post-christmas-sales-list/",
+  "title": "The sales start the day after Christmas. Write your list and your limit before they do",
+  "excerpt": "The best deal in the sales is often the thing you decided not to buy. Here is how to write a list and a limit before the shops open.",
+  "category": "Personal",
+  "tone": "jade",
+  "date": "20 December 2026",
+  "iso": "2026-12-20T07:00:00Z",
+  "mins": 5,
+  "img": "/img/blog/post-christmas-sales-list-720.webp",
+  "srcset": "/img/blog/post-christmas-sales-list-720.webp 720w, /img/blog/post-christmas-sales-list-960.webp 960w, /img/blog/post-christmas-sales-list-1600.webp 1600w",
+  "alt": "A huge blank paper price tag hangs on a string from a gold-leaf sky in front of a plum shop doorway with a jade roof, above a folded shopping list held down by a brass coin and a few pink petals on a blue stone step"
+ },
+ {
   "slug": "gift-cards-are-money",
   "url": "/blog/gift-cards-are-money/",
   "title": "Got gift cards this Christmas? Put them in your budget like the money they are",

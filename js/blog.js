@@ -177,6 +177,31 @@
       out.innerHTML = 'Your subscriptions cost <strong>' + money(all * 12) + '</strong> a year. The ones you don\'t use take <strong>' + money(unused * 12) + '</strong> of that, which is ' +
         money(unused * 12 * yrs) + ' over ' + fmt(yrs) + (yrs === 1 ? ' year' : ' years') + ' if nothing changes.';
     },
+    saleslist: function (box) {
+      var limit = val(box, 'limit'), spend = 0, full = 0;
+      for (var n = 1; n <= 4; n++) { var nn = val(box, 'n' + n), ss = val(box, 's' + n); if (ss > 0 || nn > 0) { spend += ss > 0 ? ss : nn; full += nn > 0 ? nn : ss; } }
+      var bar = $('[data-bar]', box), out = $('[data-out]', box), left = limit - spend, saved = Math.max(0, full - spend);
+      bar.style.width = (limit ? Math.min(100, spend / limit * 100) : 0) + '%';
+      bar.classList.toggle('over', limit > 0 && spend > limit);
+      out.classList.toggle('warn', limit > 0 && spend > limit);
+      if (!spend) { out.textContent = 'Type a price for at least one item.'; return; }
+      if (!limit) { out.innerHTML = 'Your list comes to <strong>' + money(spend) + '</strong>, saving ' + money(saved) + ' on full price. Set a limit to see whether it fits.'; return; }
+      out.innerHTML = 'You spend <strong>' + money(spend) + '</strong> and save ' + money(saved) + ' on full price. ' +
+        (left >= 0 ? 'That leaves <strong>' + money(left) + '</strong> of your limit.' : 'That is <strong>' + money(-left) + '</strong> over your limit, so something on the list has to wait.');
+    },
+    loanrate: function (box) {
+      var owed = val(box, 'owed'), years = val(box, 'years'), r1 = val(box, 'r1'), r2 = val(box, 'r2');
+      var bar = $('[data-bar]', box), out = $('[data-out]', box), months = Math.round(years * 12);
+      var pay = function (r) { var i = r / 1200; return i ? owed * i / (1 - Math.pow(1 + i, -months)) : owed / months; };
+      if (!owed || !months) { bar.style.width = '0%'; out.classList.toggle('warn', false); out.textContent = 'Type what you owe and the years left.'; return; }
+      var a = pay(r1), b = pay(r2), diff = b - a, yr = diff * 12;
+      bar.style.width = Math.min(100, Math.abs(diff) / a * 1000) + '%';
+      bar.classList.toggle('over', yr > a);
+      out.classList.toggle('warn', yr > a);
+      out.innerHTML = 'Your repayment goes from <strong>' + money(a) + '</strong> to <strong>' + money(b) + '</strong> a month. ' +
+        (diff >= 0 ? 'That is ' + money(diff) + ' more each month, or <strong>' + money(yr) + '</strong> a year.' : 'That is ' + money(-diff) + ' less each month, or ' + money(-yr) + ' a year.') +
+        (yr > a ? ' The extra in a year is more than one month\'s repayment, so put the new amount in your budget now.' : '');
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
