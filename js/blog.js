@@ -237,6 +237,28 @@
       out.innerHTML = 'The school year costs <strong>' + money(total) + '</strong>. About <strong>' + money(first) + '</strong> is due before the first day, and the other ' +
         money(rest) + ' works out to <strong>' + money(rest / 12) + '</strong> a month if you start setting it aside now.';
     },
+    raisecheck: function (box) {
+      var pay = val(box, 'pay'), pct = val(box, 'pct'), up = pay * pct / 100, rise = 0;
+      for (var n = 1; n <= 4; n++) { rise += val(box, 'n' + n) - val(box, 'o' + n); }
+      var left = up - rise, bar = $('[data-bar]', box), out = $('[data-out]', box);
+      if (!pay) { bar.style.width = '0%'; out.classList.toggle('warn', false); out.textContent = 'Type your take-home pay to see what the raise is worth.'; return; }
+      bar.style.width = (up > 0 ? Math.max(0, Math.min(100, rise / up * 100)) : (rise > 0 ? 100 : 0)) + '%';
+      bar.classList.toggle('over', left < 0);
+      out.classList.toggle('warn', left < 0);
+      out.innerHTML = 'Your raise adds <strong>' + money(up) + '</strong> a month and your bills go up by <strong>' + money(rise) + '</strong>. ' +
+        (left >= 0 ? 'That leaves <strong>' + money(left) + '</strong> a month, or ' + money(left * 12) + ' a year, to give a job.' :
+          'That is <strong>' + money(-left) + '</strong> less a month, or ' + money(-left * 12) + ' over the year, before tax takes its share of the raise.');
+    },
+    perguest: function (box) {
+      var budget = val(box, 'budget'), guests = Math.max(1, val(box, 'guests')), hold = Math.min(50, val(box, 'hold'));
+      var bar = $('[data-bar]', box), out = $('[data-out]', box), plan = budget * (1 - hold / 100), food = plan / 2;
+      out.classList.toggle('warn', false);
+      if (!budget) { bar.style.width = '0%'; out.textContent = 'Type your total budget to see what each guest can cost.'; return; }
+      bar.style.width = (100 - hold) + '%';
+      bar.classList.toggle('over', hold < 5);
+      out.innerHTML = 'You have <strong>' + money(plan) + '</strong> to plan with and ' + money(budget - plan) + ' held back. About ' + money(food) +
+        ' goes to venue and food, which is <strong>' + money(food / guests) + '</strong> a guest for ' + fmt(guests) + ' guests.';
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
