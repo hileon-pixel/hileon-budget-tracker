@@ -259,6 +259,17 @@
       out.innerHTML = 'You have <strong>' + money(plan) + '</strong> to plan with and ' + money(budget - plan) + ' held back. About ' + money(food) +
         ' goes to venue and food, which is <strong>' + money(food / guests) + '</strong> a guest for ' + fmt(guests) + ' guests.';
     },
+    nospend: function (box) {
+      var spend = val(box, 'spend'), cut = Math.min(100, val(box, 'cut')), move = Math.min(100, val(box, 'move')), goal = val(box, 'goal');
+      var bar = $('[data-bar]', box), out = $('[data-out]', box), saved = spend * cut / 100, kept = saved * move / 100, loose = saved - kept;
+      out.classList.toggle('warn', false);
+      if (!saved) { bar.style.width = '0%'; bar.classList.toggle('over', false); out.textContent = 'Type what you usually spend on the things you plan to cut.'; return; }
+      bar.style.width = (goal > 0 ? Math.min(100, kept / goal * 100) : move) + '%';
+      bar.classList.toggle('over', move < 50);
+      out.innerHTML = 'You should hold on to about <strong>' + money(saved) + '</strong> in January. Moving ' + fmt(move) + '% on payday puts <strong>' + money(kept) + '</strong> into your goal' +
+        (goal > 0 ? (kept > 0 ? ', and at that pace the goal is reached in about <strong>' + fmt(Math.ceil(goal / kept)) + (Math.ceil(goal / kept) === 1 ? ' month' : ' months') + '</strong>.' : '.') : '.') +
+        (loose > 0 ? ' The other ' + money(loose) + ' stays in your everyday account, where it is easy to spend.' : '');
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
