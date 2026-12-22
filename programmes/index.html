@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hileon for programmes | Hileon Budget Tracker</title>
-<meta name="description" content="Hileon for humanitarian and development programmes: an offline money app in 14 languages that helps participants budget, run a small business, save and keep group records, with every record on their own phone.">
+<meta name="description" content="Hileon for humanitarian and development programmes: an offline money app in 14 languages for household budgets, small business, savings and shared team books, with approvals and Excel reports.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hileon Budget Tracker">
 <meta property="og:title" content="Hileon for programmes: money that lasts until the next payment">
@@ -234,6 +234,33 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
 /* green buttons inside cards keep cream text (the shared .card a rule made it green on green) */
 .card a.cta,.card a.cta:visited{color:var(--cream)}
 </style>
+<link rel="stylesheet" href="../css/device.css">
+<style>
+:root{--well:inset 0 2px 4px rgba(42,33,23,0.10),inset 0 -1px 0 rgba(255,255,255,0.7);--mono:'JetBrains Mono',ui-monospace,monospace}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:500 700;src:url(/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+.kicker,.prog .tag{text-transform:none;letter-spacing:.01em;font-size:.9rem;font-weight:600}
+.shot .dv{--w:228px;margin:0 auto}
+.shot figcaption{margin-top:22px}
+.cap{color:var(--ink)}.cap-say{color:var(--cream)}.cap h3{color:inherit}
+.cap-say .got b{color:var(--cream)}
+.after{margin-top:14px}
+.sub{font-size:clamp(1.35rem,2.4vw,1.6rem);margin:44px 0 14px}.subp{margin:-6px 0 18px;max-width:62ch}
+.team-fig{container-type:inline-size;margin:8px 0 0}.team-fig .dv{--w:min(100cqw,900px);margin:0 auto;box-shadow:inset 0 0 0 .5px rgba(255,250,240,.55),0 0 0 .5px rgba(30,24,16,.55),0 40px 80px -30px rgba(42,33,23,.7)}
+.steps.four{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.two .ticks{margin-top:16px}
+.roles{margin:6px 0 0}.roles div{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.roles dt{font:600 .95rem/1.5 var(--body);color:var(--ink)}.roles dd{margin:0;font-size:.95rem;line-height:1.5}
+.ledger{overflow-x:auto;border-radius:18px;background:rgba(253,250,244,.95);box-shadow:0 0 0 1px var(--line-2)}
+.ledger table{border-collapse:collapse;width:100%;min-width:820px;font-size:.9rem;color:var(--ink)}
+.ledger th{font:600 .84rem/1.3 var(--body);text-align:left;color:var(--cream);background:#294257;padding:12px 14px;white-space:nowrap}
+.ledger td{padding:12px 14px;border-top:1px solid var(--line);white-space:nowrap}.ledger .n{text-align:right;font-variant-numeric:tabular-nums}
+.ledger+.note{margin-top:12px}
+.plan{max-width:76ch;margin-top:26px;font-size:.95rem;color:var(--ink-soft)}
+@media (max-width:1023px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:767px){.shot{max-width:none}}
+@media (max-width:479px){.roles div{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
 </head>
 <body>
 <div class="sp-bg" aria-hidden="true"><picture>
@@ -259,13 +286,13 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
   <header class="top">
     <p class="eyebrow">Hileon for programmes</p>
     <h1>Money that lasts until the next payment.</h1>
-    <p class="lead">Hileon helps the people your programme serves see where their money goes, plan for the next payment and keep honest records for a shop, a harvest or a savings group. It works offline, speaks their language and keeps every record on their own phone.</p>
+    <p class="lead">Hileon helps the people your programme serves see where their money goes, plan for the next payment and keep honest records for a shop, a harvest or a savings group. Field teams and committees can share one book, each logging from their own phone. It works offline, in 14 languages.</p>
     <div class="acts">
       <a href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker" target="_blank" rel="noopener" class="cta big">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>Get it on Google Play
       </a>
       <a href="Hileon-Guide-for-Programmes.pdf" class="ghost" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Programme guide <small>PDF, 3.6 MB</small>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Programme guide <small>PDF, 21 pages, 5 MB</small>
       </a>
     </div>
     <ul class="facts" aria-label="At a glance">
@@ -274,7 +301,7 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
       <li>14 languages</li>
       <li>150+ currencies</li>
       <li>No account needed</li>
-      <li>No adverts</li>
+      <li>Teams on their own phones</li>
     </ul>
   </header>
 
@@ -349,7 +376,7 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
       <div class="card prob"><blockquote>I can't say where it went.</blockquote><p>Spending is logged in seconds, by typing, by voice or from a photo of the receipt, and shown by category and by month.</p></div>
       <div class="card prob"><blockquote>The shop's money and the home's money are mixed.</blockquote><p>Separate Personal and Business books. The business shows its own profit.</p></div>
       <div class="card prob"><blockquote>I keep stock, credit and debts in my head.</blockquote><p>Stock counts with low-stock alerts, invoices, and money lent or borrowed with each repayment.</p></div>
-      <div class="card prob"><blockquote>Nobody knows what the group's money paid for.</blockquote><p>A project has a budget, phases and a record of every contribution and cost.</p></div>
+      <div class="card prob"><blockquote>Nobody knows what the group's money paid for.</blockquote><p>A project shared by the team. Every cost shows who logged it and who approved it.</p></div>
       <div class="card prob"><blockquote>Notebooks get lost, and data costs money.</blockquote><p>Everything is kept on the phone, works with no internet and can be locked with a PIN or fingerprint.</p></div>
     </div>
   </section>
@@ -362,7 +389,7 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     </div>
 
     <article class="card book k-personal" id="book-personal">
-      <figure class="shot"><img src="img/personal-home.jpg" width="520" height="1012" loading="lazy" decoding="async" alt="Hileon home screen showing how much of the month's budget is used and what is left"><figcaption>The home screen: how much of the month's budget is used, and what is left.</figcaption></figure>
+      <figure class="shot"><div class="dv dv-flat"><span class="dv-k v"></span><span class="dv-k p"></span><div class="dv-b"><div class="dv-s"><img src="../img/app/personal-480.webp" srcset="../img/app/personal-480.webp 480w, ../img/app/personal-760.webp 760w" sizes="230px" width="760" height="1630" loading="lazy" decoding="async" alt="Hileon home screen: 84% of the month's budget used, with what is left and a forecast"></div></div></div><figcaption>At 84% of the budget the orb turns amber. The card shows what is left and where the month is heading.</figcaption></figure>
       <div>
         <div class="book-h"><span class="chip">Personal</span><h3>A household budget that warns early</h3></div>
         <p class="intro">In the person's own language and currency, with every account in one place.</p>
@@ -382,7 +409,7 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     </article>
 
     <article class="card book k-business" id="book-business">
-      <figure class="shot"><img src="img/business-dashboard.jpg" width="520" height="1012" loading="lazy" decoding="async" alt="Business dashboard: a glass orb filled to the share of revenue the business keeps, with net profit for the month"><figcaption>The business dashboard: how much of each sale the business keeps.</figcaption></figure>
+      <figure class="shot"><div class="dv dv-flat"><span class="dv-k v"></span><span class="dv-k p"></span><div class="dv-b"><div class="dv-s"><img src="../img/app/business-480.webp" srcset="../img/app/business-480.webp 480w, ../img/app/business-760.webp 760w" sizes="230px" width="760" height="1630" loading="lazy" decoding="async" alt="Business dashboard: half of all sales kept as profit this month"></div></div></div><figcaption>A coffee shop keeping half of its sales as profit this month.</figcaption></figure>
       <div>
         <div class="book-h"><span class="chip">Business</span><h3>Sales, costs, stock and profit</h3></div>
         <p class="intro">For a shop, a market stall or a farm, kept apart from household money.</p>
@@ -400,7 +427,7 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     </article>
 
     <article class="card book k-project" id="book-project">
-      <figure class="shot"><img src="img/project-overview.jpg" width="520" height="1012" loading="lazy" decoding="async" alt="Project overview: budget used, what is left and days to go"><figcaption>A project: budget used, what is left and days to go.</figcaption></figure>
+      <figure class="shot"><div class="dv dv-flat"><span class="dv-k v"></span><span class="dv-k p"></span><div class="dv-b"><div class="dv-s"><img src="../img/app/project-480.webp" srcset="../img/app/project-480.webp 480w, ../img/app/project-760.webp 760w" sizes="230px" width="760" height="1630" loading="lazy" decoding="async" alt="Project overview: 77% of the budget used, 40 days to go"></div></div></div><figcaption>A renovation at 77% of its budget. At this pace the money lasts about 32 more days.</figcaption></figure>
       <div>
         <div class="book-h"><span class="chip">Project</span><h3>Money a group manages together</h3></div>
         <p class="intro">A borehole, a classroom block, a farming season or a bulk purchase of inputs.</p>
@@ -416,25 +443,24 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     </article>
 
     <article class="card book k-team" id="book-team">
-      <figure class="shot"><img src="img/team-overview.jpg" width="520" height="1012" loading="lazy" decoding="async" alt="Team overview for a family: shared spending this month and the family budget"><figcaption>A family team: shared spending and one household budget.</figcaption></figure>
+      <figure class="shot"><div class="dv dv-flat"><span class="dv-k v"></span><span class="dv-k p"></span><div class="dv-b"><div class="dv-s"><img src="../img/app/team-480.webp" srcset="../img/app/team-480.webp 480w, ../img/app/team-760.webp 760w" sizes="230px" width="760" height="1630" loading="lazy" decoding="async" alt="Team home for a water point project: five people, each with a colour in the shared orb"></div></div></div><figcaption>A water point project with five people. Two costs wait for the lead.</figcaption></figure>
       <div>
         <div class="book-h"><span class="chip">Team</span><h3>One dashboard, many phones</h3></div>
         <p class="intro">For a shop, a project committee or a household. Each person logs on their own phone, and the lead sees it all in one place.</p>
         <ul class="feats">
-          <li><b>Three kinds of team</b>A shop's staff, a project committee, or a family sharing one household budget.</li>
-          <li><b>Join with a code</b>The lead makes a code or QR for each person. It works once, for 48 hours.</li>
-          <li><b>Each person's permissions</b>Add sales, add expenses (or only with approval), manage stock, see totals.</li>
-          <li><b>Approvals</b>Entries that need the lead's approval wait until approved or rejected.</li>
-          <li><b>Cash up at the end of the day</b>Staff count the cash and send it. The lead sees whether it is exact, over or short.</li>
-          <li><b>Performance by person</b>Who logged what in the period, with every entry in the activity list.</li>
+          <li><b>One orb, a colour for each person</b>The liquid shows how much of the budget is used, and each layer shows who spent it.</li>
+          <li><b>What needs the lead today</b>Costs waiting for approval and cash not yet counted are on the first screen.</li>
           <li><b>Works with weak signal</b>Entries are saved on the phone and sent when a connection returns.</li>
-          <li><b>Clear about who sees what</b>A shop's cost prices stay on the owner's phone. In a family budget, the family's own settings decide who sees income, balances and goals.</li>
+          <li><b>A list of everyone</b>What each person may do, what they logged this month and when they last logged.</li>
+          <li><b>Cash up at the end of the day</b>Staff count the cash and send it. The lead sees whether it is exact, over or short.</li>
+          <li><b>Clear about who sees what</b>A shop's cost prices stay on the owner's phone. In a family budget, the family decides who sees income, balances and goals.</li>
         </ul>
+        <p class="note"><a href="#teams">How a team is set up and reported on</a></p>
       </div>
     </article>
 
     <article class="card book k-goals" id="book-goals">
-      <figure class="shot"><img src="img/goals.jpg" width="520" height="1012" loading="lazy" decoding="async" alt="Savings goals funded from the month's surplus, with progress and an estimated finish date"><figcaption>Savings goals, each with its progress and an estimated finish date.</figcaption></figure>
+      <figure class="shot"><div class="dv dv-flat"><span class="dv-k v"></span><span class="dv-k p"></span><div class="dv-b"><div class="dv-s"><img src="../img/app/goals-480.webp" srcset="../img/app/goals-480.webp 480w, ../img/app/goals-760.webp 760w" sizes="230px" width="760" height="1630" loading="lazy" decoding="async" alt="A savings goal that is behind its target, with the monthly amount that would close the gap"></div></div></div><figcaption>An emergency fund that is behind. Hileon gives the monthly amount that would close the gap.</figcaption></figure>
       <div>
         <div class="book-h"><span class="chip">Goals</span><h3>Saving from what is left each month</h3></div>
         <p class="intro">School fees, an emergency fund, solar lights or next season's seed.</p>
@@ -450,7 +476,7 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     </article>
 
     <article class="card book k-loans" id="book-loans">
-      <figure class="shot"><img src="img/loans.jpg" width="520" height="1012" loading="lazy" decoding="async" alt="Loan Center showing the net position and each loan with its repayments"><figcaption>The Loan Center: what is owed both ways, and every repayment.</figcaption></figure>
+      <figure class="shot"><div class="dv dv-flat"><span class="dv-k v"></span><span class="dv-k p"></span><div class="dv-b"><div class="dv-s"><img src="../img/app/loans-480.webp" srcset="../img/app/loans-480.webp 480w, ../img/app/loans-760.webp 760w" sizes="230px" width="760" height="1630" loading="lazy" decoding="async" alt="Loans: what is owed both ways, with repayment bars"></div></div></div><figcaption>What is owed both ways, and every repayment.</figcaption></figure>
       <div>
         <div class="book-h"><span class="chip">Loans</span><h3>Money lent and borrowed, written down</h3></div>
         <p class="intro">Money lent to neighbours and borrowed from a savings group, with every repayment on record.</p>
@@ -466,6 +492,100 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     </article>
   </section>
 
+  <section class="sec" id="logging" aria-labelledby="h-log">
+    <div class="sec-h">
+      <span class="kicker">Quick to log</span>
+      <h2 id="h-log">Say it, or photograph the slip.</h2>
+      <p>A record people keep every day has to take seconds. Both ways work on the phone, and the person checks each entry before it is saved.</p>
+    </div>
+    <div class="cap-grid">
+      <article class="cap cap-say" id="capSay">
+        <h3>Tell Hileon what you spent</h3>
+        <p>It picks out the amount, the category and the day, then asks before saving. Or just ask it a question.</p>
+        <div class="pearl"><img src="../img/app/pearl-420.webp" width="420" height="420" alt="The Hileon pearl, which moves as you speak" loading="lazy" decoding="async"/></div>
+        <div class="said"><q>Add 12.50 lunch yesterday</q></div>
+        <div class="got"><span class="dot" aria-hidden="true"></span><div><b>Lunch</b><span class="d">Food, yesterday</span></div><em>12.50</em></div>
+      </article>
+      <article class="cap cap-snap" id="capSnap">
+        <h3>Photograph the receipt</h3>
+        <p>A till slip or a full invoice becomes a list of entries, each with its own category. It is read on your phone and the photo isn't uploaded.</p>
+        <div class="snap">
+          <div class="slip" aria-hidden="true"><b>STONEFIELD HARDWARE</b><small>14 Mill Road, Fernbrook<br/>21/12/2026 13:05</small><div><span>PVC PIPE 50MM x6</span><span>84.00</span></div><div><span>TANK FITTING KIT</span><span>46.50</span></div><div><span>THREAD TAPE x4</span><span>6.00</span></div><div><span>DELIVERY</span><span>18.00</span></div><div class="tot"><span>TOTAL USD</span><span>154.50</span></div></div>
+          <div class="rows"><div class="hd">Stonefield Hardware<span>21 Dec</span></div><ul><li style="--n:0"><div>PVC pipe 50mm x6<small>Materials</small></div><em>84.00</em></li><li style="--n:1"><div>Tank fitting kit<small>Materials</small></div><em>46.50</em></li><li style="--n:2"><div>Thread tape x4<small>Materials</small></div><em>6.00</em></li><li style="--n:3"><div>Delivery<small>Transport</small></div><em>18.00</em></li></ul><div class="ft" style="--n:4">4 expenses<em>USD 154.50</em></div></div>
+        </div>
+      </article>
+    </div>
+    <div class="grid after">
+      <div class="card"><h3>For people who read little</h3><p>Categories have pictures, entries can be spoken and answers can be heard. Which languages the phone hears and speaks depends on the phone, so try it with one or two participants first.</p></div>
+      <div class="card"><h3>Checked against the total</h3><p>If the rows come to more than the total on the paper, Hileon says so. Any row can be changed, removed or added.</p></div>
+      <div class="card"><h3>Keep the paper for audit</h3><p>Hileon keeps the rows, not the photo. If your programme needs the original slip, ask people to keep it.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="teams" aria-labelledby="h-team">
+    <div class="sec-h">
+      <span class="kicker">Team</span>
+      <h2 id="h-team">Many phones, one set of books.</h2>
+      <p>A field officer buys pipes, a volunteer pays for transport, a treasurer records a contribution. Each logs it on their own phone and it arrives in one shared book.</p>
+    </div>
+    <div class="team-fig">
+      <div class="dv dv-tab"><div class="dv-b"><div class="dv-s"><img src="../img/app/tablet-team-800.webp" srcset="../img/app/tablet-team-800.webp 800w, ../img/app/tablet-team-1500.webp 1500w" sizes="(max-width:767px) 94vw, 62vw" width="1500" height="844" loading="lazy" decoding="async" alt="Team home on a tablet: the shared orb, each person's spending, two costs to approve and today's entries"></div></div></div>
+    </div>
+    <h3 class="sub">Setting it up</h3>
+    <ol class="steps four">
+      <li class="card"><h3>Share the book</h3><p>The lead opens Team and shares a project, a business or a family budget.</p></li>
+      <li class="card"><h3>Choose a role</h3><p>Pick a ready-made role for each person, or set each permission by hand.</p></li>
+      <li class="card"><h3>Send the code</h3><p>A code or QR for one person. It works once and runs out after 48 hours.</p></li>
+      <li class="card"><h3>They join</h3><p>The member types or scans it and gives a name. No email or password is needed.</p></li>
+    </ol>
+    <div class="two">
+      <div class="card">
+        <h3>Ready-made roles</h3>
+        <dl class="roles">
+          <div><dt>Worker</dt><dd>Logs project costs and sees the project</dd></div>
+          <div><dt>Needs approval</dt><dd>Logs costs, which count only once the lead approves them</dd></div>
+          <div><dt>Supervisor</dt><dd>Logs costs and money put in, sees the budget and everyone's entries</dd></div>
+          <div><dt>Cashier</dt><dd>Logs sales only</dd></div>
+          <div><dt>Staff</dt><dd>Sales, credit invoices and stock. Costs need approval</dd></div>
+          <div><dt>Manager</dt><dd>Everything, with totals and everyone's entries</dd></div>
+          <div><dt>Family member</dt><dd>Adds family spending and sees everyone's, or only their own</dd></div>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>From the field to the lead</h3>
+        <p>A committee member buys casing pipes at a site with no signal, photographs the slip and carries on. When the phone reaches a connection the cost goes to the chairperson, who approves it from home that evening.</p>
+        <ul class="ticks">
+          <li>A cost that needs approval is not counted until the lead says yes.</li>
+          <li>If it is turned down, the person sees the reason, corrects it and sends it again.</li>
+          <li>When a request is larger than normal, the lead sees what that person usually spends.</li>
+          <li>When someone leaves, they lose access. What they logged stays in the book.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="sub">Ready for the report</h3>
+    <p class="subp">The lead can take the shared book out as an Excel file, or ask Hileon AI for a team report as a PDF.</p>
+    <div class="ledger" role="region" aria-label="Example of the exported transactions" tabindex="0">
+      <table>
+        <thead><tr><th>Phase</th><th>Date</th><th class="n">Amount</th><th>Category</th><th>Site</th><th>Money from</th><th>Logged by</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Drilling</td><td>17 Nov 2026</td><td class="n">1,197.00</td><td>Labour</td><td>North</td><td>Rivertown Foundation</td><td>FW-03</td><td>Approved</td></tr>
+          <tr><td>Pump and tank</td><td>21 Dec 2026</td><td class="n">1,176.00</td><td>Materials</td><td>North</td><td>Hartwell Trust</td><td>FW-01</td><td>Approved</td></tr>
+          <tr><td>Drilling</td><td>22 Dec 2026</td><td class="n">640.00</td><td>Materials</td><td>South</td><td>Hartwell Trust</td><td>FW-02</td><td>Waiting</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">An example with some of the columns. "Site" is a list this team made for itself.</p>
+    <div class="grid after">
+      <div class="card"><h3>Your own lists</h3><p>Up to five, such as Site, District or Activity. A list can be made compulsory when people log.</p></div>
+      <div class="card"><h3>Which funder paid</h3><p>What each source put in, what has been spent from it and what remains.</p></div>
+      <div class="card"><h3>Budget against spent</h3><p>Each phase with its budget, budget code, what is spent and what is left.</p></div>
+      <div class="card"><h3>Things to check</h3><p>A sheet that points out likely duplicates, dates in the future, missing details and phases over budget.</p></div>
+      <div class="card"><h3>Figures per person reached</h3><p>Enter how many people the project covers, with or without a phone, and reports can show amounts per person.</p></div>
+      <div class="card"><h3>Names left out by default</h3><p>Exports show a member ID or a number in place of each name. The lead has to switch names on.</p></div>
+    </div>
+    <p class="note plan">Household budgets, charts and basic business records are free. Team, receipt scanning, loans, goals, exports and Hileon AI come with a plan, and each person in a team needs one that includes it. Every feature is open for the first 14 days. <a href="mailto:support@hileonapp.com?subject=Hileon%20for%20our%20group">Write to us about groups</a>.</p>
+  </section>
+
   <section class="sec every" id="every-book" aria-labelledby="h-every">
     <div class="sec-h">
       <span class="kicker">In every book</span>
@@ -474,11 +594,11 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     <div class="grid">
       <div class="card">
         <h3>Hileon AI, with no internet</h3>
-        <p>Participants ask questions about their own money in their own words, and get answers worked out from their own records. Hileon AI makes insights, forecasts and PDF reports, and can log an entry from a typed line such as "add sale 150 to Daniel". It runs entirely on the phone and never sends anything to an outside AI service.</p>
+        <p>Participants ask questions about their own money in their own words, and get answers worked out from their own records. Hileon AI makes insights, forecasts and PDF reports, and answers about a team as far as that person is allowed to see. It runs entirely on the phone and never sends anything to an outside AI service.</p>
       </div>
       <div class="card">
         <h3>Private and locked</h3>
-        <p>Records stay on the person's own phone, behind a PIN, fingerprint or face unlock. Hileon has no adverts, no tracking and never sells anyone's data.</p>
+        <p>Records stay on the person's own phone, behind a PIN, fingerprint or face unlock. There are no advert networks and no tracking tools, and data is never sold.</p>
       </div>
       <div class="card">
         <h3>Backup and export</h3>
@@ -512,10 +632,10 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     <ol class="steps">
       <li class="card"><h3>Install together</h3><p>Install Hileon from Google Play, then choose a language and a currency. No account is needed.</p></li>
       <li class="card"><h3>Set the first budget</h3><p>Enter the income expected this month, and a limit for two or three categories that matter most.</p></li>
-      <li class="card"><h3>Log three expenses in the room</h3><p>One from today, one from yesterday and one from last week, so everyone sees how quick it is.</p></li>
+      <li class="card"><h3>Log three expenses in the room</h3><p>One from today, one from yesterday and one from last week, so everyone sees how quick it is. Do one by hand, one by voice and one from a receipt.</p></li>
       <li class="card"><h3>Keep the streak going</h3><p>Log something each day. The streak and the orb on the home screen show the habit growing.</p></li>
       <li class="card"><h3>Look back together</h3><p>At the next session, compare where the money went, what changed and what to plan for next month.</p></li>
-      <li class="card"><h3>Add the shop and the group</h3><p>Participants with a business add a Business book. Savings groups and committees use Project and Team.</p></li>
+      <li class="card"><h3>Add the shop and the group</h3><p>Participants with a business add a Business book. Committees share a project as a team: the chairperson makes the codes in the room, and each member joins and logs one cost.</p></li>
     </ol>
   </section>
 
@@ -527,15 +647,16 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     <div class="sees">
       <div class="card main">
         <h3>Each person's records stay on their own phone.</h3>
-        <p>Hileon does not send participants' records to the programme or to anyone else. There is no programme dashboard and no data collection running in the background.</p>
+        <p>When someone uses Hileon on their own, their records are not sent to the programme or to us. There is no programme dashboard and no data collection running in the background.</p>
         <p>When a participant wants to show their progress, they choose how: show their screen, share a weekly recap or a PDF report, or join a team for a group's shared money.</p>
+        <p>If your staff lead a team or keep its exports, treat those as programme data and follow your own data protection rules.</p>
       </div>
       <div class="card">
         <ul class="ticks">
-          <li>No account needed to start. A sign-in link is used only for backup and teams.</li>
-          <li>No adverts, no tracking tools and no data sold, ever.</li>
+          <li>No account needed to start, or to join a team. An email sign-in link is used for cloud backup, and by a team lead who wants to keep the team safe.</li>
+          <li>No advert networks, no tracking tools, and data is never sold. Settings has one link to a shop with business supplies.</li>
           <li>Hileon AI reads records on the phone only, never on a server.</li>
-          <li>Backups and teams are encrypted on their way to the cloud.</li>
+          <li>A team's shared book and its members' names are kept in Google Firebase, encrypted on the way there. Only people in that team can open it.</li>
           <li>Hileon never asks for a person's location, contacts or call history.</li>
           <li>Anyone can delete everything on their phone, and their cloud copy, at any time.</li>
         </ul>
@@ -551,11 +672,11 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     </div>
     <div class="grid">
       <div class="card"><h3>Training turns into habit</h3><p>What a financial literacy session teaches gets practised every day, on the participant's own phone.</p></div>
-      <div class="card"><h3>There is nothing to run</h3><p>People install it from Google Play. No accounts, servers or licences for the programme to manage.</p></div>
+      <div class="card"><h3>There is nothing to run</h3><p>People install it from Google Play. No accounts or servers for the programme to manage.</p></div>
       <div class="card"><h3>It works where signal doesn't</h3><p>Budgets, records and Hileon AI all work with no internet and no data bundle.</p></div>
-      <div class="card"><h3>It respects privacy</h3><p>Each person's records stay on their own phone, behind their own lock.</p></div>
+      <div class="card"><h3>It respects privacy</h3><p>Personal records stay on each person's own phone, behind their own lock.</p></div>
       <div class="card"><h3>It speaks their language</h3><p>Fourteen languages and more than 150 currencies, with more languages added on request.</p></div>
-      <div class="card"><h3>It grows with the person</h3><p>A first budget today, then a shop, a savings goal or a group project, all in the same app.</p></div>
+      <div class="card"><h3>It grows with the person</h3><p>A first budget today, then a shop, a savings goal or a whole team, all in the same app.</p></div>
     </div>
   </section>
 
@@ -567,7 +688,7 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>Get it on Google Play
       </a>
       <a href="Hileon-Guide-for-Programmes.pdf" class="ghost" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Programme guide <small>PDF, 3.6 MB</small>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Programme guide <small>PDF, 21 pages, 5 MB</small>
       </a>
     </div>
     <p class="mail"><a href="mailto:support@hileonapp.com?subject=Hileon%20for%20our%20programme">Talk to us about your programme</a> at support@hileonapp.com</p>
@@ -590,6 +711,7 @@ h3{font:700 1.18rem/1.3 var(--serif);color:var(--ink);margin:0 0 6px}
     </div>
   </div>
 </footer>
+<script src="../js/device.js" defer></script>
 <script src="../js/subpage.js" defer></script>
 </body>
 </html>
