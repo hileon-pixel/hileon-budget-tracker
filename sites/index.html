@@ -100,7 +100,7 @@ fieldset{border:0;margin:0;padding:0}legend,.fl{font-weight:700;padding:0;margin
   <li><h3>Pick a template</h3>Open it, browse it like a customer, and place a test order.</li>
   <li><h3>Send us your details</h3>Your name, logo, photos and prices, all on WhatsApp.</li>
   <li><h3>Start taking orders</h3>We set everything up. You share your link and answer the orders.</li></ol>
-  <div class="cost"><div><b id="c1"></b><p id="c2"></p></div><div><b>$3 a month</b><p>Only if you need us to get you a domain, like yourshop.com. Already have one? We use it and you skip this.</p></div></div></div></section>
+  <div class="cost"><div><b id="c1"></b><p id="c2"></p></div><div><b>$2 a month</b><p>Only if you need us to get you a domain, like yourshop.com. Already have one? We use it and you skip this.</p></div></div></div></section>
 </div>
 <div class="view" id="v-cat"><div class="w"><a class="back" href="#home">Back to all categories</a><div class="top"><div><h1 class="pageh" id="ct"></h1><p id="cd"></p></div><div data-disc="sm"></div></div><div class="feat" id="feat"></div></div></div>
 <div class="view" id="v-all"><div class="w"><a class="back" href="#home">Back to categories</a><div class="top"><div><h1 class="pageh">All templates</h1><p>Six designs so far, and we keep adding more.</p></div><div data-disc="sm"></div></div><div class="all" id="alls"></div></div></div>
@@ -168,11 +168,11 @@ const rad=(k,l)=>`<div class="ch">${l.map(([v,t])=>`<label><input type="radio" n
 function order(id){f.t=id;const d=$('#order');
  d.innerHTML=`<button class="x" aria-label="Close">×</button><form><h2>Order your website</h2><label><span class="fl">Template</span><select class="in" id="o-t" name="t">${T.map(t=>`<option value="${t.id}" ${t.id===id?'selected':''}>${t.n}, ${cats.find(c=>c.id===t.c).n.toLowerCase()}</option>`).join('')}</select></label>
  <label><span class="fl">Your business name</span><input class="in" id="o-name" name="name" autocomplete="organization" value="${esc(f.name)}"></label><label><span class="fl">Town and country</span><input class="in" id="o-town" name="town" value="${esc(f.town)}"></label>
- <fieldset><legend>Do you have a domain?</legend>${rad('dom',[['have','Yes, use mine'],['need','No, get me one for $3 a month']])}</fieldset><fieldset><legend>Do you have a logo?</legend>${rad('logo',[['yes','Yes, I will send it'],['no','No, just write my name']])}</fieldset>
+ <fieldset><legend>Do you have a domain?</legend>${rad('dom',[['have','Yes, use mine'],['need','No, get me one for $2 a month']])}</fieldset><fieldset><legend>Do you have a logo?</legend>${rad('logo',[['yes','Yes, I will send it'],['no','No, just write my name']])}</fieldset>
  <div class="sum"></div><a class="btn" id="o-go" target="_blank" rel="noopener">Send my order on WhatsApp</a></form>`;
  d.querySelector('.x').onclick=()=>d.close();d.querySelector('form').onsubmit=e=>e.preventDefault();d.querySelector('form').oninput=e=>{f[e.target.name]=e.target.value;tot()};tot();d.showModal()}
-function tot(){const t=T.find(x=>x.id===f.t),n=f.dom==='need';$('#order .sum').innerHTML=`<div><span>${t.n}, set up for you</span><b>${was}$${PRICE}</b></div><div><span>${n?'Your domain, each month':'Your own domain'}</span><b>${n?'$3':'$0'}</b></div>`;
- $('#o-go').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent([`Hello Hileon Sites, I would like the ${t.n} website for $${PRICE}.`,f.name&&`Business: ${f.name}`,f.town&&`Where: ${f.town}`,n?'Please get me a domain ($3 a month).':'I have my own domain.',f.logo==='yes'?'I will send my logo.':'I have no logo, please use my business name.'].filter(Boolean).join('\n'))}
+function tot(){const t=T.find(x=>x.id===f.t),n=f.dom==='need';$('#order .sum').innerHTML=`<div><span>${t.n}, set up for you</span><b>${was}$${PRICE}</b></div><div><span>${n?'Your domain, each month':'Your own domain'}</span><b>${n?'$2':'$0'}</b></div>`;
+ $('#o-go').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent([`Hello Hileon Sites, I would like the ${t.n} website for $${PRICE}.`,f.name&&`Business: ${f.name}`,f.town&&`Where: ${f.town}`,n?'Please get me a domain ($2 a month).':'I have my own domain.',f.logo==='yes'?'I will send my logo.':'I have no logo, please use my business name.'].filter(Boolean).join('\n'))}
 $('#order').addEventListener('click',e=>{if(e.target===$('#order'))$('#order').close()});
 // slow pearl silk behind everything, drawn small and stretched so it stays light on phones
 const cv=$('#silk'),x=cv.getContext&&cv.getContext('2d');
