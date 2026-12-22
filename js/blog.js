@@ -295,6 +295,17 @@
         (n > 1 ? ', or ' + money(extra / n) + ' a month and <strong>' + money(extra * 12 / n) + '</strong> a year for each of ' + fmt(n) + ' people.' : '.') +
         (pay > 0 ? ' Your share moves from ' + fmt(before, 1) + '% to <strong>' + fmt(after, 1) + '%</strong> of your take-home pay.' : '');
     },
+    energy: function (box) {
+      var bill = val(box, 'bill'), pct = parseFloat(($('[data-k="pct"]', box) || {}).value) || 0;
+      var bar = $('[data-bar]', box), out = $('[data-out]', box), nb = bill * (1 + pct / 100), d = nb - bill;
+      out.classList.toggle('warn', false);
+      if (!bill) { bar.style.width = '0%'; bar.classList.toggle('over', false); out.textContent = 'Type your monthly energy bill to see the new cost.'; return; }
+      bar.style.width = Math.min(100, Math.abs(pct) / 30 * 100) + '%';
+      bar.classList.toggle('over', d > 0);
+      out.innerHTML = 'Your new monthly bill is about <strong>' + money(nb) + '</strong>. ' +
+        (d >= 0 ? 'That is ' + money(d) + ' more a month, or <strong>' + money(d * 12) + '</strong> over a year, to find in your budget.' :
+          'That is ' + money(-d) + ' less a month, or <strong>' + money(-d * 12) + '</strong> over a year, to give a job.');
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
