@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crown and Comb</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/icon.png">
+<!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/salon/"><meta property="og:title" content="Crown and Comb"><meta property="og:description" content="Pick your style and book."><meta property="og:image" content="https://hileonapp.com/sites/salon/img/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Crown and Comb shop"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
+<meta name="description" content="A hair salon and barber where you design your style, see the price and book a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/core.css">
+<style>
+:root{color-scheme:light;--bg:#fdf4f0;--card:#fff;--ink:#3a1526;--line:#e8cfc8;--acc:#8b2f4e;--on:#fff;--stage:#e7b6ab;--r:99px;--fh:Marcellus,Georgia,serif;--fb:Jost,system-ui,sans-serif}
+h1,h2,h3{font-weight:400}b,.btn{font-weight:600}
+header{position:absolute;inset:0 0 auto;z-index:5}header .w{display:flex;align-items:center;gap:10px;min-height:84px}
+.logo{font:400 27px var(--fh);text-decoration:none;margin-right:auto}
+#top{position:relative;overflow:hidden;background:#e7b6ab;min-height:min(800px,96vh);display:flex;align-items:end}
+#hp{position:absolute!important;inset:0}#hp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fdf0e8d9 0,#fdf0e899 32%,#fdf0e800 58%);pointer-events:none}
+#top .t{position:relative;pointer-events:none;padding-block:110px clamp(36px,7vw,90px);width:100%}
+#top h1{font-size:clamp(46px,7.4vw,96px);max-width:6.2em;line-height:1}#top .btn{pointer-events:auto}#top p{font-size:20px;max-width:22em;margin:16px 0 24px}
+section{padding-block:clamp(44px,7vw,92px)}h2{font-size:clamp(36px,5.4vw,60px)}
+#studio{background:var(--acc);color:#fff}
+#studio .box{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,68px);align-items:start;margin-top:28px}
+.mirror{position:sticky;top:24px;border-radius:260px 260px 26px 26px;overflow:hidden;border:9px solid #d9a75c;aspect-ratio:4/5;background:#d8a59b}.mirror svg,.mirror img{height:100%}
+#studio legend{font:400 23px var(--fh);padding:0;margin-bottom:10px}#studio fieldset{border:0;padding:0;margin:0 0 24px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{min-height:46px;padding:0 17px;border-radius:99px;border:1.5px solid #ffffff70;background:none;color:#fff;transition:background .2s}.ch button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+.ch .c{width:50px;padding:0;height:50px;border:3px solid #fff4}.ch .c[aria-pressed=true]{border-color:#fff;outline:3px solid #d9a75c}
+.ch.days button{display:grid;padding:7px 13px;min-width:66px;border-radius:18px;line-height:1.2;justify-items:center}.ch.days b{font:400 23px var(--fh)}
+.tot{background:#fff;color:var(--ink);border-radius:26px;padding:22px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.tot .p{font:400 42px/1 var(--fh)}.tot div{margin-right:auto}
+#s-where{max-width:420px}#s-where select{color:var(--ink);background:#fff;border:0;border-radius:99px;padding:0 18px}#s-where .loc{color:#fff}
+#studio input{width:100%;max-width:340px;min-height:50px;border-radius:99px;border:0;padding:0 20px;font-size:17px;color:var(--ink);background:#fff}
+#looks{columns:4;column-gap:16px;margin-top:28px}
+.lk{break-inside:avoid;display:block;width:100%;position:relative;border:0;padding:0;margin:0 0 16px;border-radius:22px;overflow:hidden;background:var(--stage);text-align:left}
+.lk svg,.lk img{height:var(--h);transition:transform .5s}.lk:hover img{transform:scale(1.06)}
+.lk span{position:absolute;inset:auto 10px 10px;background:#fffffff0;border-radius:16px;padding:9px 14px;display:flex;justify-content:space-between;gap:8px;line-height:1.3}
+#list{background:#f6dfd7}.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px;margin-top:22px}.pl h3{font-size:29px;margin:22px 0 6px}.pl p{display:flex;gap:10px;align-items:baseline;padding:10px 0;font-size:19px}.pl p i{flex:1;border-bottom:1.5px dotted #3a152680}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.info h3{font-size:27px;margin-bottom:6px}
+@media(max-width:900px){#looks{columns:2;column-gap:12px}.lk{margin-bottom:12px}.lk span{display:block;padding:8px 12px;font-size:15px}}
+@media(max-width:760px){#studio .box,.pl,.info{grid-template-columns:minmax(0,1fr)}.mirror{top:10px;height:44vh;aspect-ratio:auto;border-radius:180px 180px 20px 20px;border-width:6px;z-index:2;width:min(72%,290px);margin:auto;box-shadow:0 10px 30px #0005}#hp{bottom:24%}#top{min-height:700px}#hp::after{background:none}#top{background:#f3d9ce}#top .t{background:linear-gradient(#f3d9ce00,#f3d9ce 26%);padding-top:150px}.show#hp .ctl{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#top" data-to="top">Crown and Comb</a><button class="btn" data-to="studio">Book</button></div></header>
+<main><div id="top"><div id="hp"></div><div class="w t"><h1>Hair that turns heads</h1><p>Braids, natural hair and sharp fades. Design your look, see the price and book your chair.</p><button class="btn" data-to="studio">Design my style</button></div></div>
+<section id="gal"><div class="w"><h2>Pick a style you love</h2><div id="looks"></div></div></section>
+<section id="studio"><div class="w"><h2>Design it and book it</h2><div class="box"><div class="mirror" id="mirror"></div><div>
+<fieldset><legend>Style</legend><div class="ch" id="s-style"></div></fieldset><fieldset id="flen"><legend>Length</legend><div class="ch" id="s-len"></div></fieldset><fieldset><legend>Colour: <span id="cn"></span></legend><div class="ch" id="s-col"></div></fieldset><fieldset><legend>With</legend><div class="ch" id="s-who"></div></fieldset><fieldset><legend>Where</legend><div class="ch" id="s-at"></div><div id="s-where"></div></fieldset><fieldset><legend>Day</legend><div class="ch days" id="s-day"></div></fieldset><fieldset><legend>Time</legend><div class="ch" id="s-time"></div></fieldset>
+<fieldset><legend><label for="bn">Your name</label></legend><input id="bn" autocomplete="name"></fieldset>
+<div class="tot"><div><span class="p" id="bp"></span><br><span id="bt"></span></div><a class="btn" id="go" target="_blank" rel="noopener">Book on WhatsApp</a></div></div></div></div></section>
+<div id="inside" class="band" aria-label="Inside the salon"></div>
+<section id="list"><div class="w"><h2>Prices</h2><div class="pl" id="pl"></div></div></section>
+<section><div class="w info"><div><h3>Find the salon</h3><p>First floor, Market Square, Riverbend. Look for the plum door.</p></div><div><h3>Hours</h3><p>Monday to Saturday, 8 AM to 6 PM. Closed on Sundays.</p></div><div><h3>Before you come</h3><p>Wash and dry your hair for braids. If you are running late, tell us and we will hold your chair for 20 minutes.</p></div></div></section></main>
+<footer style="background:#3a1526;color:#fff"><div class="w" style="padding-block:28px"><p class="sample">Sample salon. The name, stylists, prices and times are examples and change to yours.</p></div></footer>
+<script src="../shared/art.js"></script>
+<script src="../shared/distance.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+{
+const S=[['box','Box braids',25,4,1],['twist','Twists',22,3,1],['locs','Locs',30,4,1],['corn','Cornrows',12,2,1],['bantu','Bantu knots',15,2,0],['afro','Shaped afro',10,1,1],['puff','High puff',8,1,0],['fade','Skin fade',6,.75,0],['waves','Waves cut',7,.75,0]];
+const Ln=[['Shoulder',0],['Mid-back',6],['Waist',12]],Co=[['Natural black','#1d1512',0],['Chestnut','#5b2f1c',3],['Copper','#a4502a',3],['Burgundy','#6d1f33',3],['Honey','#b9833a',4]],Wh=['Anyone free','Grace','Naomi','Daniel'];
+Shop.init({id:'salon',name:'Crown and Comb',items:[],at:null,rate:{base:3,perKm:.6,max:30},areas:[['Riverbend',2],['Market Square',1],['Oakfield',6],['Hillcrest',10]],pay:[''],photos:Shop.photos('look1 look2 look3 look4 look5 look6 look7 look8 look9 look10 look11 look12')});
+const $=Shop.$,m=Shop.money,st={style:0,len:1,col:0,who:0,at:0,day:0,time:2};
+Shop.slides($('#hp'),[['img/s2.webp','A stylist finishing long box braids in front of lit mirrors','','78% 40%'],['img/s3.webp','A stylist parting and braiding a client’s hair','','78% 40%'],['img/s1.webp','A braiding appointment in a bright, modern salon','','78% 40%']]);
+Shop.slides($('#inside'),[['img/s3.webp','Tan leather chairs and plants inside the salon','Take a seat','60% 45%'],['img/s1.webp','Mirrors and shelves of hair products','Good products only','60% 45%'],['img/s2.webp','A client at the mirror with fresh braids','Braids that last','60% 45%']]);
+const days=[];for(let d=new Date(),i=1;days.length<7;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay())days.push(x)}
+const times=['8:00','9:30','11:00','12:30','2:00','3:30','5:00'];
+// style, colour, length, height, name on the card
+const looks=[['box',0,3,400,'Waist box braids'],['fade',0,1,300,'Skin fade'],['puff',0,1,350,'Braided high bun'],['twist',0,1,310,'Crown twist'],['corn',0,1,310,'Cornrows, tied back'],['afro',0,1,340,'Shaped afro'],['box',0,2,290,'Knotless braids'],['waves',0,1,330,'Low cut'],['puff',0,1,320,'Sleek low bun'],['twist',0,1,330,'Flat twists'],['corn',0,1,360,'Halo braid'],['afro',0,1,330,'Short natural']];
+const bgs=['#d8a59b','#c98f6f','#e3c3a4','#b98a9a'];
+$('#looks').innerHTML=looks.map(([k,c,l,h,nm],i)=>{const s=S.find(x=>x[0]===k);return `<button class="lk" style="--h:${h}px" data-look="${i}">${Shop.pic('look'+(i+1),()=>Art.hair(k,Co[c][1],l,{skin:1,bg:bgs[i%4],top:['#f8e4dc','#8b2f4e','#fff','#3a1526'][i%4],ring:s[0]!=='fade'&&s[0]!=='waves'}),nm)}<span><b>${nm}</b>From ${m(s[2])}</span></button>`}).join('');
+$('#looks').addEventListener('click',e=>{const b=e.target.closest('[data-look]');if(b){const [k,c,l]=looks[+b.dataset.look];st.style=S.findIndex(s=>s[0]===k);st.col=c;st.len=l-1;draw();const g=$('#studio');g.scrollIntoView&&g.scrollIntoView()}});
+const btn=(k,list,f)=>$('#s-'+k).innerHTML=list.map((x,i)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${st[k]===i}" ${f(x,i)}</button>`).join('');
+function draw(){const s=S[st.style],cut=/fade|waves/.test(s[0]);
+ btn('style',S,x=>`>${x[1]}`);btn('len',Ln,x=>`>${x[0]}${x[1]?` +${m(x[1])}`:''}`);$('#flen').hidden=!s[4];$('#cn').textContent=Co[st.col][0]+(Co[st.col][2]?` +${m(Co[st.col][2])}`:'');btn('col',Co,x=>`class="c" style="background:${x[1]}" aria-label="${x[0]}">`);btn('who',Wh,x=>`>${x}`);btn('at',['At the salon','At my home'],x=>`>${x}`);$('#s-where').innerHTML=st.at?Shop.whereHTML('Your area'):'';
+ btn('day',days,x=>`>${x.toLocaleDateString('en-GB',{weekday:'short'})}<b>${x.getDate()}</b>${x.toLocaleDateString('en-GB',{month:'short'})}`);btn('time',times,(x,i)=>`>${x} ${i<3?'AM':'PM'}`);
+ $('#mirror').innerHTML=Art.hair(s[0],Co[st.col][1],st.len+1,{bg:'#e3bcb1',top:'#f8e4dc',ring:!cut,skin:cut?1:0});
+ const h=s[3]+(s[4]&&!cut?st.len*.5:0);$('#bp').textContent=m(price()+trip());$('#bt').textContent=`About ${h<1?'45 minutes':h===1?'1 hour':h+' hours'}${st.at?`. Style ${m(price())}, travel ${Shop.feeLine(Shop.quote())}`:' in the chair'}`;msg()}
+const trip=()=>st.at?Math.max(0,Shop.quote().fee||0):0;
+const price=()=>{const s=S[st.style];return s[2]+(s[4]?Ln[st.len][1]:0)+Co[st.col][2]};
+function msg(){const s=S[st.style],n=$('#bn').value.trim();$('#go').href=Shop.link(`Hello Crown and Comb, I would like to book:\n\n${s[1]}${s[4]?`, ${Ln[st.len][0].toLowerCase()} length`:''}, ${Co[st.col][0].toLowerCase()}\nWith: ${Wh[st.who]}\n${days[st.day].toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} at ${times[st.time]} ${st.time<3?'AM':'PM'}\n${st.at?`At my home: ${Shop.quote().n}${Shop.quote().km?` (about ${Shop.quote().km} km)`:''}\n${Shop.quote().map?`Map: ${Shop.quote().map}\n`:''}Style: ${m(price())}\nTravel: ${Shop.quote().fee>=0&&Shop.quote().fee!=null?m(Shop.quote().fee):'please quote'}`:'At the salon'}\nTotal: ${m(price()+trip())}${st.at&&!(Shop.quote().fee>=0&&Shop.quote().fee!=null)?' plus travel':''}${n?`\nName: ${n}`:''}`)}
+$('#studio').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){st[b.dataset.k]=+b.dataset.i;const k=b.dataset.k,i=b.dataset.i;draw();const f=document.querySelector(`[data-k="${k}"][data-i="${i}"]`);f&&f.focus({preventScroll:true})}});
+$('#bn').addEventListener('input',msg);Shop.bindWhere($('#s-where'),again=>{if(again)draw();else{const q=Shop.quote();$('#bp').textContent=m(price()+trip());$('#bt').textContent=`Style ${m(price())}, travel ${Shop.feeLine(q)}`;msg()}});draw();
+const row=(a,b)=>`<p>${a}<i></i><b>${b}</b></p>`;
+$('#pl').innerHTML=`<div><h3>Braids and natural hair</h3>${S.slice(0,7).map(s=>row(s[1],(s[4]?'from ':'')+m(s[2]))).join('')}</div><div><h3>Barber</h3>${row('Skin fade','$6')+row('Waves cut','$7')+row('Beard line-up','$3')+row('Kids cut','$4')}<h3>Extras</h3>${row('Wash and blow out','$5')+row('Nails','from $8')}</div>`;
+}
+</script>
+</body>
+</html>

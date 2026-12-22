@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hileon Sites</title>
+<meta name="description" content="Ready-made shop websites for small businesses, set up for you. Try six working designs and order on WhatsApp.">
+<link rel="canonical" href="https://hileonapp.com/sites/">
+<link rel="icon" href="img/icon.png">
+<!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/"><meta property="og:title" content="Hileon Sites: your shop, online and taking orders"><meta property="og:description" content="Ready-made websites for small businesses. Open one, try it, and order on WhatsApp."><meta property="og:image" content="https://hileonapp.com/sites/img/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three shop owners beside the words Your shop, online and taking orders"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
+<meta name="claude:search" content="A showroom of ready-made shop websites for small businesses, sorted into hardware, grocery, farm, beauty, fashion and furniture. Visitors open each design as a working demo shop, switch between PC and phone size, and order one with a few choices sent on WhatsApp. Pearl silk background, photo cards that tilt under the pointer, and a floating paper price disc. Also known as a website template gallery.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1b1a22;--soft:#55525f;--acc:#1f3fae;--fh:Gloock,Georgia,serif;--fb:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#efecea;color:var(--ink);font:17px/1.55 var(--fb);overflow-x:clip;min-height:100vh}
+#silk{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+h1,h2,h3{font-family:var(--fh);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}p{margin:0}
+svg,iframe{display:block;border:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(18px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:99px;border:0;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:transform .16s,background .2s}
+.btn:hover{background:var(--acc)}.btn:active{transform:scale(.97)}.btn.lt{background:#fff;color:var(--ink)}.btn.lt:hover{background:var(--acc);color:#fff}
+header .w{display:flex;align-items:center;gap:8px;min-height:84px}
+.logo{font:400 27px var(--fh);text-decoration:none;margin-right:auto}
+header nav a{padding:12px 14px;text-decoration:none;font-weight:600;border-radius:99px}header nav a:hover{background:#fff}
+.view{display:none}.view.on{display:block;animation:in .45s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{transform:translateY(14px)}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;padding-block:clamp(14px,3vw,38px) clamp(26px,4vw,50px)}
+h1{font-size:clamp(42px,6.6vw,82px);max-width:11em}.hero p{font-size:20px;color:var(--soft);max-width:33em;margin-top:18px}
+/* the paper price */
+.disc{position:relative;width:270px;aspect-ratio:1;flex:none;animation:float 6.5s ease-in-out infinite;will-change:transform}
+.disc>svg{width:100%;height:100%;overflow:visible}
+.disc div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#2b2119;line-height:1.2;font-weight:600;font-size:17px}
+.disc b{font:400 100px/.92 var(--fh);letter-spacing:-.03em;color:#b3261b}
+s{text-decoration-thickness:.07em;opacity:.55;font-size:.62em}.disc s{font:400 27px/1 var(--fh);opacity:.75;margin-bottom:2px}.disc.sm s{font-size:17px}
+.disc.sm{width:150px;font-size:13px}.disc.sm div{font-size:14px;line-height:1.15}.disc.sm b{font-size:54px}
+@keyframes float{0%,100%{transform:translateY(-7px) rotate(-5deg)}50%{transform:translateY(9px) rotate(-1.500deg)}}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:clamp(50px,7vw,100px);perspective:1400px}
+.cat{position:relative;display:block;text-decoration:none;background:#fff;border-radius:26px;padding:10px 10px 20px;box-shadow:0 1px 2px #2a243014,0 14px 34px #2a243017;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
+.cat:hover{box-shadow:0 2px 4px #2a243018,0 30px 60px #2a24302e}
+.cat .im{border-radius:18px;overflow:hidden;aspect-ratio:4/3;position:relative}.cat .im img{position:absolute;top:0;left:0;display:block;object-fit:cover;width:108%;height:108%;max-width:none;margin:-4%;transform:translate(var(--mx,0),var(--my,0));transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.cat .im::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff66,#fff0 46%);opacity:0;transition:opacity .3s}.cat:hover .im::after{opacity:1}
+.cat h2{font-size:27px;margin:18px 12px 4px}.cat p{margin:0 12px;color:var(--soft)}
+.how{background:var(--ink);color:#fff;padding-block:clamp(46px,7vw,96px)}.how h2,.pageh{font-size:clamp(36px,5.2vw,62px)}
+.how ol{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.how li{border-top:2px solid #ffffff55;padding-top:18px;font-size:18px;color:#dedbe6}.how h3{font-size:27px;margin-bottom:8px;color:#fff}
+.cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}.cost div{background:#fff;color:var(--ink);border-radius:26px;padding:28px}.cost b{font:400 58px/1 var(--fh);display:block;margin-bottom:8px}
+.back{display:inline-flex;align-items:center;min-height:46px;font-weight:600;margin-top:4px}
+.top{display:flex;align-items:center;gap:30px;padding:4px 0 28px}.top>div:first-child{flex:1}.top p{color:var(--soft);font-size:19px;margin-top:10px;max-width:36em}
+.feat{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:26px;padding-bottom:70px;align-items:start}
+.all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding-bottom:80px}
+.t{background:#fff;border-radius:28px;padding:12px 12px 20px;box-shadow:0 1px 2px #2a243014,0 16px 40px #2a243019}
+.shot{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/11;background:var(--c);display:block;width:100%;border:0;padding:0;text-align:left}
+.pc{position:absolute;left:5%;top:9%;width:78%;background:var(--p);border-radius:9px;overflow:hidden;box-shadow:0 18px 40px #0005;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.pc .br{display:flex;gap:5px;padding:8px 10px;background:#fff}.pc .br i{width:7px;height:7px;border-radius:50%;background:#cfccd6}
+.pc .hd{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;font-weight:700;font-size:clamp(10px,1.2vw,15px);color:var(--k)}.pc .hd span{background:var(--a);width:16%;height:12px;border-radius:9px}
+.pc .sc img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 40%}.pc .it{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 14px 0;height:86px}.it img{display:block;object-fit:cover;border-radius:6px}.pc .it img{width:100%;height:76px}
+.ph{position:absolute;right:5%;bottom:-5%;width:22%;aspect-ratio:9/17.500;border:5px solid #17161c;border-radius:20px;overflow:hidden;background:var(--p);box-shadow:0 16px 36px #0006;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.ph .sc img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:68% 40%}.ph .it img{width:82%;aspect-ratio:4/3;margin:6% auto 0}.ph u{display:block;height:7%;margin:5% 9%;border-radius:20px;background:var(--a)}
+.acts{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#1b1a22b8;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;padding:12px}
+.acts .btn{width:min(270px,88%);transform:translateY(12px);transition:transform .3s,background .2s}.acts .btn:nth-child(2){transition-delay:.04s}.acts .btn:nth-child(3){transition-delay:.08s}
+.wrap{position:relative;border-radius:20px;overflow:hidden}
+.wrap.on .acts,.wrap:focus-within .acts{opacity:1;visibility:visible}.wrap.on .btn,.wrap:focus-within .btn{transform:none}
+.tap{display:none}
+@media(hover:hover){.wrap:hover .acts{opacity:1;visibility:visible}.wrap:hover .btn{transform:none}.wrap:hover .pc{transform:translateY(-8px)}.wrap:hover .ph{transform:translateY(-18px)}}
+@media(hover:none){.tap{display:block;font-weight:600;margin-top:4px}}
+.t .n{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin:18px 10px 2px}.t h2,.t h3{font-size:29px}.t .n b{font:400 29px var(--fh);color:#b3261b}.t p{margin:0 10px;color:var(--soft)}
+.side h2{font-size:29px}.side ul{list-style:none;margin:16px 0 26px;padding:0}.side li{padding:13px 0;border-top:1px solid #1b1a2226}.side .btn{width:100%}.side p{color:var(--soft);margin-top:20px}
+footer{padding-block:34px;color:var(--soft)}
+dialog{border:0;padding:0;color:var(--ink);max-width:none;max-height:none}dialog::backdrop{background:#1b1a22b0}
+#demo{width:100vw;height:100dvh;background:#dcd8d4}#demo[open]{display:flex;flex-direction:column}
+#demo .b{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--ink);color:#fff}#demo .b strong{margin-right:auto;font:400 21px var(--fh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#demo .b button{min-height:44px;border:0;border-radius:99px;padding:0 17px;background:#ffffff1f;color:#fff;font-weight:600;white-space:nowrap}#demo .b button[aria-pressed=true]{background:#fff;color:var(--ink)}#demo .b .go{background:#b3261b}
+#demo .f{flex:1;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden}#demo iframe{width:100%;height:100%;background:#fff}
+#demo.phone iframe{width:402px;height:min(860px,94%);border:9px solid #17161c;border-radius:42px;box-shadow:0 30px 70px #0005}
+#order{width:min(620px,100vw);max-height:100dvh;margin:auto;border-radius:28px;background:#fff}
+#order form{padding:30px;display:grid;gap:18px}#order h2{font-size:36px;padding-right:50px}
+fieldset{border:0;margin:0;padding:0}legend,.fl{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch label{position:relative}.ch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.ch span{display:flex;align-items:center;min-height:46px;padding:5px 16px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #cfcbd4}.ch input:checked+span{box-shadow:inset 0 0 0 2.5px var(--acc);font-weight:600}.ch input:focus-visible+span{outline:3px solid var(--acc);outline-offset:3px}
+.in{width:100%;min-height:50px;border:1.5px solid #cfcbd4;border-radius:14px;padding:0 15px;font-size:16px;background:#fff}
+.sum{background:#f2efec;border-radius:18px;padding:16px 18px}.sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.sum b{font:400 27px var(--fh)}
+.x{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:0;background:#f2efec;font-size:24px;line-height:1}
+@media(max-width:960px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){header nav a:first-child{display:none}header .w{min-height:70px}.hero{grid-template-columns:minmax(0,1fr);gap:18px}.hero .disc{width:206px;justify-self:center}.hero .disc b{font-size:76px}.hero .disc div{font-size:15px}.hero p{font-size:18px}
+.cats{gap:12px}.cat{padding:7px 7px 15px;border-radius:20px}.cat .im{border-radius:14px}.cat h2{font-size:20px;margin:13px 6px 2px}.cat p{margin:0 6px;font-size:15px}
+.how ol,.cost,.all{grid-template-columns:minmax(0,1fr)}.top{gap:10px;align-items:start}.disc.sm{width:112px;margin-right:-6px}.disc.sm b{font-size:42px}.disc.sm div{font-size:12.500px}
+.shot{aspect-ratio:1/1.050}.pc{width:86%;top:7%}.ph{width:32%}.pc .it{height:66px}.pc .it img{height:58px}#demo .dv{display:none}#demo .b{gap:7px;padding:7px 9px}#order form{padding:24px 18px}#order{border-radius:0;height:100dvh;margin:0;overflow-y:auto}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="silk" width="120" height="80" aria-hidden="true"></canvas>
+<header><div class="w"><a class="logo" href="#home">Hileon Sites</a><nav><a href="#all">All templates</a><a href="#how">How it works</a></nav></div></header>
+<main>
+<div class="view" id="v-home">
+ <div class="w"><div class="hero"><div><h1>Your shop, online and taking orders</h1><p>Pick a design made for your kind of business. Customers choose what they want and the order lands on your WhatsApp.</p></div><div data-disc></div></div>
+ <div class="cats" id="cats"></div></div>
+ <section class="how" id="how"><div class="w"><h2>How it works</h2><ol>
+  <li><h3>Pick a template</h3>Open it, browse it like a customer, and place a test order.</li>
+  <li><h3>Send us your details</h3>Your name, logo, photos and prices, all on WhatsApp.</li>
+  <li><h3>Start taking orders</h3>We set everything up. You share your link and answer the orders.</li></ol>
+  <div class="cost"><div><b id="c1"></b><p id="c2"></p></div><div><b>$3 a month</b><p>Only if you need us to get you a domain, like yourshop.com. Already have one? We use it and you skip this.</p></div></div></div></section>
+</div>
+<div class="view" id="v-cat"><div class="w"><a class="back" href="#home">Back to all categories</a><div class="top"><div><h1 class="pageh" id="ct"></h1><p id="cd"></p></div><div data-disc="sm"></div></div><div class="feat" id="feat"></div></div></div>
+<div class="view" id="v-all"><div class="w"><a class="back" href="#home">Back to categories</a><div class="top"><div><h1 class="pageh">All templates</h1><p>Six designs so far, and we keep adding more.</p></div><div data-disc="sm"></div></div><div class="all" id="alls"></div></div></div>
+</main>
+<footer><div class="w">The shops in these templates are samples. Yours will carry your own name, products and prices.</div></footer>
+<dialog id="demo" aria-label="Template preview"><div class="b"><button id="dx">Back</button><strong id="dn"></strong><button class="dv" data-dv="pc" aria-pressed="true">PC</button><button class="dv" data-dv="phone" aria-pressed="false">Phone</button><button class="go" id="dg">Order</button></div><div class="f" id="df"></div></dialog>
+<dialog id="order" aria-label="Order a template"></dialog>
+<script>
+{
+const WHATSAPP='263787275755';   // the number that receives orders, digits only with country code. Empty lets the sender choose a chat.
+// Prices. When the first 10 shops are sold, set LAUNCH=0 and every price on the page goes back to FULL.
+const FULL=79,LAUNCH=49,PRICE=LAUNCH||FULL,was=LAUNCH?`<s>$${FULL}</s> `:'';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// To add a template: put its folder beside this file and add one entry here.
+const cats=[
+ {id:'hardware',n:'Hardware and building',d:'For hardware shops, paint shops, brick yards and builders’ merchants.'},
+ {id:'grocery',n:'Shops and groceries',d:'For tuck shops, mini markets, butcheries and general dealers.'},
+ {id:'farm',n:'Farm and agro',d:'For agro dealers, seed and feed shops, poultry and fresh produce.'},
+ {id:'beauty',n:'Hair and beauty',d:'For salons, braiders, barbers, nail and beauty studios.',s:'salon'},
+ {id:'fashion',n:'Fashion and tailoring',d:'For boutiques, tailors, dressmakers and fabric sellers.'},
+ {id:'furniture',n:'Furniture and carpentry',d:'For carpenters, furniture makers and fitted kitchens.',s:'carpentry'}];
+const T=[
+ {id:'hardware',c:'hardware',n:'Anvil Road',l:'A trade counter with a live paint picker.',bg:'#c93414',p:'#f0efeb',k:'#1d1f20',a:'#c93414',it:['paint','cement','drill','tape'],f:['Try paint colours on the wall','Work out tins and bricks from the wall size','Pick sizes, lengths and finishes','See the delivery fee for their distance and the full total']},
+ {id:'grocery',c:'grocery',n:'Corner Basket',l:'Quick taps, big pictures and a family basket.',bg:'#1d6a4f',p:'#fff',k:'#2a1712',a:'#cf2a19',it:['tomato','banana','pepper','greens'],f:['Add items with one tap','Build a monthly basket for their family size','Pick pack sizes and see the price change','Share their location and see the delivery fee and total']},
+ {id:'farm',c:'farm',n:'Sunrise Agro',l:'Sunrise fields and a planner that counts the bags.',bg:'#28602f',p:'#fbf5e3',k:'#21301b',a:'#28602f',it:['maize','tractor','visit','basal'],f:['Enter their crop and field size','See how many bags of seed and fertiliser they need','Pick varieties, sizes and quantities','See what delivery to their gate costs, by distance']},
+ {id:'salon',c:'beauty',n:'Crown and Comb',l:'Design the hairstyle, see the price, book the chair.',bg:'#8b2f4e',p:'#fdf4f0',k:'#3a1526',a:'#8b2f4e',it:['look1','look3','look6','look9'],f:['Pick a style from the gallery','Change the length and hair colour on screen','Choose the stylist, day and time','Ask for a home visit and see the travel fee and total']},
+ {id:'fashion',c:'fashion',n:'Marlow and Thread',l:'Bright prints that change on the dress as you choose.',bg:'#14213d',p:'#fffaf3',k:'#241914',a:'#b8331f',it:['shirt','dress','blazer','scarf'],f:['Try a different cloth on each garment','Choose sleeve, length and size','Send measurements for made-to-measure','See the delivery fee for their distance and the full total']},
+ {id:'carpentry',c:'furniture',n:'Ridgewood Joinery',l:'Warm wood tones for a workshop that makes to order.',bg:'#5a3a22',p:'#f6efe2',k:'#3a2618',a:'#a57834',f:['Shop by room or by type of business','Choose size, wood and finish','See the delivery fee by distance, the total and the deposit','Ask for a quote on fitted work'],it:['dining-table','sideboard','dining-chair','shelf']}];
+const sceneOf=t=>`<img src="img/cat-${t.id}.webp" alt="" loading="lazy">`;
+const bits=t=>t.it.map(n=>`<img src="${t.id}/img/${n}.webp" alt="" loading="lazy">`);
+const shot=t=>{const b=bits(t);return `<div class="pc"><div class="br"><i></i><i></i><i></i></div><div class="hd">${t.n}<span></span></div><div class="sc">${sceneOf(t)}</div>${b.length?`<div class="it">${b.join('')}</div>`:''}</div><div class="ph"><div class="sc">${sceneOf(t)}</div><u></u><div class="it">${b[0]||''}${b[2]||''}</div></div>`};
+const card=t=>`<article class="t" style="--c:${t.bg};--p:${t.p};--k:${t.k};--a:${t.a}"><div class="wrap"><button class="shot" data-shot="${t.id}" aria-label="Open ${t.n}">${shot(t)}</button><div class="acts"><button class="btn lt" data-open="${t.id}">Open the live site</button><button class="btn lt" data-open="${t.id}" data-ph="1">See it on a phone</button><button class="btn" style="background:#b3261b" data-order="${t.id}">Order this one, $${PRICE}</button></div></div><div class="n"><h2>${t.n}</h2><b>${was}$${PRICE}</b></div><p>${t.l}</p><p class="tap">Tap the picture for options</p></article>`;
+// paper price disc
+const edge=(()=>{let d='';for(let i=0;i<72;i++){const a=i/72*6.2832,r=94+Math.sin(i*2.7)*.9+Math.sin(i*5.3)*.7;d+=(i?'L':'M')+(100+Math.cos(a)*r).toFixed(1)+' '+(100+Math.sin(a)*r).toFixed(1)}return d+'Z'})();
+const paper='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="5" seed="8"/><feDiffuseLighting lighting-color="#fff6e2" surfaceScale="2.6" diffuseConstant="1.05"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting></filter><rect width="400" height="400" filter="url(#f)"/></svg>`);
+let di=0;const disc=sm=>{const i='pd'+di++;return `<div class="disc ${sm}" role="img" aria-label="${PRICE} dollars for the whole site, set up for you${LAUNCH?`, for the first 10 shops. ${FULL} dollars after that`:''}"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><clipPath id="${i}"><path d="${edge}"/></clipPath><radialGradient id="${i}s"><stop offset=".72" stop-color="#3a2a1a" stop-opacity=".34"/><stop offset="1" stop-color="#3a2a1a" stop-opacity="0"/></radialGradient></defs><ellipse cx="106" cy="118" rx="106" ry="103" fill="url(#${i}s)"/><g clip-path="url(#${i})"><rect width="200" height="200" fill="#f7ead0"/><image href="${paper}" width="200" height="200"/><path d="M0 0H200V200Z" fill="#8a5a2a" opacity=".07"/></g><circle cx="100" cy="100" r="84" fill="none" stroke="#b3261b" stroke-width="1.600" stroke-dasharray="5 4" opacity=".75"/></svg><div>${LAUNCH?`<s>$${FULL}</s>`:''}<b>$${PRICE}</b>${LAUNCH?'for the first<br>10 shops':sm?'whole site,<br>set up for you':'for the whole site,<br>set up for you'}</div></div>`};
+$('#dg').textContent=`Order, $${PRICE}`;$('#c1').innerHTML=was+'$'+PRICE;$('#c2').textContent=`One payment for any template, set up for you with up to 20 products and one round of changes.${LAUNCH?` The first 10 shops pay $${LAUNCH}. After that it is $${FULL}.`:''}`;
+document.querySelectorAll('[data-disc]').forEach(e=>e.outerHTML=disc(e.dataset.disc));
+$('#cats').innerHTML=cats.map(c=>{const n=T.filter(t=>t.c===c.id).length;return `<a class="cat" href="#${c.id}"><div class="im"><img src="img/cat-${c.s||c.id}.webp" alt=""></div><h2>${c.n}</h2><p>${n} template${n===1?'':'s'}</p></a>`}).join('');
+// cards lean toward the pointer
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)document.querySelectorAll('.cat').forEach(c=>{const s=(k,v)=>c.style.setProperty(k,v);
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s('--ry',x*9+'deg');s('--rx',-y*7+'deg');s('--mx',-x*12+'px');s('--my',-y*10+'px');s('--gx',(x+.5)*100+'%');s('--gy',(y+.5)*100+'%')});
+ c.addEventListener('pointerleave',()=>['--rx','--ry','--mx','--my'].forEach(k=>c.style.removeProperty(k)))});
+$('#alls').innerHTML=T.map(card).join('');
+function route(){
+ const h=location.hash.slice(1)||'home',c=cats.find(x=>x.id===h),v=c?'cat':h==='all'?'all':'home';
+ if(c){$('#ct').textContent=c.n;$('#cd').textContent=c.d;const L=T.filter(t=>t.c===c.id);
+  $('#feat').innerHTML=`<div style="display:grid;gap:26px">${L.map(card).join('')}</div><aside class="side"><h2>What your customers can do</h2><ul>${L[0].f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-open="${L[0].id}">Open the live site</button><p>More ${c.n.toLowerCase()} designs are on the way. Got one in mind? Tell us when you order.</p></aside>`}
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ if(h==='how'){const e=$('#how');e.scrollIntoView&&e.scrollIntoView()}else window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+let now=null;
+function demo(id,phone){now=T.find(t=>t.id===id);$('#dn').textContent=now.n;$('#df').innerHTML=`<iframe src="${id}/index.html" title="${esc(now.n)} demo shop" allow="geolocation"></iframe>`;size(phone);const d=$('#demo');if(!d.open)d.showModal()}
+function size(p){$('#demo').classList.toggle('phone',!!p&&innerWidth>700);document.querySelectorAll('.dv').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.dv==='phone')===!!p))}
+$('#dx').addEventListener('click',()=>$('#demo').close());$('#demo').addEventListener('close',()=>$('#df').innerHTML='');
+$('#dg').addEventListener('click',()=>order(now.id));
+document.addEventListener('click',e=>{const g=k=>e.target.closest(`[data-${k}]`);let b;
+ if(b=g('order'))order(b.dataset.order);else if(b=g('open'))demo(b.dataset.open,b.dataset.ph);
+ else if(b=g('shot')){if(matchMedia('(hover:none)').matches){const w=b.parentNode,was=w.classList.contains('on');document.querySelectorAll('.wrap.on').forEach(x=>x.classList.remove('on'));w.classList.toggle('on',!was)}else demo(b.dataset.shot)}
+ if(b=g('dv'))size(b.dataset.dv==='phone')});
+// order form
+const f={t:'hardware',dom:'have',logo:'yes',name:'',town:''};
+const rad=(k,l)=>`<div class="ch">${l.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}" ${f[k]===v?'checked':''}><span>${t}</span></label>`).join('')}</div>`;
+function order(id){f.t=id;const d=$('#order');
+ d.innerHTML=`<button class="x" aria-label="Close">×</button><form><h2>Order your website</h2><label><span class="fl">Template</span><select class="in" id="o-t" name="t">${T.map(t=>`<option value="${t.id}" ${t.id===id?'selected':''}>${t.n}, ${cats.find(c=>c.id===t.c).n.toLowerCase()}</option>`).join('')}</select></label>
+ <label><span class="fl">Your business name</span><input class="in" id="o-name" name="name" autocomplete="organization" value="${esc(f.name)}"></label><label><span class="fl">Town and country</span><input class="in" id="o-town" name="town" value="${esc(f.town)}"></label>
+ <fieldset><legend>Do you have a domain?</legend>${rad('dom',[['have','Yes, use mine'],['need','No, get me one for $3 a month']])}</fieldset><fieldset><legend>Do you have a logo?</legend>${rad('logo',[['yes','Yes, I will send it'],['no','No, just write my name']])}</fieldset>
+ <div class="sum"></div><a class="btn" id="o-go" target="_blank" rel="noopener">Send my order on WhatsApp</a></form>`;
+ d.querySelector('.x').onclick=()=>d.close();d.querySelector('form').onsubmit=e=>e.preventDefault();d.querySelector('form').oninput=e=>{f[e.target.name]=e.target.value;tot()};tot();d.showModal()}
+function tot(){const t=T.find(x=>x.id===f.t),n=f.dom==='need';$('#order .sum').innerHTML=`<div><span>${t.n}, set up for you</span><b>${was}$${PRICE}</b></div><div><span>${n?'Your domain, each month':'Your own domain'}</span><b>${n?'$3':'$0'}</b></div>`;
+ $('#o-go').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent([`Hello Hileon Sites, I would like the ${t.n} website for $${PRICE}.`,f.name&&`Business: ${f.name}`,f.town&&`Where: ${f.town}`,n?'Please get me a domain ($3 a month).':'I have my own domain.',f.logo==='yes'?'I will send my logo.':'I have no logo, please use my business name.'].filter(Boolean).join('\n'))}
+$('#order').addEventListener('click',e=>{if(e.target===$('#order'))$('#order').close()});
+// slow pearl silk behind everything, drawn small and stretched so it stays light on phones
+const cv=$('#silk'),x=cv.getContext&&cv.getContext('2d');
+if(x){const W=120,H=80,im=x.createImageData(W,H),D=im.data;
+ const paint=t=>{const ar=innerWidth/innerHeight;for(let j=0,o=0;j<H;j++)for(let i=0;i<W;i++,o+=4){const u=i/W*Math.max(1,ar)*1.05,v=j/H*Math.max(1,1/ar)*1.05;
+  const q=1.5*Math.sin(u*1.9-v*1.1+t)+.9*Math.sin(v*2.7+u*.8-t*.7),a=(u*1.7+v*2.6)*2.1+q,s=.5+.5*Math.sin(a),e=Math.pow(s,2.2),c=.5+.5*Math.sin(a*.5+q+1),z=Math.pow(1-s,6);
+  D[o]=226+27*e-14*z+2*c;D[o+1]=222+29*e-15*z;D[o+2]=222+29*e-9*z-3*c;D[o+3]=255}x.putImageData(im,0,0)};
+ let last=0;paint(.6);if(matchMedia('(prefers-reduced-motion:no-preference) and (min-width:701px)').matches){const loop=n=>{if(n-last>45&&!$('#demo').open&&!document.hidden){last=n;paint(.6+n/9000)}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+ addEventListener('resize',()=>paint(.6+last/9000))}
+}
+</script>
+</body>
+</html>

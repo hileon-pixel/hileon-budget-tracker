@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunrise Agro Supplies</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/icon.png">
+<!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/farm/"><meta property="og:title" content="Sunrise Agro"><meta property="og:description" content="Everything your field needs."><meta property="og:image" content="https://hileonapp.com/sites/farm/img/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sunrise Agro shop"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
+<meta name="description" content="Seed, fertiliser, irrigation and tractor hire, with a season planner that works out the bags for your field.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/core.css">
+<style>
+:root{color-scheme:light;--bg:#fbf5e3;--card:#fff;--ink:#21301b;--line:#d9d0b0;--acc:#28602f;--on:#fff;--stage:#e9dfb9;--r:10px;--fh:Bitter,Georgia,serif;--fb:Karla,system-ui,sans-serif}
+h1,h2,h3{font-weight:800}
+#top{position:relative;min-height:min(780px,94vh);display:flex;flex-direction:column;overflow:hidden}
+#sky{position:absolute;inset:0}#sky::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#fdf6e6f2 0,#fdf6e6d9 34%,#fdf6e600 66%)}
+#top>*:not(#sky){position:relative;z-index:3;pointer-events:none}#top>*:not(#sky) a,#top>*:not(#sky) button{pointer-events:auto}
+header .w{display:flex;align-items:center;gap:8px;min-height:76px}.logo{font:800 24px var(--fh);text-decoration:none;margin-right:auto}
+header nav a{padding:12px;text-decoration:none;font-weight:700}
+.h{padding-top:clamp(10px,3vw,40px);max-width:1240px;width:100%}.h h1{font-size:clamp(40px,6.4vw,76px);max-width:11em}.h p{font-size:20px;max-width:27em;margin:14px 0 22px}
+#plan{background:var(--acc);color:#fff}
+#plan .w{padding-block:clamp(34px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,60px)}
+h2{font-size:clamp(32px,4.6vw,50px)}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.seg button{min-height:48px;padding:0 18px;border:0;border-radius:99px;background:#ffffff22;color:#fff;font-weight:700}.seg button[aria-pressed=true]{background:#f3c335;color:var(--ink)}
+#plan label{font-weight:700;font-size:20px}#plan input{width:100%;height:46px;accent-color:#f3c335}
+#bags{display:grid;gap:12px;align-content:start}
+.bg{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:16px;align-items:center;background:#ffffff14;border-radius:14px;padding:10px 18px 10px 10px}.bg img{height:82px;border-radius:9px}.bg b{font:800 40px/1 var(--fh)}.bg small{display:block;font-size:16px;opacity:.9}
+.icons{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px}.icons i{width:11px;height:15px;border-radius:2px 2px 4px 4px;background:#f3c335}
+#shop{padding-block:clamp(40px,6vw,76px)}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.cd{border:0;text-align:left;padding:0;background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}.cd:hover{transform:translateY(-5px)}
+.cd .im{background:var(--b);height:210px;display:block;width:100%;overflow:hidden}.cd .im{position:relative}.cd .im img{position:absolute;inset:0;transition:transform .5s}.cd:hover .im img{transform:scale(1.06)}
+.cd .tx{padding:15px 17px 18px;display:grid;gap:4px;flex:1;align-content:start}.cd h3{font-size:20px}.cd .p{font:800 21px var(--fh);color:var(--acc);margin-top:4px}
+.cd.big{grid-column:span 2;flex-direction:row}.cd.big .im{width:52%;height:auto;min-height:260px}.cd.big .tx{align-content:center;padding:22px}.cd.big h3{font-size:28px}
+#cal{background:#f3c335}#cal .w{padding-block:clamp(36px,5vw,60px)}
+#cal ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}#cal li{border-top:4px solid var(--ink);padding-top:12px}#cal b{font:800 21px var(--fh);display:block}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding-block:54px}.info h3{font-size:23px;margin-bottom:6px}
+@media(max-width:980px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){header nav{display:none}#plan .w,.info{grid-template-columns:minmax(0,1fr)}#cal ol{grid-template-columns:repeat(2,minmax(0,1fr))}.cd .im{height:150px}.cd .tx{padding:12px 13px 15px}.cd h3{font-size:18px}.cd small{font-size:15px}.cd.big .im{min-height:210px}#top{background:#fdf6e6}#sky{top:auto;height:460px}#sky::after{background:linear-gradient(#fdf6e6 0,#fdf6e600 22%)}.cd.big h3{font-size:22px}.cd.big .tx{padding:14px}#top{min-height:900px}.bg{grid-template-columns:62px minmax(0,1fr) auto;gap:11px}.bg img{height:62px}.bg b{font-size:33px}}
+</style>
+</head>
+<body>
+<div id="top"><div id="sky"></div><header><div class="w"><a class="logo" href="#top" data-to="top">Sunrise Agro</a><nav><a href="#plan" data-to="plan">Season planner</a><a href="#shop" data-to="shop">Shop</a><a href="#visit" data-to="visit">Find us</a></nav><button class="btn" data-cart>Order (<span data-count>0</span>)</button></div></header>
+<div class="w h"><h1>Everything your field needs this season</h1><p>Seed, fertiliser, irrigation and tractor hire. Tell us your crop and field size and we work out the bags.</p><button class="btn" data-to="plan">Plan my season</button></div></div>
+<main><section id="plan"><div class="w"><div><h2>Season planner</h2><div class="seg" id="crop" role="group" aria-label="Crop"></div><label for="ha">Field size: <span id="hs"></span></label><input id="ha" type="range" min="0.5" max="20" step="0.5" value="2"><div class="seg" id="unit" role="group" aria-label="Unit"></div><button class="btn" id="padd" style="background:#f3c335;color:#21301b"></button><p style="margin-top:16px;font-size:16px">These are starting rates. A soil test may change them, so ask us before you buy for a big field.</p></div><div id="bags"></div></div></section>
+<section id="shop"><div class="w"><h2>In the shop this week</h2><div id="cards"></div></div></section>
+<section id="cal"><div class="w"><h2>From planting to harvest</h2><ol><li><b>Before the rains</b>Test your soil, buy seed early and service the sprayer.</li><li><b>Planting day</b>Seed and basal fertiliser go in together, kept apart in the soil.</li><li><b>Week 4 to 6</b>Weed first, then top dress when the ground is damp.</li><li><b>Harvest</b>Dry the grain well before you bag it.</li></ol></div></section>
+<div id="fields" class="band" aria-label="In the field"></div>
+<section id="visit" class="w info"><div><h3>Find us</h3><p>Old Mill Road, Stonebridge, next to the grain depot.</p></div><div><h3>Open</h3><p>Monday to Saturday, 7 AM to 5 PM. In planting season we open Sunday mornings too.</p></div><div><h3>Farm delivery</h3><p>We bring it to your gate, up to 120 km. Join with neighbours and share the trip.</p></div></section></main>
+<footer style="background:#21301b;color:#fff"><div class="w" style="padding-block:28px"><p class="sample">Sample shop. The name, prices, stock and planting rates are examples and change to yours.</p></div></footer>
+<script src="../shared/art.js"></script>
+<script src="../shared/distance.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+{
+const a=(n,x,y)=>()=>Art.item(n,x,y);
+const items=[
+{id:'maize',n:'Seed maize 25 kg',p:68,b:'#dfeccb',big:1,d:'One bag plants about a hectare.',art:a('seed'),opts:[{k:'v',label:'How long to harvest',v:[['Early, about 120 days',0],['Medium, about 135 days',4],['Late, about 150 days',7]]},{k:'t',label:'Seed treatment',v:[['Standard',0],['Against fall armyworm',9]]}]},
+{id:'basal',n:'Basal fertiliser',p:36,b:'#d5e7ec',d:'Goes in with the seed. 50 kg.',art:a('fert')},
+{id:'top',n:'Top dressing',p:38,b:'#f7e3c3',d:'For week 4 to 6. 50 kg.',art:a('top')},
+{id:'tray',n:'Vegetable seedlings',p:9,b:'#e3efd2',d:'Tray of 200, ready to plant.',art:a('tray'),opts:[{k:'v',label:'Vegetable',v:[['Tomato',0],['Cabbage',-2],['Onion',-3],['Green pepper',1]]}]},
+{id:'beans',n:'Seed beans 25 kg',p:45,b:'#efe0d0',d:'Sugar beans, certified seed.',art:()=>Art.item('beans')},
+{id:'tractor',n:'Tractor and driver',p:45,b:'#fbe2c4',big:1,d:'We come to your field. Priced per hectare, fuel included.',art:a('seed'),opts:[{k:'j',label:'Job',v:[['Ploughing',0],['Discing',-10],['Ridging',-8]]},{k:'w',label:'When',v:[['This week',0],['Next week',0],['Before the rains',0]]}]},
+{id:'sprinkler',n:'Sprinkler set',p:120,b:'#d9e8e6',d:'Pipes, stands and heads, ready to connect.',art:a('drip'),opts:[{k:'s',label:'Area',v:[['500 m²',0],['1,000 m²',95],['2,500 m²',290]]}]},
+{id:'drip',n:'Drip pipe and hose',p:18,b:'#d9e8e6',d:'Coils cut to length, with joiners.',art:a('drip'),opts:[{k:'l',label:'Length',v:[['50 m',0],['100 m',16],['200 m',46]]}]},
+{id:'boots',n:'Work boots',p:28,b:'#ebe0cc',d:'Leather, with a thick sole for wet ground.',art:a('hoe'),opts:[{k:'s',label:'Size',v:[['6',0],['7',0],['8',0],['9',0],['10',0],['11',0]]}]},
+{id:'visit',n:'Field visit',p:15,b:'#e3efd2',d:'We check the leaves and soil and tell you what is missing.',art:a('maize'),opts:[{k:'t',label:'Include',v:[['Leaf and pest check',0],['With a soil test',12]]}]}];
+Shop.init({id:'farm',name:'Sunrise Agro Supplies',items,at:null,rate:{base:5,perKm:.7,max:120},areas:[['Stonebridge',4],['Riverbend',14],['Hillcrest farms',28],['Far valley',60]],pay:['Mobile money','Cash','Bank transfer'],photos:Shop.photos('maize basal top tray beans tractor sprinkler drip boots visit')});
+const $=Shop.$,m=Shop.money,by=i=>items.find(p=>p.id===i);
+Shop.slides($('#sky'),[['img/s2.webp','A farmer walking through a green maize field at sunrise','','74% 50%'],['img/s3.webp','A farmer between rows of young maize, with a tractor behind','','70% 50%'],['img/s1.webp','A farmer beside tall maize, with a tractor and irrigation behind','','72% 50%']]);
+Shop.slides($('#fields'),[['img/s1.webp','A tractor and irrigation in a field of young maize','Ploughing for hire','30% 45%'],['img/s3.webp','Irrigation over straight rows of maize','Water when it matters','40% 45%'],['img/s2.webp','A field of maize in tassel under a wide sky','Healthy to harvest','50% 55%']]);
+$('#cards').innerHTML=items.map(p=>`<button class="cd ${p.big?'big':''}" style="--b:${p.b}" data-item="${p.id}"><span class="im">${Shop.picture(p)}</span><span class="tx"><h3>${p.n}</h3><small>${p.d}</small><span class="p">${p.opts&&p.opts.some(o=>o.v.some(v=>v[1]))?'From ':''}${m(p.p+Math.min(0,...(p.opts||[]).flatMap(o=>o.v.map(v=>v[1]))))}</span></span></button>`).join('');
+const crops={Maize:[['maize',1,'plants the whole field'],['basal',6,'on planting day'],['top',6,'in week 4 to 6']],Beans:[['beans',4,'at close spacing'],['basal',4,'on planting day']],Tomatoes:[['tray',100,'trays, 20,000 plants a hectare'],['basal',12,'before planting out'],['top',6,'split over the season']]};
+let c='Maize',u='hectares';
+const need=()=>{const ha=+$('#ha').value*(u==='acres'?.4047:1);return crops[c].map(([i,r,t])=>({p:by(i),q:Math.ceil(ha*r-1e-9),t}))};
+function plan(){$('#crop').innerHTML=Object.keys(crops).map(k=>`<button data-k="${k}" aria-pressed="${k===c}">${k}</button>`).join('');$('#unit').innerHTML=['hectares','acres'].map(k=>`<button data-k="${k}" aria-pressed="${k===u}">In ${k}</button>`).join('');$('#hs').textContent=$('#ha').value+' '+u;const L=need();
+ $('#bags').innerHTML=L.map(l=>`<div class="bg">${Shop.picture(l.p)}<div><strong>${l.p.n}</strong><small>${l.t}</small><div class="icons">${'<i></i>'.repeat(Math.min(l.q,40))}</div></div><b>${l.q}</b></div>`).join('');$('#padd').textContent=`Add all of this for ${m(L.reduce((t,l)=>t+l.p.p*l.q,0))}`}
+$('#crop').addEventListener('click',e=>{if(e.target.dataset.k){c=e.target.dataset.k;plan()}});$('#unit').addEventListener('click',e=>{if(e.target.dataset.k){u=e.target.dataset.k;plan()}});$('#ha').addEventListener('input',plan);
+$('#padd').addEventListener('click',()=>{need().forEach(l=>Shop.add(l.p,Shop.first(l.p),l.q));Shop.open()});plan();
+}
+</script>
+</body>
+</html>

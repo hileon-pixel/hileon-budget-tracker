@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anvil Road Hardware</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/icon.png">
+<!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/hardware/"><meta property="og:title" content="Anvil Road Hardware"><meta property="og:description" content="Paint, cement, tools. Order online."><meta property="og:image" content="https://hileonapp.com/sites/hardware/img/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Anvil Road Hardware shop"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
+<meta name="description" content="Paint, cement, roofing and tools, with a paint picker and material calculators.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/core.css">
+<style>
+:root{color-scheme:light;--bg:#f0efeb;--card:#fff;--ink:#1d1f20;--line:#cfcdc6;--acc:#c93414;--on:#fff;--stage:#dcdad3;--r:6px;--fh:"Barlow Condensed",Impact,sans-serif;--fb:Barlow,system-ui,sans-serif}
+h1,h2,h3{font-weight:800;line-height:.98}
+header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:10}
+header .w{display:flex;align-items:center;gap:22px;min-height:68px;flex-wrap:wrap}
+.logo{font:800 28px var(--fh);text-decoration:none;margin-right:auto}
+nav{display:flex;gap:4px}nav a{padding:10px 12px;text-decoration:none;font-weight:600}nav a:hover{color:#ffb49f}
+#paint{position:relative;overflow:hidden}
+#room{position:absolute;inset:0}#room svg,#room img{height:100%}
+#room svg path,#room svg rect,#room svg ellipse{transition:fill .5s}
+#paint .w{position:relative;padding-block:clamp(26px,5vw,60px);min-height:min(760px,88vh);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);align-items:end}
+.panel{grid-column:2;background:#fff;padding:26px;border-radius:10px;box-shadow:0 18px 50px #0004}
+.panel h1{font-size:clamp(36px,4.6vw,50px)}.panel>p{margin-top:8px}
+.sws{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:16px 0 6px}
+.sws button{aspect-ratio:1;border:0;border-radius:6px;box-shadow:inset 0 0 0 1px #0003;transition:transform .15s}.sws button:hover{transform:translateY(-3px)}
+.sws button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.nums label{font-weight:600;font-size:15px}.nums input,.nums select{width:100%;min-height:48px;margin-top:4px;padding:0 10px;font-size:18px;font-weight:700;border:1.5px solid var(--line);border-radius:6px;background:#fff}
+.res{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:16px 0 12px;padding-top:12px;border-top:2px solid var(--ink)}
+.res b{font:800 36px/1 var(--fh)}.res span{font-size:16px}
+.panel .btn{width:100%}
+section{padding-block:clamp(38px,6vw,76px)}
+h2{font-size:clamp(34px,5vw,52px)}
+.deps{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;margin-bottom:14px}
+.deps button{flex:none;min-height:46px;padding:0 18px;border:0;border-radius:6px;background:#dddbd4;font-weight:700}.deps button[aria-pressed=true]{background:var(--ink);color:#fff}
+#rows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.row{display:flex;flex-direction:column;text-align:left;background:#fff;border:0;border-radius:8px;padding:0;overflow:hidden;transition:box-shadow .2s,transform .2s}.row .tx{display:flex;flex-direction:column;gap:6px;flex:1;padding:15px 16px 16px;width:100%}
+.row:hover{box-shadow:0 10px 26px #0002;transform:translateY(-2px)}
+.row .im{display:block;width:100%;aspect-ratio:4/3;background:var(--stage);overflow:hidden}.row .im{position:relative}.row .im img{position:absolute;inset:0;transition:transform .5s}.row:hover .im img{transform:scale(1.06)}
+.row h3{font-size:25px;font-weight:700}.row small{font-size:15px;line-height:1.4;opacity:.8}.row .p{font:800 30px var(--fh);margin-top:auto}.row .p i{font:600 14px var(--fb);opacity:.75;margin-left:7px}
+#visit .pic{aspect-ratio:3/2;border-radius:8px;overflow:hidden;margin-bottom:16px}
+#wall{background:#a94a30;color:#fff}
+#wall .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+#wall input{width:100%;accent-color:#fff;height:44px}
+#bricks{width:100%;aspect-ratio:16/10;background:#d9cbb9;border-radius:8px;overflow:hidden;display:flex;align-items:end}
+#bricks div{width:100%;background-color:#c7c0b5;background-image:linear-gradient(#b9573a 0 0),linear-gradient(#a84d32 0 0);background-size:52px 24px;transition:height .3s;background:repeating-linear-gradient(0deg,#d9cbb9 0 3px,transparent 3px 24px),repeating-linear-gradient(90deg,#d9cbb9 0 3px,#b5533a 3px 52px)}
+#wall .big{font:800 clamp(56px,8vw,96px)/.95 var(--fh)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.info h3{font-size:28px;margin-bottom:6px}
+footer{background:var(--ink);color:#fff}
+@media(max-width:860px){#paint .w{grid-template-columns:minmax(0,1fr);padding-top:44vw;min-height:0}#room{bottom:auto;height:64vw}.panel{grid-column:1;margin-inline:-6px}#wall .w,.info{grid-template-columns:minmax(0,1fr)}#rows{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}nav{order:3;width:100%;margin:-8px -12px 4px;overflow-x:auto}nav a{flex:none}}
+@media(max-width:480px){.row .tx{padding:11px 12px 13px}.row h3{font-size:22px}.row .p{font-size:25px}.row .p i{display:block;margin:0}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#paint" data-to="paint">Anvil Road Hardware</a><nav><a href="#paint" data-to="paint">Paint</a><a href="#stock" data-to="stock">Stock and prices</a><a href="#wall" data-to="wall">Brick calculator</a><a href="#visit" data-to="visit">Find us</a></nav><button class="btn" data-cart>Order (<span data-count>0</span>)</button></div></header>
+<main>
+<div id="paint"><div id="room"></div><div class="w"><div class="panel">
+ <h1>See the colour on the wall first</h1><p>Tap a colour, enter your wall, and we work out the tins.</p>
+ <div class="sws" id="sws" role="group" aria-label="Paint colours"></div><p><b id="cname"></b></p>
+ <div class="nums"><label>Width, m<input id="pw" type="number" min="1" max="60" step="0.5" value="8"></label><label>Height, m<input id="ph" type="number" min="1" max="12" step="0.1" value="2.5"></label><label>Coats<select id="pc"><option>1</option><option selected>2</option><option>3</option></select></label></div>
+ <div class="res"><span id="tins"></span><b id="pp"></b></div><button class="btn" id="padd">Add this paint to my order</button>
+</div></div></div>
+<div id="shots" class="band" aria-label="Inside the shop"></div>
+<section id="stock"><div class="w"><h2>Stock and today's prices</h2><div class="deps" id="deps"></div><div id="rows"></div></div></section>
+<section id="wall"><div class="w"><div id="bricks"><div></div></div><div><h2>How many bricks do you need?</h2><label style="display:block;margin-top:20px;font-weight:700" for="bm">Wall size: <span id="bms"></span> m²</label><input id="bm" type="range" min="4" max="200" step="2" value="40"><p class="big" id="bn"></p><p>bricks for a single wall, with 5% extra for breakages. Sold in hundreds.</p><button class="btn" id="badd" style="background:#fff;color:#8d2f18;margin-top:18px"></button></div></div></section>
+<section id="visit"><div class="w info"><div><div class="pic"><img src="img/s1.webp" alt="The owner at the shop counter" loading="lazy"></div><h3>Visit the yard</h3><p>14 Anvil Road, Riverbend. Drive in and we load for you.</p></div><div><div class="pic"><img src="img/s2.webp" alt="Shelves of paint and tools behind the counter" loading="lazy"></div><h3>Opening hours</h3><p>Monday to Friday 7 AM to 5 PM. Saturday 7 AM to 1 PM.</p></div><div><div class="pic"><img src="img/cement.webp" alt="Cement stacked on a pallet" loading="lazy"></div><h3>Site deliveries</h3><p>Order before 11 AM for same-day delivery in Riverbend. Your order shows the distance and the delivery fee.</p></div></div></section>
+</main>
+<footer><div class="w" style="padding-block:28px"><p class="sample">Sample shop. The name, prices and stock are examples and change to yours.</p></div></footer>
+<script src="../shared/art.js"></script>
+<script src="../shared/distance.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+{
+const art=(n,k)=>s=>Art.item(n,k&&s[k]?s[k][2]:undefined);
+const colours=[["Lagoon","#2f7f86"],["Clay pot","#b9573a"],["Morning maize","#e6b54a"],["Garden wall","#7d9a62"],["Night river","#27405e"],["Rose dust","#c98d86"],["Bone","#e8dfcc"],["Plum stone","#6b3a52"],["Sky tin","#8fb8cc"],["Red earth","#8e3524"],["Fresh mint","#a9cdb5"],["Charcoal","#45494c"]];
+const items=[
+{id:"paint",n:"Matt wall paint",c:"Paint",p:18,unit:"from 5 L",d:"Washable matt for inside walls. One litre covers about 10 m² per coat.",art:art("tin","colour"),live:1,opts:[{k:"size",label:"Tin size",v:[["5 L",0],["20 L",40]]},{k:"colour",label:"Colour",sw:v=>v[2],v:colours.map(c=>[c[0],0,c[1]])}]},
+{id:"cement",n:"Cement 50 kg",c:"Building",p:11.5,unit:"a bag",d:"General purpose cement for slabs, mortar and plaster.",art:art("cement"),opts:[{k:"s",label:"Strength",v:[["32.5 for bricks and plaster",0],["42.5 for slabs and beams",1.5]]}]},
+{id:"brick",n:"Burnt bricks",c:"Building",p:9,unit:"per 100",d:"Even, hard-burnt farm bricks, sold in hundreds.",art:art("brick")},
+{id:"roof",n:"Roofing sheet",c:"Building",p:14,unit:"from 3 m",d:"IBR profile. Cut lengths, ready to load.",art:art("roof"),opts:[{k:"l",label:"Length",v:[["3 m",0],["3.6 m",3],["4.8 m",8.5],["6 m",14]]},{k:"f",label:"Finish",v:[["Plain zinc",0],["Red painted",2.5],["Green painted",2.5]]}]},
+{id:"pipe",n:"PVC pipe",c:"Plumbing",p:4.5,unit:"from 20 mm",d:"6 m lengths for water and waste.",art:art("pipe"),opts:[{k:"d",label:"Width",v:[["20 mm",0],["25 mm",1.5],["50 mm",5],["110 mm",12]]}]},
+{id:"bulb",n:"LED bulb",c:"Electrical",p:1.5,unit:"each",d:"Bright and cheap to run.",art:art("bulb"),opts:[{k:"w",label:"Brightness",v:[["7 W",0],["9 W",.5],["15 W",1.5]]},{k:"b",label:"Fitting",v:[["Bayonet",0],["Screw",0]]}]},
+{id:"hammer",n:"Claw hammer",c:"Tools",p:8,unit:"each",d:"Forged head with a wooden handle.",art:art("hammer"),opts:[{k:"w",label:"Weight",v:[["450 g",0],["570 g",2]]}]},
+{id:"drill",n:"Cordless drill",c:"Tools",p:65,unit:"each",d:"18 V with charger and carry case.",art:art("drill"),opts:[{k:"b",label:"Batteries",v:[["One battery",0],["Two batteries",22]]}]},
+{id:"tape",n:"Tape measure",c:"Tools",p:5,unit:"from 5 m",d:"Locks open and clips to your belt.",art:art("hammer"),opts:[{k:"l",label:"Length",v:[["5 m",0],["8 m",3]]}]},
+{id:"hose",n:"Garden hose",c:"Plumbing",p:16,unit:"from 15 m",d:"Reinforced hose that stays soft in the sun.",art:art("pipe"),opts:[{k:"l",label:"Length",v:[["15 m",0],["30 m",13],["50 m",27]]},{k:"c",label:"Colour",v:[["Green",0],["Red",0],["Blue",0]]}]},
+{id:"brass",n:"Brass fittings",c:"Plumbing",p:2.5,unit:"from 15 mm",d:"Elbows, tees and joiners for water pipes.",art:art("pipe"),opts:[{k:"t",label:"Type",v:[["Joiner",0],["Elbow",.5],["Tee",1]]},{k:"d",label:"Width",v:[["15 mm",0],["22 mm",1.5]]}]}];
+Shop.init({id:"hardware",name:"Anvil Road Hardware",items,at:null,rate:{base:3,perKm:.8,max:60},areas:[["Riverbend",3],["Oakfield",8],["Hillcrest",12],["Stonebridge farms",25]],pay:["Mobile money","Cash on delivery","Bank transfer"],photos:Shop.photos("paint cement brick roof pipe bulb hammer drill tape hose brass")});
+const $=Shop.$,m=Shop.money;let col=0,tin5=0,tin20=0;
+$('#sws').innerHTML=colours.map((c,i)=>`<button style="background:${c[1]}" data-c="${i}" aria-label="${c[0]}" title="${c[0]}"></button>`).join('');
+function room(){$('#room').innerHTML=Art.scene('hardware',colours[col][1]);$('#cname').textContent=colours[col][0];document.querySelectorAll('#sws button').forEach((b,i)=>b.setAttribute('aria-pressed',i===col))}
+function calc(){const L=Math.max(0,+$('#pw').value||0)*Math.max(0,+$('#ph').value||0)*+$('#pc').value/10;tin20=Math.floor(L/20);tin5=Math.ceil((L-tin20*20)/5-1e-9);if(tin5>3){tin20++;tin5=0}
+ $('#tins').innerHTML=`You need about ${Math.round(L*10)/10} litres.<br><strong>${[tin20&&`${tin20} x 20 L`,tin5&&`${tin5} x 5 L`].filter(Boolean).join(' and ')||'Enter your wall size'}</strong>`;$('#pp').textContent=m(tin20*58+tin5*18);$('#padd').disabled=!(tin5+tin20)}
+$('#sws').addEventListener('click',e=>{if(e.target.dataset.c){col=+e.target.dataset.c;room()}});
+for(const i of ['#pw','#ph','#pc'])$(i).addEventListener('input',calc);
+$('#padd').addEventListener('click',()=>{const p=items[0];[[1,tin20],[0,tin5]].forEach(([s,q])=>q&&Shop.add(p,{size:p.opts[0].v[s],colour:p.opts[1].v[col]},q));Shop.open()});
+room();calc();
+Shop.slides($('#shots'),[['img/s2.webp','The shop owner behind a wooden counter, with shelves of paint and tools','Paint, tools and fittings','50% 35%'],['img/s3.webp','Rows of paint, pipes and brass fittings behind the counter','Pipes and plumbing','50% 35%'],['img/s1.webp','The owner at the counter by the open shop door','Come in and ask','50% 35%']]);
+let dep='All';const deps=['All',...new Set(items.map(p=>p.c))];
+function rows(){$('#deps').innerHTML=deps.map(d=>`<button aria-pressed="${d===dep}" data-d="${d}">${d}</button>`).join('');$('#rows').innerHTML=items.filter(p=>dep==='All'||p.c===dep).map(p=>`<button class="row" data-item="${p.id}"><span class="im">${Shop.picture(p)}</span><span class="tx"><h3>${p.n}</h3><small>${p.d}</small><span class="p">${m(p.p)}<i>${p.unit}</i></span></span></button>`).join('')}
+$('#deps').addEventListener('click',e=>{if(e.target.dataset.d){dep=e.target.dataset.d;rows()}});rows();
+function br(){const a=+$('#bm').value,n=Math.ceil(a*52*1.05/100);$('#bms').textContent=a;$('#bn').textContent=(n*100).toLocaleString('en-US');$('#badd').textContent=`Add ${(n*100).toLocaleString('en-US')} bricks for ${m(n*9)}`;$('#badd').dataset.n=n;$('#bricks div').style.height=20+a/200*80+'%'}
+$('#bm').addEventListener('input',br);$('#badd').addEventListener('click',()=>{Shop.add(items[2],{},+$('#badd').dataset.n);Shop.open()});br();
+}
+</script>
+</body>
+</html>

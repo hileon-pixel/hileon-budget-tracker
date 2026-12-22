@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corner Basket</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/icon.png">
+<!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/grocery/"><meta property="og:title" content="Corner Basket"><meta property="og:description" content="Groceries at your gate today."><meta property="og:image" content="https://hileonapp.com/sites/grocery/img/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Corner Basket shop"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
+<meta name="description" content="A neighbourhood grocery with quick add buttons, a family basket builder and same-day delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/core.css">
+<style>
+:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#2a1712;--line:#ecdcc4;--acc:#cf2a19;--on:#fff;--stage:#fff1c9;--r:16px;--fh:Rubik,system-ui,sans-serif;--fb:Rubik,system-ui,sans-serif}
+h1,h2{font-weight:800;letter-spacing:-.02em}h3{font-weight:700}
+#top{background:#ffd34d;overflow:hidden}
+header .w{display:flex;align-items:center;gap:14px;min-height:74px}
+.logo{font-weight:800;font-size:23px;text-decoration:none;margin-right:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:end;gap:20px}
+.hero h1{font-size:clamp(40px,6vw,68px)}.hero p{font-size:19px;margin:16px 0 24px;max-width:26em}
+.hero .t{padding-block:30px 70px;align-self:center}.hero .art{align-self:stretch;min-height:clamp(330px,42vw,560px);border-radius:34px 34px 0 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+#tabs{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+#tabs .w{display:flex;gap:8px;overflow-x:auto;padding-block:12px}
+#tabs button{flex:none;min-height:46px;padding:0 18px;border:0;border-radius:99px;background:#fff1c9;font-weight:700}#tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-block:26px 60px}
+.g{position:relative;display:flex;flex-direction:column}
+.g .im{border:0;padding:0;border-radius:22px;background:var(--b);aspect-ratio:1;overflow:hidden;transition:border-radius .25s}.g .im{position:relative}.g .im img{position:absolute;inset:0;transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}.g:hover .im img{transform:scale(1.08)}
+.g h3{font-size:17px;margin-top:11px;line-height:1.2}.g small{opacity:.75}
+.g .b{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:7px}.g .b b{font-size:20px;font-weight:800}
+.st{display:flex;align-items:center;border-radius:99px;background:var(--acc);color:#fff}.st button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;font-weight:500}.st b{font-size:17px!important;min-width:18px;text-align:center}
+#family{background:#1d6a4f;color:#fff;padding-block:clamp(40px,6vw,76px)}
+#family .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+#family h2{font-size:clamp(32px,4.6vw,50px)}#family p{margin:12px 0 20px}
+.ppl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.ppl button{min-width:66px;min-height:56px;border-radius:16px;border:2px solid #ffffff66;background:none;color:#fff;font-weight:800;font-size:20px}.ppl button[aria-pressed=true]{background:#ffd34d;color:var(--ink);border-color:#ffd34d}
+#bask{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:#fff;color:var(--ink);border-radius:26px;padding:18px}
+#bask div{position:relative;text-align:center;font-size:14px;line-height:1.25}#bask img{height:auto;aspect-ratio:1;border-radius:14px;margin-bottom:6px}#bask i{position:absolute;top:0;right:4px;font-style:normal;font-weight:800;background:var(--acc);color:#fff;border-radius:99px;min-width:32px;padding:4px 6px;font-size:14px}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding-block:52px}.info h3{font-size:22px;margin-bottom:6px}
+@media(max-width:1000px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.hero,#family .w,.info{grid-template-columns:minmax(0,1fr)}.hero .t{padding-block:14px 0}.hero .art{margin-inline:-18px;border-radius:0;min-height:76vw}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}}
+</style>
+</head>
+<body>
+<div id="top"><header><div class="w"><a class="logo" href="#top" data-to="top">Corner Basket</a><button class="btn" data-cart>Basket (<span data-count>0</span>)</button></div></header>
+<div class="w hero"><div class="t"><h1>Your groceries, at your gate today</h1><p>Tap what you need and send the list on WhatsApp. Order by 3 PM and we bring it the same day.</p><div class="btns"><button class="btn" data-to="tabs">Start shopping</button><button class="btn alt" data-to="family">Build a family basket</button></div></div><div class="art" id="hero"></div></div></div>
+<main><div id="tabs"><div class="w"></div></div><div class="w" id="grid"></div>
+<section id="family"><div class="w"><div><h2>The monthly basket, sized for your family</h2><p>Choose how many people you feed. We set the amounts, and you can change anything after.</p><div class="ppl" id="ppl" role="group" aria-label="People in your home"></div><button class="btn" id="fadd" style="background:#ffd34d;color:#2a1712"></button></div><div id="bask"></div></div></section>
+<div id="market" class="band" aria-label="At the market"></div>
+<section class="w info"><div><h3>Where we deliver</h3><p>Riverbend, Oakfield, Hillcrest and Market Square. Collecting is free.</p></div><div><h3>Open every day</h3><p>6:30 AM to 8 PM, Sundays from 8 AM.</p></div><div><h3>How you pay</h3><p>Mobile money before we leave the shop, or cash when we arrive.</p></div></section></main>
+<footer style="background:#2a1712;color:#fff"><div class="w" style="padding-block:28px"><p class="sample">Sample shop. The name, prices and stock are examples and change to yours.</p></div></footer>
+<script src="../shared/art.js"></script>
+<script src="../shared/distance.js"></script>
+<script src="../shared/core.js"></script>
+<script>
+{
+const P=(id,n,c,p,u,b,opts,d='')=>({id,n,c,p,unit:u,b,d,opts,art:()=>Art.item(id)});
+const items=[
+P('tomato','Tomatoes','Fresh',1,'1 kg','#ffe0d6'),P('onion','Red onions','Fresh',1.2,'1 kg','#f3dfe8'),P('greens','Leafy greens','Fresh',.5,'bundle','#dff0d8'),P('banana','Bananas','Fresh',1,'1 kg','#fff1c2'),P('pepper','Mixed peppers','Fresh',1.5,'pack of 4','#ffe3c8'),P('avocado','Avocados','Fresh',1,'4 for','#e2eccb'),P('mango','Mangoes','Fresh',1.5,'1 kg','#ffe1b8'),P('papaya','Papaya','Fresh',1.2,'each','#ffeab8'),P('orange','Oranges','Fresh',1.2,'1 kg','#ffe4bd'),P('cabbage','Cabbage','Fresh',.8,'each','#e4f0d2'),P('potato','Potatoes','Fresh',2,'2 kg','#ecdfcd'),P('broccoli','Broccoli','Fresh',1.3,'each','#dbeccf'),P('eggs','Eggs','Fresh',2.2,'from 12','#ece9da',[{k:'s',label:'Tray',v:[['12 eggs',0],['30 eggs',2.8]]}],'Farm eggs, delivered to us every second morning.'),
+P('meal','Maize meal','Staples',6,'from 5 kg','#fbe3d4',[{k:'s',label:'Bag size',v:[['5 kg',0],['10 kg',5],['20 kg',14]]},{k:'t',label:'Type',v:[['Super refined',0],['Roller meal',0]]}],'Fresh stock from the mill each week.'),P('rice','Long grain rice','Staples',2.4,'from 2 kg','#dcebf2',[{k:'s',label:'Bag size',v:[['2 kg',0],['5 kg',3.4],['10 kg',8.6]]}],'Cooks loose and fluffy.'),P('beans','Sugar beans','Staples',2,'1 kg','#efe3d6'),P('oil','Cooking oil','Staples',3.8,'from 2 L','#fff0c0',[{k:'s',label:'Bottle size',v:[['2 L',0],['5 L',5]]}],'Sunflower oil.'),P('sugar','Brown sugar','Staples',2.4,'2 kg','#fbe8d2'),
+P('bread','White loaf','Bakery and dairy',1,'baked today','#f8e6d0'),P('milk','Fresh milk','Bakery and dairy',1.5,'1 L','#dcebf5'),P('tea','Tea leaves','Bakery and dairy',1.8,'250 g','#f8dcd7'),P('soap','Washing powder','Home',2.6,'from 1 kg','#d9f0e4',[{k:'s',label:'Pack size',v:[['1 kg',0],['2 kg',2.2]]}],'For hand and machine washing.')];
+const $=Shop.$,m=Shop.money,cats=['All','Fresh','Staples','Bakery and dairy','Home'];let cat='All',n=4;
+const qty=id=>Shop.cart.filter(l=>l.id===id).reduce((t,l)=>t+l.q,0);
+function grid(){$('#tabs .w').innerHTML=cats.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+ $('#grid').innerHTML=items.filter(p=>cat==='All'||p.c===cat).map(p=>{const q=qty(p.id);return `<div class="g" style="--b:${p.b}"><button class="im" data-item="${p.id}" aria-label="Choose ${p.n}">${Shop.picture(p)}</button><h3>${p.n}</h3><small>${p.unit}</small><div class="b"><b>${m(p.p)}</b><span class="st">${q&&!p.opts?`<button data-m="${p.id}" aria-label="Remove one ${p.n}">−</button><b>${q}</b>`:q?`<b style="padding-left:14px">${q}</b>`:''}<button data-item="${p.id}" ${p.opts?'':'data-quick="1"'} aria-label="Add ${p.n}">+</button></span></div></div>`}).join('')}
+items.forEach(p=>p.quick=!p.opts);
+Shop.init({id:'grocery',name:'Corner Basket',addText:'Add to basket',items,at:null,rate:{base:1,perKm:.4,max:20},areas:[['Market Square',1],['Riverbend',3],['Oakfield',6],['Hillcrest',10]],pay:['Mobile money','Cash on delivery'],photos:Shop.photos('tomato onion greens banana pepper avocado mango papaya orange cabbage potato broccoli eggs meal rice beans oil sugar bread milk tea soap'),onChange:grid});
+Shop.slides($('#hero'),[['img/s3.webp','A smiling shopkeeper packing tomatoes at a full produce stall','Picked this morning','40% 60%'],['img/s2.webp','A shopkeeper sorting onions beside bananas, greens and tomatoes','Sorted by hand','40% 60%'],['img/s1.webp','A shopkeeper at a stall of vegetables, avocados, mangoes and papayas','Fruit and vegetables','40% 60%']]);
+Shop.slides($('#market'),[['img/s1.webp','The market hall, with crates of fresh produce','Fresh every day','50% 62%'],['img/s3.webp','Crates of tomatoes, onions, greens and fruit','We choose the best','50% 62%'],['img/s2.webp','The shopkeeper at the stall','Come and choose','50% 45%']]);
+$('#tabs').addEventListener('click',e=>{if(e.target.dataset.c){cat=e.target.dataset.c;grid()}});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)Shop.less(b.dataset.m)});
+const plan=k=>[['meal',{s:k>5?2:1},Math.max(1,Math.round(k/(k>5?6:3)))],['rice',{s:1},Math.ceil(k/3)],['oil',{s:k>3?1:0},Math.ceil(k/6)],['sugar',{},Math.ceil(k/2)],['beans',{},Math.ceil(k/1.5)],['tea',{},Math.ceil(k/3)],['eggs',{s:1},Math.ceil(k/3)],['soap',{s:1},Math.ceil(k/4)]].map(([id,o,q])=>{const p=items.find(x=>x.id===id),s=Shop.first(p);for(const g in o)s[g]=p.opts.find(x=>x.k===g).v[o[g]];return{p,s,q}});
+function fam(){$('#ppl').innerHTML=[2,3,4,5,6,8].map(k=>`<button data-n="${k}" aria-pressed="${k===n}" aria-label="${k} people">${k}</button>`).join('');const L=plan(n);$('#bask').innerHTML=L.map(l=>`<div>${Shop.picture(l.p,l.s)}<i>${l.q}</i>${l.p.n}${l.p.opts?`, ${l.s.s[0]}`:''}</div>`).join('');$('#fadd').textContent=`Add it all for ${m(L.reduce((t,l)=>t+Shop.val(l.p,l.s)*l.q,0))}`}
+$('#ppl').addEventListener('click',e=>{if(e.target.dataset.n){n=+e.target.dataset.n;fam()}});
+$('#fadd').addEventListener('click',()=>{plan(n).forEach(l=>Shop.add(l.p,l.s,l.q));Shop.open()});fam();
+}
+</script>
+</body>
+</html>
