@@ -73,3 +73,5 @@ details.msg pre{white-space:pre-wrap;font:15px/1.5 var(--fb);background:var(--ca
  .bar{left:16px;right:16px;bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.payto{display:grid;gap:8px;margin-top:12px;padding:14px 16px;border-radius:14px;border:1.5px dashed currentColor}.payto>b{font-size:19px}.payto .fld{margin-top:4px}

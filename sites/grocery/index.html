@@ -10,7 +10,7 @@
 <meta name="description" content="A neighbourhood grocery with quick add buttons, a family basket builder and same-day delivery.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/core.css">
+<link rel="stylesheet" href="../shared/core.css?v=2">
 <style>
 :root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#2a1712;--line:#ecdcc4;--acc:#cf2a19;--on:#fff;--stage:#fff1c9;--r:16px;--fh:Rubik,system-ui,sans-serif;--fb:Rubik,system-ui,sans-serif}
 h1,h2{font-weight:800;letter-spacing:-.02em}h3{font-weight:700}
@@ -51,7 +51,7 @@ header .w{display:flex;align-items:center;gap:14px;min-height:74px}
 <footer style="background:#2a1712;color:#fff"><div class="w" style="padding-block:28px"><p class="sample">Sample shop. The name, prices and stock are examples and change to yours.</p></div></footer>
 <script src="../shared/art.js"></script>
 <script src="../shared/distance.js"></script>
-<script src="../shared/core.js"></script>
+<script src="../shared/core.js?v=2"></script>
 <script>
 {
 const P=(id,n,c,p,u,b,opts,d='')=>({id,n,c,p,unit:u,b,d,opts,art:()=>Art.item(id)});
@@ -64,7 +64,7 @@ const qty=id=>Shop.cart.filter(l=>l.id===id).reduce((t,l)=>t+l.q,0);
 function grid(){$('#tabs .w').innerHTML=cats.map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
  $('#grid').innerHTML=items.filter(p=>cat==='All'||p.c===cat).map(p=>{const q=qty(p.id);return `<div class="g" style="--b:${p.b}"><button class="im" data-item="${p.id}" aria-label="Choose ${p.n}">${Shop.picture(p)}</button><h3>${p.n}</h3><small>${p.unit}</small><div class="b"><b>${m(p.p)}</b><span class="st">${q&&!p.opts?`<button data-m="${p.id}" aria-label="Remove one ${p.n}">−</button><b>${q}</b>`:q?`<b style="padding-left:14px">${q}</b>`:''}<button data-item="${p.id}" ${p.opts?'':'data-quick="1"'} aria-label="Add ${p.n}">+</button></span></div></div>`}).join('')}
 items.forEach(p=>p.quick=!p.opts);
-Shop.init({id:'grocery',name:'Corner Basket',addText:'Add to basket',items,at:null,rate:{base:1,perKm:.4,max:20},areas:[['Market Square',1],['Riverbend',3],['Oakfield',6],['Hillcrest',10]],pay:['Mobile money','Cash on delivery'],photos:Shop.photos('tomato onion greens banana pepper avocado mango papaya orange cabbage potato broccoli eggs meal rice beans oil sugar bread milk tea soap'),onChange:grid});
+Shop.init({id:'grocery',name:'Corner Basket',addText:'Add to basket',items,at:null,rate:{base:1,perKm:.4,max:20},areas:[['Market Square',1],['Riverbend',3],['Oakfield',6],['Hillcrest',10]],pay:['Mobile money','Cash on delivery'],payTo:{'Mobile money':'Sample number 0700 000 000, name Corner Basket'},photos:Shop.photos('tomato onion greens banana pepper avocado mango papaya orange cabbage potato broccoli eggs meal rice beans oil sugar bread milk tea soap'),onChange:grid});
 Shop.slides($('#hero'),[['img/s3.webp','A smiling shopkeeper packing tomatoes at a full produce stall','Picked this morning','40% 60%'],['img/s2.webp','A shopkeeper sorting onions beside bananas, greens and tomatoes','Sorted by hand','40% 60%'],['img/s1.webp','A shopkeeper at a stall of vegetables, avocados, mangoes and papayas','Fruit and vegetables','40% 60%']]);
 Shop.slides($('#market'),[['img/s1.webp','The market hall, with crates of fresh produce','Fresh every day','50% 62%'],['img/s3.webp','Crates of tomatoes, onions, greens and fruit','We choose the best','50% 62%'],['img/s2.webp','The shopkeeper at the stall','Come and choose','50% 45%']]);
 $('#tabs').addEventListener('click',e=>{if(e.target.dataset.c){cat=e.target.dataset.c;grid()}});

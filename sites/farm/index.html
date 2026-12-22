@@ -10,7 +10,7 @@
 <meta name="description" content="Seed, fertiliser, irrigation and tractor hire, with a season planner that works out the bags for your field.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/core.css">
+<link rel="stylesheet" href="../shared/core.css?v=2">
 <style>
 :root{color-scheme:light;--bg:#fbf5e3;--card:#fff;--ink:#21301b;--line:#d9d0b0;--acc:#28602f;--on:#fff;--stage:#e9dfb9;--r:10px;--fh:Bitter,Georgia,serif;--fb:Karla,system-ui,sans-serif}
 h1,h2,h3{font-weight:800}
@@ -52,7 +52,7 @@ h2{font-size:clamp(32px,4.6vw,50px)}
 <footer style="background:#21301b;color:#fff"><div class="w" style="padding-block:28px"><p class="sample">Sample shop. The name, prices, stock and planting rates are examples and change to yours.</p></div></footer>
 <script src="../shared/art.js"></script>
 <script src="../shared/distance.js"></script>
-<script src="../shared/core.js"></script>
+<script src="../shared/core.js?v=2"></script>
 <script>
 {
 const a=(n,x,y)=>()=>Art.item(n,x,y);
@@ -67,7 +67,7 @@ const items=[
 {id:'drip',n:'Drip pipe and hose',p:18,b:'#d9e8e6',d:'Coils cut to length, with joiners.',art:a('drip'),opts:[{k:'l',label:'Length',v:[['50 m',0],['100 m',16],['200 m',46]]}]},
 {id:'boots',n:'Work boots',p:28,b:'#ebe0cc',d:'Leather, with a thick sole for wet ground.',art:a('hoe'),opts:[{k:'s',label:'Size',v:[['6',0],['7',0],['8',0],['9',0],['10',0],['11',0]]}]},
 {id:'visit',n:'Field visit',p:15,b:'#e3efd2',d:'We check the leaves and soil and tell you what is missing.',art:a('maize'),opts:[{k:'t',label:'Include',v:[['Leaf and pest check',0],['With a soil test',12]]}]}];
-Shop.init({id:'farm',name:'Sunrise Agro Supplies',items,at:null,rate:{base:5,perKm:.7,max:120},areas:[['Stonebridge',4],['Riverbend',14],['Hillcrest farms',28],['Far valley',60]],pay:['Mobile money','Cash','Bank transfer'],photos:Shop.photos('maize basal top tray beans tractor sprinkler drip boots visit')});
+Shop.init({id:'farm',name:'Sunrise Agro Supplies',items,at:null,rate:{base:5,perKm:.7,max:120},areas:[['Stonebridge',4],['Riverbend',14],['Hillcrest farms',28],['Far valley',60]],pay:['Mobile money','Cash','Bank transfer'],payTo:{'Mobile money':'Sample number 0700 000 000, name Sunrise Agro Supplies','Bank transfer':'Sample Bank, account 0000 0000, name Sunrise Agro Supplies'},photos:Shop.photos('maize basal top tray beans tractor sprinkler drip boots visit')});
 const $=Shop.$,m=Shop.money,by=i=>items.find(p=>p.id===i);
 Shop.slides($('#sky'),[['img/s2.webp','A farmer walking through a green maize field at sunrise','','74% 50%'],['img/s3.webp','A farmer between rows of young maize, with a tractor behind','','70% 50%'],['img/s1.webp','A farmer beside tall maize, with a tractor and irrigation behind','','72% 50%']]);
 Shop.slides($('#fields'),[['img/s1.webp','A tractor and irrigation in a field of young maize','Ploughing for hire','30% 45%'],['img/s3.webp','Irrigation over straight rows of maize','Water when it matters','40% 45%'],['img/s2.webp','A field of maize in tassel under a wide sky','Healthy to harvest','50% 55%']]);

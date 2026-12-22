@@ -10,7 +10,7 @@
 <meta name="description" content="A tailor and boutique where shoppers choose the cloth, sleeve, length and size and see it on the garment.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../shared/core.css">
+<link rel="stylesheet" href="../shared/core.css?v=2">
 <style>
 :root{color-scheme:light;--bg:#fffaf3;--card:#fff;--ink:#241914;--line:#e3d3c1;--acc:#b8331f;--on:#fff;--stage:#f1e3d3;--r:4px;--fh:"DM Serif Display",Georgia,serif;--fb:"DM Sans",system-ui,sans-serif}
 h1,h2,h3{font-weight:400}
@@ -49,7 +49,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}form lab
 <footer style="background:#241914;color:#fff"><div class="w" style="padding-block:28px"><p class="sample">Sample shop. The name, prices and promises are examples and change to yours.</p></div></footer>
 <script src="../shared/art.js"></script>
 <script src="../shared/distance.js"></script>
-<script src="../shared/core.js"></script>
+<script src="../shared/core.js?v=2"></script>
 <script>
 {
 const K=Object.keys(Art.prints),cl={k:'print',label:'Print',sw:v=>Art.cloth(v[2]),v:K.map(k=>[Art.prints[k].n,0,k])};
@@ -65,7 +65,7 @@ const items=[
 {live:1,id:'scarf',n:'Head wrap',p:9,b:'#d6e4e0',d:'Two metres of soft cotton.',art:G('wrapcloth'),opts:[pr('suns')]},
 {live:1,id:'skirt',n:'Circle skirt',p:26,b:'#fae3c0',d:'High waist with a solid band.',art:G('skirt'),opts:[pr('dots'),len,size]},
 {live:1,id:'metre',n:'Cloth by the metre',p:4,d:'Cotton print, 1.15 m wide. Set how many metres with plus and minus.',full:1,hide:1,art:s=>Art.cloth(s.print[2]),opts:[pr('suns')]}];
-Shop.init({id:'fashion',name:'Marlow and Thread',addText:'Add to bag',items,at:null,rate:{base:2,perKm:.5,max:40},areas:[['Oakfield',2],['Riverbend',5],['Hillcrest',9],['Post to another town',null,7]],pay:['Mobile money','Cash on delivery','Card in the shop'],photos:Shop.photos('shirt dress wrap kaftan blazer scarf skirt')});
+Shop.init({id:'fashion',name:'Marlow and Thread',addText:'Add to bag',items,at:null,rate:{base:2,perKm:.5,max:40},areas:[['Oakfield',2],['Riverbend',5],['Hillcrest',9],['Post to another town',null,7]],pay:['Mobile money','Cash on delivery','Card in the shop'],payTo:{'Mobile money':'Sample number 0700 000 000, name Marlow and Thread'},photos:Shop.photos('shirt dress wrap kaftan blazer scarf skirt')});
 const $=Shop.$,m=Shop.money;let h='suns';
 $('#hs').innerHTML=K.slice(0,5).map(k=>`<button data-k="${k}" aria-label="${Art.prints[k].n}">${Art.cloth(k)}</button>`).join('');
 function hero(){$('#hc').innerHTML=Art.cloth(h);$('#hg').innerHTML=Art.garment('dress',h,{len:2,sleeve:3});$('#hn').textContent=Art.prints[h].n;document.querySelectorAll('#hs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===h))}
