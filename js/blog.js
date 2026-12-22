@@ -283,6 +283,18 @@
         'To keep ' + fmt(m) + '%, charge about <strong>' + money(need) + '</strong>' +
         (price > 0 ? (rise > 0 ? ', a rise of about <strong>' + fmt(rise) + '%</strong>.' : ', so your current price already covers it.') : '.');
     },
+    rent: function (box) {
+      var rent = val(box, 'rent'), pct = val(box, 'pct'), pay = val(box, 'pay'), n = Math.max(1, Math.round(val(box, 'people')));
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      if (!rent) { bar.style.width = '0%'; bar.classList.toggle('over', false); out.classList.toggle('warn', false); out.textContent = 'Type your rent to see what the rise costs.'; return; }
+      var nr = rent * (1 + pct / 100), extra = nr - rent, mine = nr / n, before = pay > 0 ? rent / n / pay * 100 : 0, after = pay > 0 ? mine / pay * 100 : 0;
+      bar.style.width = Math.min(100, after) + '%';
+      bar.classList.toggle('over', after > 33.4);
+      out.classList.toggle('warn', after > 50);
+      out.innerHTML = 'The new rent is <strong>' + money(nr) + '</strong>, ' + money(extra) + ' more a month and <strong>' + money(extra * 12) + '</strong> a year' +
+        (n > 1 ? ', or ' + money(extra / n) + ' a month and <strong>' + money(extra * 12 / n) + '</strong> a year for each of ' + fmt(n) + ' people.' : '.') +
+        (pay > 0 ? ' Your share moves from ' + fmt(before, 1) + '% to <strong>' + fmt(after, 1) + '%</strong> of your take-home pay.' : '');
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
