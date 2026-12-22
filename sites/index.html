@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hileon Sites</title>
-<meta name="description" content="Ready-made shop websites for small businesses, set up for you. Try six working designs and order on WhatsApp.">
+<meta name="description" content="Ready-made websites for small businesses. They work out the quantities, rates, delivery distance and total, then send the order to your WhatsApp.">
 <link rel="canonical" href="https://hileonapp.com/sites/">
 <link rel="icon" href="img/icon.png">
-<!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/"><meta property="og:title" content="Hileon Sites: your shop, online and taking orders"><meta property="og:description" content="Ready-made websites for small businesses. Open one, try it, and order on WhatsApp."><meta property="og:image" content="https://hileonapp.com/sites/img/preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three shop owners beside the words Your shop, online and taking orders"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
+<!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/"><meta property="og:title" content="Hileon Sites: your shop, online and taking orders"><meta property="og:description" content="Ready-made websites for small businesses. They work out the quantities, rates, delivery distance and total, then send the order to your WhatsApp."><meta property="og:image" content="https://hileonapp.com/sites/img/preview.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three shop owners beside the words Your shop, online and taking orders"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
 <meta name="claude:search" content="A showroom of ready-made shop websites for small businesses, sorted into hardware, grocery, farm, beauty, fashion and furniture. Visitors open each design as a working demo shop, switch between PC and phone size, and order one with a few choices sent on WhatsApp. Pearl silk background, photo cards that tilt under the pointer, and a floating paper price disc. Also known as a website template gallery.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,6 +29,16 @@ header nav a{padding:12px 14px;text-decoration:none;font-weight:600;border-radiu
 .view{display:none}.view.on{display:block;animation:in .45s cubic-bezier(.2,.8,.3,1)}@keyframes in{from{transform:translateY(14px)}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;padding-block:clamp(14px,3vw,38px) clamp(26px,4vw,50px)}
 h1{font-size:clamp(42px,6.6vw,82px);max-width:11em}.hero p{font-size:20px;color:var(--soft);max-width:33em;margin-top:18px}
+.hero .btn{margin-top:24px}
+.sums{padding-block:clamp(10px,2vw,26px) clamp(54px,8vw,110px);scroll-margin-top:10px}.sums .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,76px);align-items:center}
+.sums h2{font-size:clamp(36px,5.2vw,62px)}.sums p{font-size:19px;color:var(--soft);margin-top:14px;max-width:30em}
+.sums ul{list-style:none;padding:0;margin:26px 0 0}.sums li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid #1b1a2226}.sums li b{font:400 23px/1.25 var(--fh)}
+.calc{background:#fff;border-radius:28px;padding:clamp(18px,2.4vw,30px);box-shadow:0 1px 2px #2a243014,0 24px 60px #2a243022;display:grid;gap:20px}
+.calc .ch button{min-height:46px;padding:5px 16px;border:0;border-radius:14px;background:#f2efec;font-weight:600}.calc .ch button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}.sl b{font-weight:700}.sl input{width:100%;height:34px;accent-color:#b3261b;margin:0;cursor:pointer}
+.slip{background:#f8f0de;color:#2b2119;padding:20px 22px 30px;min-height:252px;--z:9px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--z)),95% 100%,90% calc(100% - var(--z)),85% 100%,80% calc(100% - var(--z)),75% 100%,70% calc(100% - var(--z)),65% 100%,60% calc(100% - var(--z)),55% 100%,50% calc(100% - var(--z)),45% 100%,40% calc(100% - var(--z)),35% 100%,30% calc(100% - var(--z)),25% 100%,20% calc(100% - var(--z)),15% 100%,10% calc(100% - var(--z)),5% 100%,0 calc(100% - var(--z)))}
+.slip div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;font-variant-numeric:tabular-nums}.slip .tt{border-top:2px dashed #2b211955;margin-top:10px;padding-top:12px;align-items:baseline;font-weight:700;font-size:19px}.slip .tt b{font:400 42px/1 var(--fh);color:#b3261b}.slip small{display:block;font-size:15px;margin-top:6px}
+.slip{align-content:start}
 /* the paper price */
 .disc{position:relative;width:270px;aspect-ratio:1;flex:none;animation:float 6.5s ease-in-out infinite;will-change:transform}
 .disc>svg{width:100%;height:100%;overflow:visible}
@@ -81,8 +91,8 @@ fieldset{border:0;margin:0;padding:0}legend,.fl{font-weight:700;padding:0;margin
 .in{width:100%;min-height:50px;border:1.5px solid #cfcbd4;border-radius:14px;padding:0 15px;font-size:16px;background:#fff}
 .sum{background:#f2efec;border-radius:18px;padding:16px 18px}.sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.sum b{font:400 27px var(--fh)}
 .x{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:0;background:#f2efec;font-size:24px;line-height:1}
-@media(max-width:960px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){header nav a:first-child{display:none}header .w{min-height:70px}.hero{grid-template-columns:minmax(0,1fr);gap:18px}.hero .disc{width:206px;justify-self:center}.hero .disc b{font-size:76px}.hero .disc div{font-size:15px}.hero p{font-size:18px}
+@media(max-width:960px){.sums .w{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){header nav a:first-child{display:none}header .w{min-height:70px}.hero{grid-template-columns:minmax(0,1fr);gap:18px}.hero .disc{width:206px;justify-self:center}.hero .disc b{font-size:76px}.hero .disc div{font-size:15px}.hero p{font-size:18px}.sums li{grid-template-columns:minmax(0,1fr);gap:0}
 .cats{gap:12px}.cat{padding:7px 7px 15px;border-radius:20px}.cat .im{border-radius:14px}.cat h2{font-size:20px;margin:13px 6px 2px}.cat p{margin:0 6px;font-size:15px}
 .how ol,.cost,.all{grid-template-columns:minmax(0,1fr)}.top{gap:10px;align-items:start}.disc.sm{width:112px;margin-right:-6px}.disc.sm b{font-size:42px}.disc.sm div{font-size:12.500px}
 .shot{aspect-ratio:1/1.050}.pc{width:86%;top:7%}.ph{width:32%}.pc .it{height:66px}.pc .it img{height:58px}#demo .dv{display:none}#demo .b{gap:7px;padding:7px 9px}#order form{padding:24px 18px}#order{border-radius:0;height:100dvh;margin:0;overflow-y:auto}}
@@ -94,8 +104,17 @@ fieldset{border:0;margin:0;padding:0}legend,.fl{font-weight:700;padding:0;margin
 <header><div class="w"><a class="logo" href="#home">Hileon Sites</a><nav><a href="#all">All templates</a><a href="#how">How it works</a></nav></div></header>
 <main>
 <div class="view" id="v-home">
- <div class="w"><div class="hero"><div><h1>Your shop, online and taking orders</h1><p>Pick a design made for your kind of business. Customers choose what they want and the order lands on your WhatsApp.</p></div><div data-disc></div></div>
+ <div class="w"><div class="hero"><div><h1>Your shop, online and taking orders</h1><p>Your customer picks what they need. The site works out the quantities, the rates, the delivery distance and the total, then sends the order to your WhatsApp.</p><a class="btn" href="#sums">Try the sums</a></div><div data-disc></div></div>
  <div class="cats" id="cats"></div></div>
+ <section class="sums" id="sums"><div class="w"><div><h2>The site does the sums</h2><p>No more working out prices in chat. Move the sliders and see what your customer sees.</p><ul>
+  <li><b>Distance</b>How far the customer is, and what delivery costs.</li>
+  <li><b>Quantities</b>How many tins, bags or bricks the job needs.</li>
+  <li><b>Rates</b>Your price per metre, per hectare or per day.</li>
+  <li><b>Time</b>How long a booking, a hire or a made-to-order piece takes.</li></ul></div>
+  <div class="calc"><div class="ch" id="sx" role="group" aria-label="Pick an example"></div>
+   <label class="sl"><span id="sn"></span><b id="sv"></b><input type="range" id="sa"></label>
+   <label class="sl"><span>Distance from the shop</span><b id="kv"></b><input type="range" id="sk" min="1" max="30" value="8"></label>
+   <div class="slip" id="slip" aria-live="polite"></div></div></div></section>
  <section class="how" id="how"><div class="w"><h2>How it works</h2><ol>
   <li><h3>Pick a template</h3>Open it, browse it like a customer, and place a test order.</li>
   <li><h3>Send us your details</h3>Your name, logo, photos and prices, all on WhatsApp.</li>
@@ -123,16 +142,30 @@ const cats=[
  {id:'fashion',n:'Fashion and tailoring',d:'For boutiques, tailors, dressmakers and fabric sellers.'},
  {id:'furniture',n:'Furniture and carpentry',d:'For carpenters, furniture makers and fitted kitchens.',s:'carpentry'}];
 const T=[
- {id:'hardware',c:'hardware',n:'Anvil Road',l:'A trade counter with a live paint picker.',bg:'#c93414',p:'#f0efeb',k:'#1d1f20',a:'#c93414',it:['paint','cement','drill','tape'],f:['Try paint colours on the wall','Work out tins and bricks from the wall size','Pick sizes, lengths and finishes','See the delivery fee for their distance and the full total']},
- {id:'grocery',c:'grocery',n:'Corner Basket',l:'Quick taps, big pictures and a family basket.',bg:'#1d6a4f',p:'#fff',k:'#2a1712',a:'#cf2a19',it:['tomato','banana','pepper','greens'],f:['Add items with one tap','Build a monthly basket for their family size','Pick pack sizes and see the price change','Share their location and see the delivery fee and total']},
- {id:'farm',c:'farm',n:'Sunrise Agro',l:'Sunrise fields and a planner that counts the bags.',bg:'#28602f',p:'#fbf5e3',k:'#21301b',a:'#28602f',it:['maize','tractor','visit','basal'],f:['Enter their crop and field size','See how many bags of seed and fertiliser they need','Pick varieties, sizes and quantities','See what delivery to their gate costs, by distance']},
- {id:'salon',c:'beauty',n:'Crown and Comb',l:'Design the hairstyle, see the price, book the chair.',bg:'#8b2f4e',p:'#fdf4f0',k:'#3a1526',a:'#8b2f4e',it:['look1','look3','look6','look9'],f:['Pick a style from the gallery','Change the length and hair colour on screen','Choose the stylist, day and time','Ask for a home visit and see the travel fee and total']},
- {id:'fashion',c:'fashion',n:'Marlow and Thread',l:'Bright prints that change on the dress as you choose.',bg:'#14213d',p:'#fffaf3',k:'#241914',a:'#b8331f',it:['shirt','dress','blazer','scarf'],f:['Try a different cloth on each garment','Choose sleeve, length and size','Send measurements for made-to-measure','See the delivery fee for their distance and the full total']},
- {id:'carpentry',c:'furniture',n:'Ridgewood Joinery',l:'Warm wood tones for a workshop that makes to order.',bg:'#5a3a22',p:'#f6efe2',k:'#3a2618',a:'#a57834',f:['Shop by room or by type of business','Choose size, wood and finish','See the delivery fee by distance, the total and the deposit','Ask for a quote on fitted work'],it:['dining-table','sideboard','dining-chair','shelf']}];
+ {id:'hardware',c:'hardware',n:'Anvil Road',l:'Counts the tins and bricks from the wall size, then adds delivery.',bg:'#c93414',p:'#f0efeb',k:'#1d1f20',a:'#c93414',it:['paint','cement','drill','tape'],w:['The tins of paint and the bricks their wall needs','Tool hire by the day or the week','The delivery fee for their distance','The full total before they order'],f:['Try paint colours on the wall','Pick sizes, lengths and finishes']},
+ {id:'grocery',c:'grocery',n:'Corner Basket',l:'Sizes the monthly basket to the family, then adds delivery.',bg:'#1d6a4f',p:'#fff',k:'#2a1712',a:'#cf2a19',it:['tomato','banana','pepper','greens'],w:['A monthly basket for the number of people at home','The price of every pack size and quantity','The delivery fee for their distance','The full total before they order'],f:['Add items with one tap','Share their location from the phone']},
+ {id:'farm',c:'farm',n:'Sunrise Agro',l:'Counts the bags from the field size, then adds delivery to the gate.',bg:'#28602f',p:'#fbf5e3',k:'#21301b',a:'#28602f',it:['maize','tractor','visit','basal'],w:['Bags of seed and fertiliser for their field, in hectares or acres','Tractor hire at your rate per hectare','The delivery fee to their gate, by distance','The full total before they order'],f:['Switch between maize, beans and tomatoes','Pick varieties and pack sizes']},
+ {id:'salon',c:'beauty',n:'Crown and Comb',l:'Works out the price, the hours and the travel fee for a home visit.',bg:'#8b2f4e',p:'#fdf4f0',k:'#3a1526',a:'#8b2f4e',it:['look1','look3','look6','look9'],w:['The price for the style, length and colour','The hours they will be in the chair','The travel fee for a home visit, by distance','The full total before they book'],f:['See the length and hair colour on screen','Choose the stylist, day and time']},
+ {id:'fashion',c:'fashion',n:'Marlow and Thread',l:'Prices the cloth by the metre and the dress by the cut, then adds delivery.',bg:'#14213d',p:'#fffaf3',k:'#241914',a:'#b8331f',it:['shirt','dress','blazer','scarf'],w:['Cloth at your rate per metre','The price for their sleeve and length','The delivery fee for their distance','The full total before they order'],f:['Try a different cloth on each garment','Send measurements for made-to-measure']},
+ {id:'carpentry',c:'furniture',n:'Ridgewood Joinery',l:'Works out the price, delivery, deposit and how many weeks it takes.',bg:'#5a3a22',p:'#f6efe2',k:'#3a2618',a:'#a57834',w:['The price for their size, wood and finish','How many weeks the piece takes to make','The delivery fee for their distance','The full total and the half deposit'],f:['Shop by room or by type of business','Ask for a quote on fitted work'],it:['dining-table','sideboard','dining-chair','shelf']}];
 const sceneOf=t=>`<img src="img/cat-${t.id}.webp" alt="" loading="lazy">`;
 const bits=t=>t.it.map(n=>`<img src="${t.id}/img/${n}.webp" alt="" loading="lazy">`);
 const shot=t=>{const b=bits(t);return `<div class="pc"><div class="br"><i></i><i></i><i></i></div><div class="hd">${t.n}<span></span></div><div class="sc">${sceneOf(t)}</div>${b.length?`<div class="it">${b.join('')}</div>`:''}</div><div class="ph"><div class="sc">${sceneOf(t)}</div><u></u><div class="it">${b[0]||''}${b[2]||''}</div></div>`};
 const card=t=>`<article class="t" style="--c:${t.bg};--p:${t.p};--k:${t.k};--a:${t.a}"><div class="wrap"><button class="shot" data-shot="${t.id}" aria-label="Open ${t.n}">${shot(t)}</button><div class="acts"><button class="btn lt" data-open="${t.id}">Open the live site</button><button class="btn lt" data-open="${t.id}" data-ph="1">See it on a phone</button><button class="btn" style="background:#b3261b" data-order="${t.id}">Order this one, $${PRICE}</button></div></div><div class="n"><h2>${t.n}</h2><b>${was}$${PRICE}</b></div><p>${t.l}</p><p class="tap">Tap the picture for options</p></article>`;
+// the sums on the front page. Prices and rates here match the sample shops, so change both together.
+const tins=l=>{let b=Math.floor(l/20),a=Math.ceil((l-b*20)/5-1e-9);if(a>3){b++;a=0}return [[b,'20 L paint',58],[a,'5 L paint',18]]};
+const hire=[['1 day',6],['2 days',11],['3 days',15],['1 week',30]],hair=[['Shoulder',0,4],['Mid-back',6,4.5],['Waist',12,5]];
+const X=[
+ {b:'Paint a wall',n:'Wall size',min:5,max:200,step:5,v:40,u:v=>v+' m²',r:[3,.8],s:'Two coats, one litre for every 10 m².',L:v=>tins(v/5)},
+ {b:'Plant a field',n:'Field size',min:1,max:10,step:1,v:2,u:v=>v+(v===1?' hectare':' hectares'),r:[5,.7],s:'Maize, at the rates the farm shop sets.',L:v=>[[v,'Seed maize 25 kg',68],[v*6,'Basal fertiliser',36],[v*6,'Top dressing',38]]},
+ {b:'Hire a drill',n:'For how long',min:0,max:3,step:1,v:2,u:v=>hire[v][0],r:[3,.8],s:'The day rate drops as the hire gets longer.',L:v=>[[1,'Drill for '+hire[v][0],hire[v][1]]]},
+ {b:'Braids at home',n:'Length',min:0,max:2,step:1,v:1,u:v=>hair[v][0],r:[3,.6],t:'Travel',s:v=>`About ${hair[v][2]} hours for this style.`,L:v=>[[1,'Box braids',25+hair[v][1]]]}];
+let ex=X[0];const usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0});
+function sums(){const v=+$('#sa').value,k=+$('#sk').value,L=ex.L(v).filter(l=>l[0]),fee=Math.round((ex.r[0]+ex.r[1]*k)*2)/2;$('#sv').textContent=ex.u(v);$('#sa').setAttribute('aria-valuetext',ex.u(v));$('#kv').textContent=k+' km';
+ $('#slip').innerHTML=L.map(l=>`<div><span>${l[0]>1?l[0]+' x ':''}${l[1]}</span><span>${usd(l[0]*l[2])}</span></div>`).join('')+`<div><span>${ex.t||'Delivery'}, ${k} km</span><span>${usd(fee)}</span></div><div class="tt"><span>Total</span><b>${usd(L.reduce((t,l)=>t+l[0]*l[2],fee))}</b></div><small>${typeof ex.s==='string'?ex.s:ex.s(v)}</small>`}
+function pickX(i){ex=X[i];const a=$('#sa');a.min=ex.min;a.max=ex.max;a.step=ex.step;a.value=ex.v;$('#sn').textContent=ex.n;document.querySelectorAll('#sx button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));sums()}
+$('#sx').innerHTML=X.map((x,i)=>`<button data-x="${i}">${x.b}</button>`).join('');$('#sx').addEventListener('click',e=>{if(e.target.dataset.x)pickX(+e.target.dataset.x)});
+$('#sa').addEventListener('input',sums);$('#sk').addEventListener('input',sums);pickX(0);
 // paper price disc
 const edge=(()=>{let d='';for(let i=0;i<72;i++){const a=i/72*6.2832,r=94+Math.sin(i*2.7)*.9+Math.sin(i*5.3)*.7;d+=(i?'L':'M')+(100+Math.cos(a)*r).toFixed(1)+' '+(100+Math.sin(a)*r).toFixed(1)}return d+'Z'})();
 const paper='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><filter id="f" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="5" seed="8"/><feDiffuseLighting lighting-color="#fff6e2" surfaceScale="2.6" diffuseConstant="1.05"><feDistantLight azimuth="225" elevation="58"/></feDiffuseLighting></filter><rect width="400" height="400" filter="url(#f)"/></svg>`);
@@ -148,9 +181,9 @@ $('#alls').innerHTML=T.map(card).join('');
 function route(){
  const h=location.hash.slice(1)||'home',c=cats.find(x=>x.id===h),v=c?'cat':h==='all'?'all':'home';
  if(c){$('#ct').textContent=c.n;$('#cd').textContent=c.d;const L=T.filter(t=>t.c===c.id);
-  $('#feat').innerHTML=`<div style="display:grid;gap:26px">${L.map(card).join('')}</div><aside class="side"><h2>What your customers can do</h2><ul>${L[0].f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-open="${L[0].id}">Open the live site</button><p>More ${c.n.toLowerCase()} designs are on the way. Got one in mind? Tell us when you order.</p></aside>`}
+  $('#feat').innerHTML=`<div style="display:grid;gap:26px">${L.map(card).join('')}</div><aside class="side"><h2>What it works out for your customer</h2><ul>${L[0].w.map(x=>`<li>${x}</li>`).join('')}</ul><h2>They can also</h2><ul>${L[0].f.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn" data-open="${L[0].id}">Open the live site</button><p>More ${c.n.toLowerCase()} designs are on the way. Got one in mind? Tell us when you order.</p></aside>`}
  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
- if(h==='how'){const e=$('#how');e.scrollIntoView&&e.scrollIntoView()}else window.scrollTo(0,0);
+ if(h==='how'||h==='sums'){const e=$('#'+h);e.scrollIntoView&&e.scrollIntoView()}else window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
 let now=null;
