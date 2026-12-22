@@ -270,6 +270,19 @@
         (goal > 0 ? (kept > 0 ? ', and at that pace the goal is reached in about <strong>' + fmt(Math.ceil(goal / kept)) + (Math.ceil(goal / kept) === 1 ? ' month' : ' months') + '</strong>.' : '.') : '.') +
         (loose > 0 ? ' The other ' + money(loose) + ' stays in your everyday account, where it is easy to spend.' : '');
     },
+    pricing: function (box) {
+      var price = val(box, 'price'), cost = val(box, 'cost'), m = Math.min(95, val(box, 'margin'));
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      out.classList.toggle('warn', false);
+      if (!cost) { bar.style.width = '0%'; bar.classList.toggle('over', false); out.textContent = 'Type what one sale costs you to see the price you need.'; return; }
+      var need = cost / (1 - m / 100), now = price > 0 ? (price - cost) / price * 100 : 0, rise = price > 0 ? (need / price - 1) * 100 : 0;
+      bar.style.width = Math.max(0, Math.min(100, now)) + '%';
+      bar.classList.toggle('over', now < m);
+      out.classList.toggle('warn', price > 0 && price <= cost);
+      out.innerHTML = (price > 0 ? 'At ' + money(price) + ' your margin is <strong>' + fmt(now, 1) + '%</strong>. ' : '') +
+        'To keep ' + fmt(m) + '%, charge about <strong>' + money(need) + '</strong>' +
+        (price > 0 ? (rise > 0 ? ', a rise of about <strong>' + fmt(rise) + '%</strong>.' : ', so your current price already covers it.') : '.');
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
