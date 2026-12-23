@@ -104,7 +104,7 @@ footer{background:var(--night);color:#c4d2ca;padding:50px 0 60px;font-size:16px}
 {
 const $=i=>document.getElementById(i),esc=Shop.esc,m=Shop.money;
 // Photos that exist in img/. Add a dish or wedding id here when its picture arrives; until then it shows linen and a waiting plate.
-const HAVE={'red-rice':'plate','fire-chicken':'grill'};
+const HAVE=Object.fromEntries('coconut-rice cooler corn fire-chicken fish goat greens hibiscus maize plantain potatoes red-rice samosas skewers slaw stew w-small-1 w-small-2 w-small-3 w-small-4 w-small'.split(' ').map(k=>[k,k]));
 const H=[['Arrive','4 pm','They have driven far. Meet them with something hot in one hand and something cold in the other.'],['The table','6 pm','This is the quiet part.'],['The cake','8 pm','After the speeches, something sweet.'],['The road home','10 pm','Nobody should drive home hungry.']];
 const HEAT=['How hot?',['Mild'],['Medium'],['Hot']];
 // id, name, hour, price a guest, grams, line, description, options, contains, goes with
@@ -191,8 +191,8 @@ function taste(){$('tc').textContent=T.length<4?`Choose ${4-T.length} more dish$
  $('tg').href=Shop.link(['Hello Golden Ladle, we would like to come and taste:','',...T.map(i=>`- ${by(i).n}`),'',$('td').value&&`Day: ${day($('td').value)}`,`Time: ${TM[TT]}`,$('tn').value.trim()&&`From: ${$('tn').value.trim()}`].filter((x,i,a)=>x||x===''&&a[i-1]!=='').join('\n'))}
 $('p4').oninput=()=>{T=[...$('p4').querySelectorAll('input:checked')].map(i=>i.value);taste()};$('tt').oninput=e=>{TT=+e.target.value;taste()};$('td').oninput=$('tn').oninput=taste;taste();
 // the lid
-const LP=Object.keys(HAVE).filter(by);let li=-1,busy=0;$('lpl').innerHTML=LP.map(i=>`<img src="img/${HAVE[i]}.webp" alt="">`).join('');
-function lift(){if(busy)return;busy=1;const L=$('lid'),im=$('lpl').children,next=()=>{li=(li+1)%LP.length;[...im].forEach((x,k)=>x.classList.toggle('on',k===li));$('lcap').textContent=by(LP[li]).n;requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add('up')));setTimeout(()=>{busy=0},1300)};if(L.classList.contains('up')){L.classList.remove('up');$('lcap').textContent='Wait for it';setTimeout(next,1300)}else next()}
+const LP=['plate','grill'],LN={plate:'red-rice',grill:'fire-chicken'};let li=-1,busy=0;$('lpl').innerHTML=LP.map(i=>`<img src="img/${i}.webp" alt="">`).join('');
+function lift(){if(busy)return;busy=1;const L=$('lid'),im=$('lpl').children,next=()=>{li=(li+1)%LP.length;[...im].forEach((x,k)=>x.classList.toggle('on',k===li));$('lcap').textContent=by(LN[LP[li]]).n;requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add('up')));setTimeout(()=>{busy=0},1300)};if(L.classList.contains('up')){L.classList.remove('up');$('lcap').textContent='Wait for it';setTimeout(next,1300)}else next()}
 $('lid').onclick=lift;setTimeout(lift,matchMedia('(prefers-reduced-motion:reduce)').matches?0:1500);
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('[data-add]')){const i=b.dataset.add;S.d[i]?delete S.d[i]:S.d[i]=by(i).o.map(()=>0);keep();count();document.querySelectorAll(`[data-add="${i}"]`).forEach(x=>{const on=!!S.d[i];x.classList.toggle('on',on);x.textContent=on?'Added':'Add';x.setAttribute('aria-pressed',on)})}
