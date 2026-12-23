@@ -303,7 +303,7 @@ svg{display:block;width:100%;height:auto}
  <div><h3>Contact</h3><a href="#contact">WhatsApp, phone and address</a></div>
 </div></footer>
 
-<script src="../shared/distance.js"></script>
+<script src="../shared/distance.js?v=2"></script>
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -431,7 +431,7 @@ function place(id){
 }
 let cur=null,ch={},km=null;
 function price(){return (cur.base+cur.sz[ch.s][1])*(1+woods[ch.w].add)+fins[ch.f].add}
-const areas=[["Pick your area",null],["Town centre (about 3 km)",3],["Riverside (about 6 km)",6],["Hillcrest (about 10 km)",10],["Greenvale (about 18 km)",18],["Oakfield (about 30 km)",30],["Another place, I will type the distance",null,1]];
+const areas=[["Pick your area",null],["Town centre, $8",3],["Riverside, $11",6],["Hillcrest, $15",10],["Greenvale, $23",18],["Oakfield, $35",30],["Somewhere else, I will type the distance",null,1]];
 const AT=null; // the workshop's [latitude, longitude]
 const rate={base:5,perKm:1,max:40};
 const dep=t=>Math.ceil(Math.round(t)/2);
@@ -440,7 +440,7 @@ const areaList=v=>{$('area').innerHTML=areas.map((a,i)=>`<option value="${i}">${
 $('area').addEventListener('change',e=>{const a=areas[+e.target.value];$('kmin').hidden=!a[2];km=a[2]?+$('kmin').value||null:a[1];$('locnote').textContent='';drawSum()});
 $('kmin').addEventListener('input',e=>{km=+e.target.value||null;drawSum()});
 $('loc').addEventListener('click',()=>{const n=$('locnote');n.textContent='Finding you...';
- Dist.find(AT).then(r=>{const i=areas.findIndex(a=>a[3]);if(i>0)areas.splice(i,1);areas.push([`My location (about ${r.km} km)`,r.km,0,r.map]);areaList(areas.length-1);$('kmin').hidden=true;km=r.km;n.textContent=r.sample?`About ${r.km} km by road. This is a sample shop, so we placed it near you.`:`About ${r.km} km by road from the workshop.`;drawSum()},m=>{n.textContent=m})});
+ Dist.find(AT).then(r=>{const i=areas.findIndex(a=>a[3]);if(i>0)areas.splice(i,1);areas.push([`My location (about ${r.km} km)`,r.km,0,r.map]);areaList(areas.length-1);$('kmin').hidden=true;km=r.km;n.textContent=r.sample?`Roughly ${r.km} km by road. This is a sample shop, so we placed it near you.`:`Roughly ${r.km} km by road from the workshop. We confirm it on WhatsApp.`;drawSum()},m=>{n.textContent=m})});
 function drawSum(){
  const v=price(),f=fee(km);
  let r=`<div><span>${esc(cur.n)}, ${esc(cur.sz[ch.s][0])}</span><b>${money(v)}</b></div>`;
@@ -475,7 +475,7 @@ $('opts').addEventListener('change',e=>{ch[e.target.name]=+e.target.value;drawPr
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;$('gal').children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});[...$('thumbs').children].forEach((x,j)=>x.classList.toggle('on',j===i))});
 const say=(i,t)=>{$(i).innerHTML=`${esc(t)}\n\n<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Open WhatsApp</a>`;$(i).classList.add('show')};
 $('order').addEventListener('click',()=>{const v=price(),f=fee(km),A=areas[+$('area').value],a=A[2]&&km?`My address, about ${km} km`:A[0];
- const d=f==null?'Delivery: area not picked yet':f<0?`Delivery: please quote (${a})`:`Delivery: ${money(f)} (${a})\nTotal: ${money(v+f)}\nDeposit (half): ${money(dep(v+f))}`;
+ const d=f==null?'Delivery: area not picked yet':f<0?`Delivery: please quote (${a})`:`Delivery: ${money(f)} (${a})${A[2]||A[3]?', please confirm':''}\nTotal: ${money(v+f)}\nDeposit (half): ${money(dep(v+f))}`;
  say('msg',`Hi Ridgewood Joinery, I'd like to order:\n${cur.n}\nSize: ${cur.sz[ch.s][0]}\nWood: ${woods[ch.w].n}\nFinish: ${fins[ch.f].n}\nPrice: ${money(v)}\n${d}${A[3]?`\nMap: ${A[3]}`:''}`)});
 $('qf').addEventListener('submit',e=>{e.preventDefault();const g=i=>$(i).value.trim();say('qmsg',`Hi, I'd like a quote for: ${$('q-type').selectedOptions[0].textContent}\nRoom: ${g('q-w')||'?'} m by ${g('q-l')||'?'} m\nBudget: ${g('q-b')}\nDetails: ${g('q-note')||'-'}\nName: ${g('q-name')||'-'}\nArea: ${g('q-area')||'-'}`)});
 function route(){
