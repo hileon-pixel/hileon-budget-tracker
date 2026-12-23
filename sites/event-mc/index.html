@@ -180,7 +180,7 @@ let lt=v.to;function up(){R1=rows();const tot=total(),h=Math.ceil(tot/30)/2,hs=n
 if(!W0){$('cv').remove();$('s1').classList.add('still');$('s2').classList.add('still2')}
 tone();up();hero();
 if(W0){document.fonts&&document.fonts.load('800 60px "Roboto Flex"').then(()=>{sk='';now(mn,0)}).catch(()=>0);new IntersectionObserver(E=>E.forEach(e=>{const h=e.isIntersecting?$('s2'):$('s1'),c=$('cv');if(c.parentNode!==h){h.prepend(c);c.setAttribute('aria-label',h.id==='s2'?'A stopwatch. Its face is the programme and the hand points to one moment.':'A microphone');W0.mode(h.id==='s2'?2:1)}}),{rootMargin:'0px 0px -12% 0px'}).observe($('s2'));let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wd){wd=innerWidth;W0.redraw()}})}
-Desk.photos([]);
+Desk.photos(['stage']);
 }
 </script>
 </body>

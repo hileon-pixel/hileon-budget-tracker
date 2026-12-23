@@ -10,6 +10,7 @@
 <!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/event-toilets/"><meta property="og:title" content="Fresh Field Toilets"><meta property="og:description" content="Clean mobile toilets for events. Open the door and look inside, then set the crowd and see how long the queue will be."><meta property="og:image" content="https://hileonapp.com/sites/event-toilets/img/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Fresh Field Toilets"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;font:400 19px/1.5 var(--fb);overflow-x:clip}h1,h2,h3,p,ol,ul,dl,dd,fieldset,figure{margin:0}ol,ul{padding:0;list-style:none}fieldset{border:0;padding:0;min-width:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}img,svg{display:block}[hidden]{display:none!important}h1,h2{text-wrap:balance}.w{width:var(--w,min(1200px,calc(100vw - 40px)));margin-inline:auto}:focus-visible{outline:3px solid var(--fo,#1c6fd0);outline-offset:3px}
 .ch{display:flex;flex-wrap:wrap;gap:9px}.ch label{position:relative;cursor:pointer}.ch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.ch span{display:flex;flex-direction:column;justify-content:center;min-height:54px;line-height:1.2}.ch b{font-weight:inherit}.ch small{font-size:16px;opacity:.85}.ch input:focus-visible+span{outline:3px solid var(--fo,#1c6fd0);outline-offset:2px}
@@ -145,7 +146,7 @@ up();if(W0){W0.run(calm?0:1);if(calm){$('pz').hidden=true;W0.door(1);say(1)}else
  // one canvas, two places
  new IntersectionObserver(E=>E.forEach(e=>{const h=e.isIntersecting?$('s2'):$('s1'),c=$('cv');if(c.parentNode!==h){h.prepend(c);c.setAttribute('aria-label',h.id==='s2'?'A row of toilets with people waiting. The queue changes as you add or remove one.':'A mobile toilet with its door open');W0.mode(h.id==='s2'?2:1)}W0.vis(e.isIntersecting)}),{rootMargin:'0px 0px -12% 0px'}).observe($('s2'));
  let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wd){wd=innerWidth;W0.redraw()}})}
-Desk.photos([]);
+Desk.photos(['attendant']);
 }
 </script>
 </body>

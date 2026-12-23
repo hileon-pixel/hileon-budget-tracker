@@ -10,13 +10,14 @@
 <!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/event-stage/"><meta property="og:title" content="Brightwater Staging"><meta property="og:description" content="Stages, roofs and lights for hire. Move the lights with your finger, set the size and know the price."><meta property="og:image" content="https://hileonapp.com/sites/event-stage/img/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Brightwater Staging"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;font:400 19px/1.5 var(--fb);overflow-x:clip}h1,h2,h3,p,ol,ul,dl,dd,fieldset,figure{margin:0}ol,ul{padding:0;list-style:none}fieldset{border:0;padding:0;min-width:0}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}img,svg{display:block}[hidden]{display:none!important}h1,h2{text-wrap:balance}.w{width:var(--w,min(1200px,calc(100vw - 40px)));margin-inline:auto}:focus-visible{outline:3px solid var(--fo,#1c6fd0);outline-offset:3px}
 .ch{display:flex;flex-wrap:wrap;gap:9px}.ch label{position:relative;cursor:pointer}.ch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.ch span{display:flex;flex-direction:column;justify-content:center;min-height:54px;line-height:1.2}.ch b{font-weight:inherit}.ch small{font-size:16px;opacity:.85}.ch input:focus-visible+span{outline:3px solid var(--fo,#1c6fd0);outline-offset:2px}
 input[type=range]{appearance:none;-webkit-appearance:none;background:none;width:100%;height:48px;margin:0;cursor:pointer}.rg{display:grid;grid-template-columns:1fr auto;align-items:end}.rg input{grid-column:1/-1}
 .ct{display:flex;align-items:center;justify-content:space-between;gap:14px}.ct>div{display:flex;align-items:center;gap:6px}.ct div b{min-width:2.2em;text-align:center;font-size:24px}.ct button{width:54px;height:54px;border:0;font-size:26px;line-height:1;cursor:pointer}.ct button:disabled{opacity:.35;cursor:default}
 .fld,.lb{display:block;padding:0}.fld input,.fld select,.fld textarea{display:block;width:100%;min-height:56px;margin-top:9px;border:0;padding:0 16px;font-weight:400}.fld textarea{padding:14px 16px;line-height:1.4;resize:vertical}.where .btn{width:100%;margin-top:10px}.where .hint{font-size:17px;margin-top:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lb{margin-bottom:11px}
-header .btn,.logo{white-space:nowrap}.logo{display:inline-flex;align-items:center;min-height:46px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:0;text-decoration:none;cursor:pointer;text-align:center;line-height:1.2}
+input[type=date]:focus{outline:3px solid var(--fo,#1c6fd0);outline-offset:3px}header .btn,.logo{white-space:nowrap}.logo{display:inline-flex;align-items:center;min-height:46px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:0;text-decoration:none;cursor:pointer;text-align:center;line-height:1.2}
 .sl .ln{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-variant-numeric:tabular-nums}.sl .ln span{flex:1;min-width:0}.sl .ln small{display:block;opacity:.8;line-height:1.35;font-size:16px}.sl .to{margin-top:10px;padding-top:16px;align-items:baseline}.sl .btn{width:100%;margin-top:18px}.sl p{font-size:17px;margin-top:12px}
 footer .w{display:flex;flex-wrap:wrap;gap:14px 60px;justify-content:space-between}footer{font-size:17px}footer p{max-width:36em}
 :root{--bl:#06080f;--pa:#f4f1e8;--l1:#ffb020;--l2:#ff3fb4;--fh:"League Gothic",Impact,sans-serif;--fb:Hind,Arial,sans-serif;--fo:#fff}
@@ -125,7 +126,7 @@ up();if(ST){if(calm)ST.light(1);else setTimeout(()=>{if(!ST.on){ST.light(1);ST.s
  // one stage, two places: it moves into the box while you set it
  new IntersectionObserver(E=>{E.forEach(e=>{const t=e.isIntersecting?$('bx'):$('top'),c=$('cv');if(c.parentNode!==t){t.prepend(c);ST.fit();ST.light(1);ST.kick()}})},{rootMargin:'0px 0px -12% 0px'}).observe($('bx'));
  let wd=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wd){wd=innerWidth;ST.fit();ST.make()}})}
-Desk.photos([]);
+Desk.photos(['singer','crew']);
 }
 </script>
 </body>
