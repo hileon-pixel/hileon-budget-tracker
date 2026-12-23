@@ -184,7 +184,7 @@ const T=[
  {id:'solar-repair',im:'team.webp',c:'solar',s:'Solar repairs',n:'Volt Clinic',l:'Points to the likely fault, what is safe to try and the repair price.',bg:'#6b2fa0'},
  {id:'bore-drill',c:'water',s:'Borehole drilling',n:'First Water Drilling',l:'Scrolls down through the ground to the water, then prices the hole by the metre.',bg:'#b3511f'},
  {id:'truck-moves',c:'trucks',s:'House moves',n:'Kettle Last Movers',l:'Walks through the rooms, loads what they tap onto the truck and prices the whole move.',bg:'#6a4a92'},
- {id:'weld-gates',c:'steel',s:'Gates',n:'Ironbark Gates',l:'Stands the gate in their own wall, in eight patterns, and prices it by the steel.',bg:'#1f262a'}];
+ {id:'weld-gates',c:'steel',s:'Gates',n:'Ironbark Gates',l:'Push the gate, hear it close and watch the lights come on. Then pull it to your size.',bg:'#2b2646'}];
 const sceneOf=t=>`<img src="img/cat-${t.id}.webp" alt="" loading="lazy">`;
 const bits=t=>t.it.map(n=>`<img src="${t.id}/img/${n}.webp" alt="" loading="lazy">`);
 const shot=t=>{if(!t.it)return `<img class="sp" src="${t.id}/img/preview.jpg" alt="" loading="lazy"><img class="sf" src="${t.id}/img/phone.jpg" alt="" loading="lazy">`;const b=bits(t);return `<div class="pc"><div class="br"><i></i><i></i><i></i></div><div class="hd">${t.n}<span></span></div><div class="sc">${sceneOf(t)}</div>${b.length?`<div class="it">${b.join('')}</div>`:''}</div><div class="ph"><div class="sc">${sceneOf(t)}</div><u></u><div class="it">${b[0]||''}${b[2]||''}</div></div>`};
