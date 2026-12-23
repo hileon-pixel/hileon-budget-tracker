@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long Table Hire</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Chairs, tables and cloths for hire. See your floor plan, count every piece and get the price.">
+<link rel="icon" href="../img/icon.png">
+<!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/event-seating/"><meta property="og:title" content="Long Table Hire"><meta property="og:description" content="Chairs, tables and cloths for hire. See your floor plan, count every piece and get the price."><meta property="og:image" content="https://hileonapp.com/sites/event-seating/img/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Long Table Hire"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/core.css?v=2"><link rel="stylesheet" href="../shared/kit.css?v=1">
+<style>
+:root{color-scheme:light;--bg:#e7eef6;--card:#fff;--ink:#1b2350;--line:#b9c6dc;--acc:#2b3a9b;--on:#fff;--stage:#d3ddec;--r:4px;--thumb:4px;--fh:"Young Serif",Georgia,serif;--fb:"Instrument Sans",system-ui,sans-serif;--cloth:#2b3a9b}
+h1,h2,h3{font-weight:400}
+header .in{border-bottom:2px solid var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center;padding-block:clamp(26px,5vw,64px)}
+h1{font-size:clamp(44px,6.8vw,92px);line-height:1}.hero p{font-size:20px;max-width:30em;margin:20px 0 24px}.hero img{height:clamp(320px,42vw,560px);border-radius:280px 280px 4px 4px}
+#plan{background:var(--ink);color:#fff;--card:#fff;--line:#7c86bd;--acc:#ffcf4a;--on:#1b2350;padding-block:clamp(40px,6vw,80px)}
+#plan h2,#chairs h2,#count h2{font-size:clamp(34px,5vw,60px)}
+.desk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:clamp(22px,4vw,56px);margin-top:28px;align-items:start}
+.floor{position:sticky;top:14px;background:#d9c5a0;border-radius:4px;overflow:hidden;color:var(--ink)}.floor p{padding:14px 20px;background:#fff;font-weight:600}
+#plan .chips span,#plan select,#plan .fld input{color:var(--ink)}#plan .qty{background:#fff;color:var(--ink)}#plan .chips input:checked+span{background:#ffcf4a;box-shadow:none}
+#slip{background:#fff;color:var(--ink);padding:24px;margin-top:30px;border-radius:4px;scroll-margin-top:12px}#slip .btn{--acc:#2b3a9b;--on:#fff}
+#chairs,#count{padding-block:clamp(44px,7vw,90px)}.ch4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:30px;background:var(--line);border:2px solid var(--line)}
+.ch4 button{border:0;background:#fff;padding:26px 20px 22px;text-align:left}.ch4 button:hover{background:#ffcf4a}.ch4 svg{height:190px;margin-bottom:16px}.ch4 h3{font-size:24px}.ch4 b{font-weight:600}
+#count{background:#fff}#count ul{list-style:none;margin:26px 0 0;padding:0;columns:2;column-gap:60px;font-size:19px}#count li{break-inside:avoid;padding:14px 0;border-bottom:1px solid var(--line)}
+footer{background:var(--ink);color:#fff}
+@media(max-width:860px){.hero,.desk{grid-template-columns:minmax(0,1fr)}.floor{top:0;z-index:3;margin-inline:-18px;border-radius:0}.floor svg{max-height:42vh}.floor p{padding:9px 18px;font-size:15px}.ch4{grid-template-columns:1fr 1fr}.ch4 svg{height:130px}#count ul{columns:1}}
+</style>
+</head>
+<body>
+<header><div class="w in"><a class="logo" href="#top">Long Table Hire</a><nav><a href="#plan">Floor plan</a><a href="#chairs">Chairs</a><a href="#count">What comes</a></nav><a class="btn" href="#plan">Plan my floor</a></div></header>
+<main id="top">
+<div class="w hero"><div><h1>Every guest gets a good seat</h1><p>Clean chairs, steady tables and pressed cloths. Set the number of guests and see your floor from above before you pay a cent.</p><a class="btn" href="#plan">Plan my floor</a></div><img src="img/table.webp" alt="A long table in blue petal cloth with silver plates, folded napkins and tall flowers"></div>
+<section id="plan"><div class="w"><h2>Your floor from above</h2><div class="desk"><div class="floor"><div data-scene></div><p data-out="room"></p></div><div><div data-ask></div><div id="slip" data-slip></div></div></div></div></section>
+<section id="chairs"><div class="w"><h2>Pick a chair</h2><div class="ch4" id="ch4"></div></div></section>
+<section id="count"><div class="w"><h2>What comes with every order</h2><ul><li>Chairs wiped down and counted in front of you</li><li>Two spare chairs for every fifty</li><li>Cloths washed, pressed and carried in covers</li><li>Set out to your plan, not left in a pile</li><li>Collected the next morning by 10 AM</li><li>Broken chair? You pay the repair, never a new one</li></ul></div></section>
+</main>
+<footer><div class="w foot-in"><p>Sample business. The name, prices, places and rates are examples and change to yours.</p><p>Table photo by Kenogenic on <a href="https://commons.wikimedia.org/wiki/File:Event_decorations2.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped.</p></div></footer>
+<script src="../shared/distance.js"></script>
+<script src="../shared/core.js?v=3"></script>
+<script src="../shared/kit.js?v=1"></script>
+<script>
+{
+const C4=[['White plastic',.4,'#fff'],['Folding wood',1.1,'#a86b36'],['Gold banquet',1.9,'#e0a93a'],['Covered with a sash',2.3,'#f7f3ea']],cl=[['Royal blue','#2b3a9b'],['White','#ffffff'],['Wine','#7d1f38'],['Forest','#24603f'],['Gold','#d79a2b'],['Lilac','#a992d6']];
+const lay=[['Round tables',10,7],['Long tables',8,5],['Rows',0,0]];
+const chair=(i,c='#2b3a9b')=>D.svg(120,150,D.c(60,138,0,'none')+(i===0?D.p('M34 14q26 -10 52 0l4 62H30z','#eef2f8','stroke="#1b2350" stroke-width="3"')+D.n(3,j=>D.r(43+j*13,26,7,34,'#1b2350',3,'opacity=".18"'))+D.p('M24 78h72l4 14H20z','#fff','stroke="#1b2350" stroke-width="3"')+D.l('M26 92l-6 48M94 92l6 48M36 92v36M84 92v36','#1b2350',4):i===1?D.l('M36 10l44 130M84 10L40 140','#7b4a20',6)+D.r(33,14,54,13,'#a86b36',3)+D.r(35,36,50,11,'#a86b36',3)+D.r(26,82,68,11,'#a86b36',3):i===2?D.l('M34 140V14M86 140V14','#e0a93a',6)+D.l('M34 14h52M34 30h52M47 30v34M60 30v34M73 30v34M34 64h52','#e0a93a',4)+D.r(27,78,66,14,'#fff',6,'stroke="#e0a93a" stroke-width="3"')+D.l('M30 92v48M90 92v48','#e0a93a',5):D.p('M32 14q28 -12 56 0l6 64l6 62H20l6 -62z','#f7f3ea','stroke="#cbbf9f" stroke-width="2"')+D.p('M29 46h62l1 14H28z',c)+D.p('M60 53q-26 -18 -26 0t26 0q26 -18 26 0t-26 0',c,'stroke="#fff" stroke-width="1.500"')+D.l('M56 58l-8 34M64 58l8 34',c,6)),C4[i][0]);
+const floor=(v,r)=>{const W=700,H=520,col=cl[v.cloth][1],cc=C4[v.chair][2],seat=(x,y,a,s)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><rect x="-5.500" y="-5" width="11" height="10" rx="2.500" fill="${cc}" stroke="#1b2350" stroke-width="1"/><rect x="-5.500" y="-7" width="11" height="3" rx="1.500" fill="#1b2350" opacity=".55"/></g>`;
+ let s=D.r(0,0,W,H,'#d9c5a0')+D.n(13,i=>D.r(0,i*40,W,1.500,'#b99f72'))+D.n(26,i=>D.r((i*137)%W,(i%13)*40,1.500,40,'#b99f72'));
+ if(v.lay===2){const n=v.guests,c=Math.min(24,Math.max(8,Math.ceil(Math.sqrt(n*1.7)/2)*2)),rows=Math.ceil(n/c),g=Math.min(24,(W-120)/(c+1.6),(H-110)/rows),x0=(W-(c+1.4)*g)/2;s+=D.r(W/2-90,16,180,34,col,3,'stroke="#1b2350" stroke-opacity=".25"');for(let i=0;i<n;i++){const k=i%c,q=Math.floor(i/c);s+=seat(x0+g/2+k*g+(k>=c/2?1.4*g:0),82+q*g,0,g/17)}return D.svg(W,H,s,`${n} chairs in rows`)}
+ const [,per]=lay[v.lay],t=r.tables,long=v.lay===1,ar=long?1.5:1,c=Math.max(1,Math.ceil(Math.sqrt(t*W/H/ar))),rw=Math.ceil(t/c),g=Math.min(W/c/ar,H/rw,190),gx=g*ar;
+ for(let i=0;i<t;i++){const row=Math.floor(i/c),inrow=Math.min(c,t-row*c),x=W/2+(i%c-(inrow-1)/2)*gx,y=H/2+(row-(rw-1)/2)*g,k=g/96,left=i===t-1?v.guests-per*(t-1):per;
+  s+=long?D.n(left,j=>seat(x+((j>>1)-1.5)*23*k,y+(j%2?26:-26)*k,j%2?180:0,k*1.15))+`<rect x="${x-49*k}" y="${y-18*k}" width="${98*k}" height="${36*k}" rx="${2*k}" fill="${col}" stroke="#1b2350" stroke-opacity=".25"/>`:D.n(left,j=>{const a=j/per*6.283;return seat(x+Math.sin(a)*36*k,y-Math.cos(a)*36*k,j/per*360,k*1.1)})+D.c(x,y,27*k,col,'stroke="#1b2350" stroke-opacity=".25"')+D.c(x,y,6*k,'#fff','opacity=".85"')+D.c(x,y,3.500*k,'#d8576b')}
+ return D.svg(W,H,s,`${t} tables seen from above`)};
+Kit({id:'event-seating',name:'Long Table Hire',hello:'I would like to hire seating',date:'Date of the event',where:'Where do we bring them?',travel:'Delivery and collection',rate:{base:8,perKm:.7,max:70},areas:[['Market Square',2],['Riverbend',5],['Oakfield',9],['Hillcrest',17]],deposit:.3,
+ ask:[{k:'guests',t:'Guests',type:'range',min:10,max:300,step:2,v:96},{k:'lay',t:'Layout',type:'pick',v:0,o:lay.map((l,i)=>[l[0],0,0,i<2?`seats ${l[1]}, $${l[2]}`:'no tables'])},{k:'chair',t:'Chair',type:'pick',v:2,o:C4.map(c=>[c[0],0,0,Shop.money(c[1])])},{k:'cloth',t:'Cloth and sash colour',type:'pick',sw:1,v:0,o:cl},{k:'extra',t:'Add',type:'many',v:[0],o:[['Table cloths',0,0,'$2.50 each'],['We set it all out',0,0,'$0.15 a chair']]},{k:'days',t:'Days',type:'count',min:1,max:7,v:1}],
+ sums:v=>{const sp=Math.ceil(v.guests/50)*2,t=v.lay<2?Math.ceil(v.guests/lay[v.lay][1]):0,d=1+.5*(v.days-1),a=v.lay===2?Math.ceil(v.guests*.9):Math.ceil(t*(v.lay?7.5:9)),dn=v.days>1?`, ${v.days} days`:'';return {tables:t,room:`${t?`${t} tables and `:''}${v.guests} chairs need about ${a} m² of floor.`,lines:[[`${v.guests} chairs, ${C4[v.chair][0].toLowerCase()}`,v.guests*C4[v.chair][1]*d,`${Shop.money(C4[v.chair][1])} each${dn}`],t&&[`${t} ${lay[v.lay][0].toLowerCase()}`,t*lay[v.lay][2]*d,`${Shop.money(lay[v.lay][2])} each${dn}`],t&&v.extra.includes(0)&&[`${t} cloths, ${cl[v.cloth][0].toLowerCase()}`,t*2.5],v.extra.includes(1)&&['Setting out',Math.round(v.guests*.15*2)/2]],say:`We also bring ${sp} spare chairs, free.`}},scene:floor});
+document.querySelector('#ch4').innerHTML=C4.map((c,i)=>`<button data-set='{"chair":${i}}'>${chair(i)}<h3>${c[0]}</h3><b>${Shop.money(c[1])} a day</b></button>`).join('');
+
+}
+</script>
+</body>
+</html>

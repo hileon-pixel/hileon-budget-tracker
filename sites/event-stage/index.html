@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brightwater Staging</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Stages, trusses and lighting. Set the size, choose the colours and see the stage light up with its price.">
+<link rel="icon" href="../img/icon.png">
+<!-- link preview --><meta property="og:type" content="website"><meta property="og:url" content="https://hileonapp.com/sites/event-stage/"><meta property="og:title" content="Brightwater Staging"><meta property="og:description" content="Stages, trusses and lighting. Set the size, choose the colours and see the stage light up with its price."><meta property="og:image" content="https://hileonapp.com/sites/event-stage/img/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Brightwater Staging"><meta name="twitter:card" content="summary_large_image"><!-- /link preview -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/core.css?v=2"><link rel="stylesheet" href="../shared/kit.css?v=1">
+<style>
+:root{color-scheme:light;--bg:#e4e6e9;--card:#fff;--ink:#101a26;--line:#b3bac3;--acc:#0c5fd4;--on:#fff;--stage:#0a1220;--r:3px;--thumb:3px;--fh:"Big Shoulders Display",Impact,sans-serif;--fb:Barlow,system-ui,sans-serif}
+h1,h2,h3{font-weight:900;line-height:.9;letter-spacing:-.005em}.logo{font-size:30px!important}
+header{background:#0a1220;color:#fff}
+.hero{background:#0a1220;color:#fff;position:relative;overflow:hidden}.hero .t{position:relative;z-index:2;padding-block:clamp(20px,3vw,40px) 0}h1{font-size:clamp(66px,15.5vw,238px);line-height:.86}.hero .s{margin-top:0}.hero .s svg{min-width:860px;margin-left:50%;transform:translateX(-50%)}
+.keys{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:relative;z-index:3;padding-block:18px;background:#0a1220}.keys p{margin-right:auto;font-size:19px;max-width:34em}
+.tape{height:22px;background:repeating-linear-gradient(-45deg,#ffc814 0 22px,#101a26 22px 44px)}
+#plan{padding-block:clamp(40px,6vw,84px)}h2{font-size:clamp(48px,8vw,112px)}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);margin-top:26px;align-items:start}.pl{background:#fff;border:3px solid var(--ink)}.pl p{padding:13px 18px;border-top:3px solid var(--ink);font-weight:600;font-size:18px}
+#slip{background:#ffc814;padding:26px;margin-top:22px;scroll-margin-top:12px}#slip .btn{background:#101a26}
+#safe{background:#0c5fd4;color:#fff;padding-block:clamp(44px,7vw,96px)}#safe .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 70px;align-items:end}#safe p{font-size:21px}#safe b{font:900 clamp(90px,17vw,240px)/.8 var(--fh);display:block}
+#jobs{padding-block:clamp(44px,7vw,90px)}.jb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}.jb button{border:3px solid var(--ink);background:#fff;padding:20px;text-align:left;min-height:210px;display:flex;flex-direction:column}.jb button:hover{background:#ffc814}.jb h3{font-size:40px;margin-bottom:10px}.jb b{margin-top:auto;padding-top:16px}
+footer{background:#0a1220;color:#fff}
+@media(max-width:820px){.g,#safe .w{grid-template-columns:minmax(0,1fr)}.jb{grid-template-columns:1fr 1fr}.jb button{min-height:180px;padding:15px}.hero .s{margin-top:0}}
+</style>
+</head>
+<body>
+<header><div class="w in"><a class="logo" href="#top">Brightwater Staging</a><nav><a href="#plan">Set my stage</a><a href="#safe">Safe load</a><a href="#jobs">Jobs we do</a></nav><a class="btn" href="#plan">Set my stage</a></div></header>
+<main id="top">
+<div class="hero"><div class="w t"><h1>Put them in the light</h1></div><div class="s" data-scene="show"></div><div class="w keys"><p>Raised stages, roof trusses and lights for concerts, church crusades, graduations and rallies.</p><a class="btn" style="background:#ffc814;color:#101a26" href="#plan">Set my stage</a></div></div><div class="tape"></div>
+<section id="plan"><div class="w"><h2>Set my stage</h2><div class="g"><div data-ask></div><div><div class="pl"><div data-scene="plan"></div><p data-out="fit"></p></div><div id="slip" data-slip></div></div></div></div></section>
+<section id="safe"><div class="w"><b data-out="load"></b><p>is what your stage can carry, spread evenly. Every deck is rated for 500 kg a square metre. We level it, lock it, and walk every corner before anyone steps up.</p></div></section>
+<section id="jobs"><div class="w"><h2>Start from a job</h2><div class="jb" id="jb"></div></div></section>
+</main>
+<footer><div class="w foot-in"><p>Sample business. The name, prices, places and rates are examples and change to yours.</p></div></footer>
+<script src="../shared/distance.js"></script>
+<script src="../shared/core.js?v=3"></script>
+<script src="../shared/kit.js?v=1"></script>
+<script>
+{
+const lc=[['Amber','#ffb020'],['Red','#ff3b3b'],['Blue','#3d8bff'],['Magenta','#ff3fb4'],['Green','#35d07f'],['White','#fff6dd']],hts=['40 cm','80 cm','1.2 m'];
+const show=v=>{const W=1400,H=520,w=Math.min(1080,360+v.w*46),x=(W-w)/2,h=[22,42,62][v.h],g=452,y=g-h,c=v.lc.length?v.lc.map(i=>lc[i][1]):['#fff6dd'],ty=62;let s='<defs>'+c.map((q,i)=>`<linearGradient id="b${i}" x2="0" y2="1"><stop stop-color="${q}" stop-opacity=".85"/><stop offset="1" stop-color="${q}" stop-opacity="0"/></linearGradient>`).join('')+'</defs>'+D.r(0,0,W,H,'#0a1220');
+ const n=v.lights;if(v.roof)s+=D.n(n,i=>{const px=x+40+i*(w-80)/Math.max(1,n-1),k=(i%2?1:-1)*(60+i%3*40);return D.p(`M${px-7} ${ty+30}L${px+k-88} ${y}h176L${px+7} ${ty+30}z`,`url(#b${i%c.length})`,'style="mix-blend-mode:screen"')});else s+=D.n(n,i=>{const l=i%2,px=l?x+w+20:x-20,e=W/2+(l?-1:1)*(i*34);return D.p(`M${px} ${y-190}L${e-90} ${y}h180z`,`url(#b${i%c.length})`,'style="mix-blend-mode:screen"')});
+ const tr=(x1,y1,l,up)=>D.n(Math.floor(l/24),i=>up?D.l(`M${x1} ${y1+i*24}l16 24M${x1+16} ${y1+i*24}l-16 24`,'#8a97a8',2):D.l(`M${x1+i*24} ${y1}l24 16M${x1+i*24} ${y1+16}l24 -16`,'#8a97a8',2))+(up?D.r(x1-2,y1,4,l,'#c3ccd8')+D.r(x1+14,y1,4,l,'#c3ccd8'):D.r(x1,y1-2,l,4,'#c3ccd8')+D.r(x1,y1+14,l,4,'#c3ccd8'));
+ if(v.roof)s+=tr(x-10,ty,g-ty,1)+tr(x+w-8,ty,g-ty,1)+tr(x-10,ty,w+18,0)+D.n(n,i=>{const px=x+40+i*(w-80)/Math.max(1,n-1);return D.r(px-9,ty+14,18,22,'#27354a',4)+D.r(px-7,ty+33,14,5,c[i%c.length],2)});else s+=[x-28,x+w+20].map(p=>D.l(`M${p+4} ${g}V${y-200}`,'#8a97a8',5)+D.r(p-14,y-214,36,18,'#27354a',3)).join('');
+ s+=D.r(x,y,w,12,'#d7dde5')+D.r(x,y+12,w,h-12,'#1c2a3f')+D.n(v.w+1,i=>D.r(x+i*w/v.w-1.500,y+12,3,h-12,'#3b4d69'))+D.who(W/2,y,3.4,5,['#c2452d'])+D.l(`M${W/2+30} ${y}v-74`,'#c3ccd8',3)+D.c(W/2+28,y-78,6,'#c3ccd8')+D.n(3,i=>D.who(W/2-170-i*42,y,2.5,i+1))+D.who(W/2+190,y,2.700,3);
+ return D.svg(W,H,s+D.r(0,g,W,70,'#060b14')+D.n(80,i=>{const q=i%2;return `<g opacity="${.82+q*.18}">${D.p(`M${(i*.618%1)*1440-20} 520v-${34+i%5*4+q*-8}a13 13 0 0 1 26 0v60z`,'#060b14')}${D.c((i*.618%1)*1440-7,520-46-i%5*4+q*8,10,'#0a101b',`stroke="${c[i%c.length]}" stroke-opacity=".35"`)}</g>`}),'Your stage with its lights on')};
+const plan=v=>{const W=600,H=360,k=Math.min(500/v.w,250/v.d),w=v.w*k,d=v.d*k,x=(W-w)/2,y=34;return D.svg(W,H,D.n(20,i=>D.l(`M${i*32} 0V360M0 ${i*32}H600`,'#e2e6ea',1))+D.n(v.w,i=>D.n(Math.ceil(v.d/2),j=>D.r(x+i*k+1,y+j*2*k+1,k-2,Math.min(2,v.d-j*2)*k-2,(i+j)%2?'#c9d6ea':'#dbe5f4',1,'stroke="#0c5fd4"')))+(v.roof?D.r(x-9,y-9,w+18,d+18,'none',2,'stroke="#101a26" stroke-width="5" stroke-dasharray="12 7"'):'')+(v.ramp?D.r(x+w+10,y+8,Math.min(60,W-x-w-14),26,'#ffc814',0,'stroke="#101a26" stroke-width="2"'):'')+D.l(`M${x} ${y+d+24}h${w}M${x} ${y+d+17}v14M${x+w} ${y+d+17}v14`,'#101a26',2.500)+D.t(W/2,y+d+48,v.w+' m wide','#101a26',19,'text-anchor="middle" font-weight="700"')+D.t(x-14,y+d/2,v.d+' m','#101a26',19,'text-anchor="end" font-weight="700"'),'Your stage from above')};
+Kit({id:'event-stage',name:'Brightwater Staging',hello:'I would like to hire a stage',date:'Date of the event',where:'Where do we build it?',travel:'Truck and crew',rate:{base:40,perKm:1.8,max:200},areas:[['Riverbend stadium',5],['Oakfield',14],['Hillcrest',30],['Stonebridge',65]],deposit:.5,
+ ask:[{k:'w',t:'Width',type:'range',min:3,max:16,v:8,u:n=>n+' m'},{k:'d',t:'Depth',type:'range',min:2,max:10,step:2,v:6,u:n=>n+' m'},{k:'h',t:'Height',type:'pick',v:1,o:hts.map(h=>[h])},{k:'roof',t:'Roof truss',type:'pick',v:1,o:[['Open sky'],['Truss and roof',0,0,'$6 a m²']]},{k:'lights',t:'Stage lights',type:'range',min:2,max:24,step:2,v:10,u:n=>`${n} lights`},{k:'lc',t:'Light colours',type:'many',v:[0,3],o:lc},{k:'ramp',t:'Ramp for wheelchairs and gear',type:'pick',v:1,o:[['No'],['Yes',0,0,'$25']]},{k:'days',t:'Show days',type:'count',min:1,max:7,v:1}],
+ sums:v=>{const a=v.w*v.d,x=1+.35*(v.days-1),dk=Math.ceil(a/2);return {load:(a*.5).toLocaleString('en-US')+' t',fit:`${dk} decks, ${a} m². Room for ${Math.floor(a/2)} singers or a ${a<24?'speaker and small band':a<60?'full band':'band, choir and dancers'}.`,lines:[[`Stage, ${v.w} by ${v.d} m`,Math.round(a*3.5*x),`$3.50 a m²${v.days>1?`, ${v.days} days`:''}`],v.h===2&&['Tall legs and rails',Math.round(a*.6*x)],v.roof&&['Truss and roof',Math.round(a*6*x)],[`${v.lights} stage lights`,Math.round(v.lights*7*x),'with a light operator'],v.ramp&&['Ramp',25]],say:`Crew of ${Math.ceil(a/12)+1}, about ${Math.ceil(a/14)+(v.roof?3:1)} hours to build.`}},scenes:{show,plan}});
+document.querySelector('#jb').innerHTML=[['Speech day','4 by 4 m, low, no roof',{w:4,d:4,h:0,roof:0,lights:2,lc:[5]}],['Church crusade','10 by 6 m with a roof',{w:10,d:6,h:1,roof:1,lights:12,lc:[0,5]}],['Live band','8 by 6 m, full colour',{w:8,d:6,h:1,roof:1,lights:14,lc:[2,3]}],['Big concert','16 by 10 m, 24 lights',{w:16,d:10,h:2,roof:1,lights:24,lc:[1,2,3]}]].map(([a,b,s])=>`<button data-set='${JSON.stringify(s)}'><h3>${a}</h3><span>${b}</span><b>Price this stage</b></button>`).join('');
+
+}
+</script>
+</body>
+</html>
