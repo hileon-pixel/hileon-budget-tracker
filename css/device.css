@@ -143,3 +143,12 @@
 @media (min-width:1024px) and (max-width:1300px){.stage .crane-wrap{right:-60px;width:190px}}
 @media (max-width:1023px){.mx.is-pinned .mode{min-height:282px}.stage .crane-wrap{z-index:2;top:-70px;right:max(-34px,calc(50% - 300px))}}
 @media (max-width:639px){.stage .crane-wrap{top:-52px;right:max(-26px,calc(50% - 206px))}}
+
+/* ── phones and tablets: a still picture stands in for the live phone ── */
+.dv-pic{display:none}
+@media (max-width:1023px),(pointer:coarse){
+  .stage{perspective:none}
+  .stage #phone,.stage .dv-tabs{display:none}
+  .dv-pic{display:block;position:relative;z-index:3;flex:none;width:var(--cw);aspect-ratio:326/676;pointer-events:none}
+  .dv-pic img{position:absolute;left:-12.27%;top:-.89%;width:141.1%;height:auto;max-width:none;display:block}
+}

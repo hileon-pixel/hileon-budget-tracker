@@ -32,7 +32,7 @@
     }
     bt.forEach(function(b,i){ b.addEventListener('click',function(){ held=true; clearInterval(timer); show(i); }); });
     addEventListener('resize',place); place(); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
-    addEventListener('load',function(){ setTimeout(function(){ im.forEach(function(e,i){ load(i); }); },1200); });
+    addEventListener('load',function(){ setTimeout(function(){ if(ph.offsetWidth)im.forEach(function(e,i){ load(i); }); },1200); });
 
     /* small bubbles rising through the liquid, the way they do in the app */
     var B=[], x=cv&&cv.getContext('2d'), raf=0, last=0, W=0, H=0;

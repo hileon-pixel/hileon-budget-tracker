@@ -1205,7 +1205,7 @@ footer{padding:12px 0}
   .lang-head .sw-w{transform:none;transition:opacity .35s ease;will-change:auto}
 }
 </style>
-<link rel="stylesheet" href="css/device.css"/>
+<link rel="stylesheet" href="css/device.css?v=2"/>
 </head>
 <body>
 
@@ -1333,11 +1333,13 @@ footer{padding:12px 0}
     <div class="crane-wrap"><div class="crane-in">
       <img class="crane" src="img/hero/crane-840.webp" srcset="img/hero/crane-480.webp 480w, img/hero/crane-840.webp 840w" sizes="(max-width:639px) 44vw, (max-width:1023px) 230px, 18vw" width="840" height="803" alt="A jade crane carrying a jar of gold coins" decoding="async"/>
     </div></div>
+    <!-- phones and tablets: one still picture of the phone below, taken from the computer version. Nothing in it moves. -->
+    <picture class="dv-pic"><source media="(max-width:1023px),(pointer:coarse)" srcset="img/hero/phone-still-480.webp 480w, img/hero/phone-still-720.webp 720w, img/hero/phone-still-960.webp 960w, img/hero/phone-still-1380.webp 1380w" sizes="(max-width:639px) 331px, (max-width:1023px) 373px, 460px"/><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1380" height="2418" alt="The Hileon Personal home screen on a phone: 84% of the month's budget used, USD 290.74 left"/></picture>
     <div class="dv dv-hero" id="phone">
       <i class="dv-e sh" style="transform:translateZ(-60px)"></i><i class="dv-e back" style="transform:translateZ(-19px)"></i><i class="dv-e" style="transform:translateZ(-18px)"></i><i class="dv-e" style="transform:translateZ(-17px)"></i><i class="dv-e" style="transform:translateZ(-16px)"></i><i class="dv-e" style="transform:translateZ(-15px)"></i><i class="dv-e" style="transform:translateZ(-14px)"></i><i class="dv-e" style="transform:translateZ(-13px)"></i><i class="dv-e" style="transform:translateZ(-12px)"></i><i class="dv-e" style="transform:translateZ(-11px)"></i><i class="dv-e" style="transform:translateZ(-10px)"></i><i class="dv-e" style="transform:translateZ(-9px)"></i><i class="dv-e" style="transform:translateZ(-8px)"></i><i class="dv-e" style="transform:translateZ(-7px)"></i><i class="dv-e" style="transform:translateZ(-6px)"></i><i class="dv-e" style="transform:translateZ(-5px)"></i><i class="dv-e" style="transform:translateZ(-4px)"></i><i class="dv-e" style="transform:translateZ(-3px)"></i><i class="dv-e" style="transform:translateZ(-2px)"></i><i class="dv-e" style="transform:translateZ(-1px)"></i>
       <span class="dv-k v"></span><span class="dv-k p"></span>
       <div class="dv-b"><div class="dv-s">
-          <img class="on" style="--y:22.5%" src="img/app/personal-760.webp" srcset="img/app/personal-480.webp 480w, img/app/personal-760.webp 760w, img/app/personal-1080.webp 1080w" sizes="(max-width:1023px) 264px, 326px" width="760" height="1630" alt="The Personal home screen: 84% of the month's budget used, USD 290.74 left" decoding="async"/>
+          <picture><source media="(max-width:1023px),(pointer:coarse)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="/><img class="on" style="--y:22.5%" src="img/app/personal-760.webp" srcset="img/app/personal-480.webp 480w, img/app/personal-760.webp 760w, img/app/personal-1080.webp 1080w" sizes="(max-width:1023px) 264px, 326px" width="760" height="1630" alt="The Personal home screen: 84% of the month's budget used, USD 290.74 left" decoding="async"/></picture>
           <img style="--y:45.3%" data-src="img/app/business-760.webp" data-srcset="img/app/business-480.webp 480w, img/app/business-760.webp 760w, img/app/business-1080.webp 1080w" sizes="(max-width:1023px) 264px, 326px" width="760" height="1630" alt="The Business dashboard: half of all sales kept as profit this month" aria-hidden="true" decoding="async"/>
           <img style="--y:39.5%" data-src="img/app/project-760.webp" data-srcset="img/app/project-480.webp 480w, img/app/project-760.webp 760w, img/app/project-1080.webp 1080w" sizes="(max-width:1023px) 264px, 326px" width="760" height="1630" alt="A kitchen renovation project: 77% of the budget used, 40 days left" aria-hidden="true" decoding="async"/>
           <img style="--y:62.2%" data-src="img/app/team-760.webp" data-srcset="img/app/team-480.webp 480w, img/app/team-760.webp 760w, img/app/team-1080.webp 1080w" sizes="(max-width:1023px) 264px, 326px" width="760" height="1630" alt="Team home: five people sharing one project budget, each with their own colour" aria-hidden="true" decoding="async"/>
@@ -1750,7 +1752,7 @@ footer{padding:12px 0}
 </footer>
 
 <!-- libraries -->
-<script src="js/device.js"></script>
+<script src="js/device.js?v=2"></script>
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/SplitText.min.js"></script>
@@ -1874,9 +1876,9 @@ footer{padding:12px 0}
       .add(function(){ var l=$('.lede'); if(!l)return; if(hasSplit){ SplitText.create(l,{type:'lines',mask:'lines',autoSplit:true,linesClass:'sl',onSplit:function(self){ return gsap.from(self.lines,{yPercent:105,opacity:0,duration:0.9,stagger:0.08,ease:M.ease}); }}); } else { gsap.from(l,{opacity:0,y:18,duration:0.7}); } },'-=0.55')
       .from('.actions .btn',{opacity:0,y:18,duration:0.6,stagger:0.08},'-=0.4')
       .from('.pill',{opacity:0,y:14,duration:0.5,stagger:0.06},'-=0.4')
-      .from('.stage',{opacity:0,duration:0.7},'-=0.9')
-      .from('#phone',{y:46,rotationY:-34,rotationX:12,duration:1.5},'<')
-      .from('.chip',{opacity:0,scale:0.7,y:16,duration:0.6,stagger:0.12},'-=0.5')
+      .from(calm?'#phone':'.stage',{opacity:0,duration:0.7},'-=0.9')
+      .from(calm?'#phone':'#phone',{y:46,rotationY:-34,rotationX:12,duration:1.5},'<')
+      .from(calm?'#phone':'.chip',{opacity:0,scale:0.7,y:16,duration:0.6,stagger:0.12},'-=0.5')
       .from('.pine-wrap',matchMedia('(min-width:1024px)').matches?{x:function(i,el){ return el.offsetWidth*1.15; },duration:1.8,ease:'power2.out'}:{opacity:0,x:60,duration:1.6,ease:'power2.out'},0.2)
       .from('.crane-in',{opacity:0,x:-90,y:40,rotation:-4,duration:1.8,ease:'power2.out'},0.35)
       .add(heroMetrics,'-=0.9')
