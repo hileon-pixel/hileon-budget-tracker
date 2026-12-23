@@ -149,7 +149,8 @@ const cats=[
  {id:'catering',n:'Catering and cakes',d:'For wedding and funeral caterers, office lunches, takeaways, cake makers, braai cooks and pot hire.'},
  {id:'solar',n:'Solar and power',d:'For solar installers, battery and geyser sellers, pump suppliers, generator dealers and repair teams.'},
  {id:'water',n:'Boreholes and water',d:'For drillers, surveyors, pump fitters, tank stand builders, water deliveries and well diggers.'},
- {id:'trucks',n:'Trucks and transport',d:'For house movers, sand and brick loads, parcels, cross-border trips, motorbike delivery, car hire and towing.'}];
+ {id:'trucks',n:'Trucks and transport',d:'For house movers, sand and brick loads, parcels, cross-border trips, motorbike delivery, car hire and towing.'},
+ {id:'steel',n:'Welding and steel',d:'For makers of gates, window frames, burglar bars, carports, sheds, tank stands and trailers.'}];
 const EV='events';
 const T=[
  {id:'hardware',s:'Hardware shops',im:'s1.webp',c:'hardware',n:'Anvil Road',l:'Counts the tins and bricks from the wall size, then adds delivery.',bg:'#c93414',p:'#f0efeb',k:'#1d1f20',a:'#c93414',it:['paint','cement','drill','tape'],w:['The tins of paint and the bricks their wall needs','Tool hire by the day or the week','The delivery fee for their distance','The full total before they order'],f:['Try paint colours on the wall','Pick sizes, lengths and finishes']},
@@ -182,7 +183,8 @@ const T=[
  {id:'solar-gen',c:'solar',s:'Generators',n:'Kestrel Generators',l:'Checks what it can start and what an hour of fuel costs.',bg:'#7d0e12'},
  {id:'solar-repair',im:'team.webp',c:'solar',s:'Solar repairs',n:'Volt Clinic',l:'Points to the likely fault, what is safe to try and the repair price.',bg:'#6b2fa0'},
  {id:'bore-drill',c:'water',s:'Borehole drilling',n:'First Water Drilling',l:'Scrolls down through the ground to the water, then prices the hole by the metre.',bg:'#b3511f'},
- {id:'truck-moves',c:'trucks',s:'House moves',n:'Kettle Last Movers',l:'Walks through the rooms, loads what they tap onto the truck and prices the whole move.',bg:'#6a4a92'}];
+ {id:'truck-moves',c:'trucks',s:'House moves',n:'Kettle Last Movers',l:'Walks through the rooms, loads what they tap onto the truck and prices the whole move.',bg:'#6a4a92'},
+ {id:'weld-gates',c:'steel',s:'Gates',n:'Ironbark Gates',l:'Stands the gate in their own wall, in eight patterns, and prices it by the steel.',bg:'#1f262a'}];
 const sceneOf=t=>`<img src="img/cat-${t.id}.webp" alt="" loading="lazy">`;
 const bits=t=>t.it.map(n=>`<img src="${t.id}/img/${n}.webp" alt="" loading="lazy">`);
 const shot=t=>{if(!t.it)return `<img class="sp" src="${t.id}/img/preview.jpg" alt="" loading="lazy"><img class="sf" src="${t.id}/img/phone.jpg" alt="" loading="lazy">`;const b=bits(t);return `<div class="pc"><div class="br"><i></i><i></i><i></i></div><div class="hd">${t.n}<span></span></div><div class="sc">${sceneOf(t)}</div>${b.length?`<div class="it">${b.join('')}</div>`:''}</div><div class="ph"><div class="sc">${sceneOf(t)}</div><u></u><div class="it">${b[0]||''}${b[2]||''}</div></div>`};
@@ -213,7 +215,7 @@ const tile=(href,src,n,k)=>`<a class="cat" href="${href}"><div class="im"><img s
 const subs=c=>[...new Set(T.filter(t=>t.c===c.id).map(t=>t.s))].map(n=>({n,L:T.filter(t=>t.c===c.id&&t.s===n)}));
 const catHTML=()=>cats.map(c=>tile('#'+c.id,`img/cat-${c.s||c.id}.webp`,c.n,T.filter(t=>t.c===c.id).length)).join('');$('#cats').innerHTML=catHTML();
 // search by trade: a few everyday words for each category help people find it
-const WORDS={hardware:'paint cement bricks tools',grocery:'food shop tuck market butcher',farm:'seed fertiliser poultry agro',beauty:'salon braids barber nails',fashion:'clothes tailor dress fabric boutique',furniture:'carpenter wood kitchen bed table',events:'party hire wedding dj toilets chairs',catering:'food cake wedding lunch',solar:'power electricity inverter battery geyser generator',trucks:'transport moving lorry delivery courier taxi towing car hire',water:'borehole well pump tank drill'};
+const WORDS={hardware:'paint cement bricks tools',grocery:'food shop tuck market butcher',farm:'seed fertiliser poultry agro',beauty:'salon braids barber nails',fashion:'clothes tailor dress fabric boutique',furniture:'carpenter wood kitchen bed table',events:'party hire wedding dj toilets chairs',catering:'food cake wedding lunch',solar:'power electricity inverter battery geyser generator',steel:'welder welding gate fence burglar bars carport trailer metal',trucks:'transport moving lorry delivery courier taxi towing car hire',water:'borehole well pump tank drill'};
 $('#fd').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();if(!q){$('#cats').innerHTML=catHTML();$('#fn').hidden=true;return}
  const hit=x=>q.split(/\s+/).every(w=>x.toLowerCase().includes(w)),H=cats.flatMap(c=>subs(c).filter(u=>hit(u.n+' '+u.L.map(t=>t.n+' '+t.l).join(' '))).map(u=>tile(`#${c.id}/${slug(u.n)}`,`${u.L[0].id}/img/${u.L[0].im||'preview.jpg'}`,u.n,u.L.length))),C=cats.filter(c=>hit(c.n+' '+c.d+' '+(WORDS[c.id]||''))).map(c=>tile('#'+c.id,`img/cat-${c.s||c.id}.webp`,c.n,T.filter(t=>t.c===c.id).length));
  $('#cats').innerHTML=[...C,...H].join('');$('#fn').hidden=!!(C.length+H.length);$('#fn').textContent='Nothing for that yet. Order any template and we will change it to fit your business.'});
