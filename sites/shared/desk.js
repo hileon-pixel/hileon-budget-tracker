@@ -12,7 +12,7 @@ const date=(id,n=1)=>{const t=new Date();t.setDate(t.getDate()+n);$(id).min=t.to
 const day=id=>$(id).value?new Date($(id).value+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}):'';
 const text=(...a)=>a.forEach(id=>{$(id).oninput=()=>up()});
 // L: [what, dollars, small text]. o: {fee:'Bringing it', total:'All of it', note:T=>'...', btn:'Send', where:false}
-const bill=(id,L,o)=>{L=L.filter(x=>x&&x[1]!==0);const w=o.where!==false,q=w?Shop.quote():{fee:0},fee=q.fee>0?q.fee:0,open=w&&!(q.fee>=0&&q.fee!=null),T=Math.round((L.reduce((s,x)=>s+x[1],0)+fee)*100)/100;
+const bill=(id,L,o)=>{L=L.filter(x=>x&&x[1]!==0);const w=o.where!==false,q=w?Shop.quote():{fee:0},fee=q.fee>0?q.fee:0,open=w&&!(q.fee>=0&&q.fee!=null),T=Math.round((L.reduce((s,x)=>s+(+x[1]||0),0)+fee)*100)/100;
  $(id).innerHTML=L.map(x=>`<div class="ln"><span>${x[0]}${x[2]?`<small>${x[2]}</small>`:''}</span><b>${typeof x[1]==='string'?x[1]:m(x[1])}</b></div>`).join('')+(w?`<div class="ln"><span>${o.fee}<small>${esc(q.n)}</small></span><b>${open?(q.fee<0?'We quote':'?'):fee?m(fee):'Free'}</b></div>`:'')+`<div class="ln to"><span>${o.total}</span><b>${m(T)}</b></div>${o.note?`<p>${o.note(T)}</p>`:''}<a class="btn" target="_blank" rel="noopener">${o.btn}</a>`;return {T,q,fee,open,w}};
 const send=(id,R,b,name)=>{const n=name&&$(name).value.trim();$(id).querySelector('a.btn').href=Shop.link([...R,b.w&&'',b.w&&`Place: ${b.q.n}`,b.w&&b.q.map&&`Map: ${b.q.map}`,'',b.w&&`Transport: ${b.open?'please quote':m(b.fee)+(b.q.guess?', please confirm':'')}`,`Price I saw: ${m(b.T)}`,n&&`Name: ${n}`].filter((x,i,z)=>x||x===''&&z[i-1]!=='').join('\n'))};
 // photos that exist are shown, the rest keep their material
