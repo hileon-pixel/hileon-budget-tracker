@@ -306,6 +306,16 @@
         (d >= 0 ? 'That is ' + money(d) + ' more a month, or <strong>' + money(d * 12) + '</strong> over a year, to find in your budget.' :
           'That is ' + money(-d) + ' less a month, or <strong>' + money(-d * 12) + '</strong> over a year, to give a job.');
     },
+    incomesplit: function (box) {
+      var a = val(box, 'a'), b = val(box, 'b'), c = val(box, 'shared'), t = a + b;
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      out.classList.toggle('warn', false); bar.classList.toggle('over', false);
+      if (!t || !c) { bar.style.width = '0%'; out.textContent = 'Type both incomes and your shared costs to see the split.'; return; }
+      var pa = c * a / t, pb = c * b / t, share = c / t * 100;
+      bar.style.width = Math.min(100, a / t * 100) + '%';
+      out.classList.toggle('warn', share > 100);
+      out.innerHTML = 'By income, partner 1 pays <strong>' + money(pa) + '</strong> and partner 2 pays <strong>' + money(pb) + '</strong>, so each puts in ' + fmt(share) + '% of what they earn. Fifty-fifty would be ' + money(c / 2) + ' each.';
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
