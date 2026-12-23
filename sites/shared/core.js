@@ -2,7 +2,7 @@
 // Every shop calls Shop.init({...}) with its own products, options and delivery areas.
 const Shop=(()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const money=n=>(n<0?'-$':'$')+Math.abs(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 let C,cart=[],form={how:'Delivery',area:0,km:'',name:'',pay:0},cur=null,here=null,note='',ref='';   // ref: payment reference, never saved so an old one can't go out with a new order
 const key=()=>'shop-'+C.id;
 const save=()=>{try{localStorage.setItem(key(),JSON.stringify({cart,form}))}catch(e){}};
@@ -66,8 +66,8 @@ function open(){draw();const d=$('#cart');if(!d.open)d.showModal()}
 const place=()=>form.area===-1&&here?['my location',here.km]:form.area===-2?['my address',+form.km||null]:C.areas[Math.max(0,form.area)];
 const quote=()=>{const p=place();return {n:p[0],km:p[1],fee:p[2]!=null?p[2]:Dist.fee(C.rate,p[1]),map:form.area===-1&&here?here.map:''}};
 const feeLine=q=>q.fee==null?'Type your distance':q.fee<0?'We quote on WhatsApp':money(q.fee);
-const rateText=()=>`${C.rate.base?money(C.rate.base)+' plus ':''}${money(C.rate.perKm)} a km, up to ${C.rate.max} km.`;
-function whereHTML(lab='Deliver to'){return `<div class="where"><label class="fld">${lab}<select id="f-area" data-f="area">${here?`<option value="-1" ${form.area===-1?'selected':''}>My location (about ${here.km} km)</option>`:''}${C.areas.map((a,i)=>`<option value="${i}" ${i===form.area?'selected':''}>${esc(a[0])}${a[1]!=null?` (${a[1]} km)`:''}</option>`).join('')}<option value="-2" ${form.area===-2?'selected':''}>Another place, I will type the distance</option></select></label>${form.area===-2?`<label class="fld">Distance from the shop, km<input id="f-km" data-f="km" type="number" inputmode="decimal" min="1" max="999" value="${esc(form.km)}"></label>`:''}<button type="button" class="btn alt loc" data-loc>Use my location</button><p class="hint" role="status">${esc(note||rateText())}</p></div>`}
+const rateText=()=>C.rateNote||`${C.rate.base?money(C.rate.base)+' plus ':''}${money(C.rate.perKm)} a km, up to ${C.rate.max} km.`;
+function whereHTML(lab='Deliver to'){return `<div class="where"><label class="fld">${lab}<select id="f-area" data-f="area">${here?`<option value="-1" ${form.area===-1?'selected':''}>My location (about ${here.km} km)</option>`:''}${C.areas.map((a,i)=>`<option value="${i}" ${i===form.area?'selected':''}>${esc(a[0])}${a[1]?` (${a[1]} km)`:''}</option>`).join('')}<option value="-2" ${form.area===-2?'selected':''}>Another place, I will type the distance</option></select></label>${form.area===-2?`<label class="fld">Distance from the shop, km<input id="f-km" data-f="km" type="number" inputmode="decimal" min="1" max="999" value="${esc(form.km)}"></label>`:''}<button type="button" class="btn alt loc" data-loc>Use my location</button><p class="hint" role="status">${esc(note||rateText())}</p></div>`}
 function bindWhere(el,changed){
  el.addEventListener('input',e=>{const f=e.target.dataset.f;if(f==='area'){form.area=+e.target.value;note='';save();changed(true);const s=$(form.area===-2?'#f-km':'#f-area');s&&s.focus()}else if(f==='km'){form.km=e.target.value;save();changed(false)}});
  el.addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(!b)return;b.textContent='Finding you...';b.disabled=true;
