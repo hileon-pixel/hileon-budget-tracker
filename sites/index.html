@@ -50,7 +50,7 @@ s{text-decoration-thickness:.07em;opacity:.55;font-size:.62em}.disc s{font:400 2
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding-bottom:clamp(50px,7vw,100px);perspective:1400px}
 .cat{position:relative;display:block;text-decoration:none;background:#fff;border-radius:26px;padding:10px 10px 20px;box-shadow:0 1px 2px #2a243014,0 14px 34px #2a243017;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}
 .cat:hover{box-shadow:0 2px 4px #2a243018,0 30px 60px #2a24302e}
-.cat .im{border-radius:18px;overflow:hidden;aspect-ratio:4/3;position:relative}.cat .im img{position:absolute;top:0;left:0;display:block;object-fit:cover;width:108%;height:108%;max-width:none;margin:-4%;transform:translate(var(--mx,0),var(--my,0));transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.fd{display:block;font-weight:600;margin:0 0 26px;max-width:560px}.fd input{display:block;width:100%;min-height:58px;margin-top:10px;border:1.5px solid #1b1a2233;border-radius:16px;background:#fff;padding:0 20px;font:inherit;font-weight:400;color:inherit}.fd input:focus-visible{outline:3px solid #1b1a22;outline-offset:2px}.fnone{padding:0 0 60px;font-size:20px;max-width:30em}.cat .im{border-radius:18px;overflow:hidden;aspect-ratio:4/3;position:relative}.cat .im img{position:absolute;top:0;left:0;display:block;object-fit:cover;width:108%;height:108%;max-width:none;margin:-4%;transform:translate(var(--mx,0),var(--my,0));transition:transform .35s cubic-bezier(.2,.8,.3,1)}
 .cat .im::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),#ffffff66,#fff0 46%);opacity:0;transition:opacity .3s}.cat:hover .im::after{opacity:1}
 .cat h2{font-size:27px;margin:18px 12px 4px}.cat p{margin:0 12px;color:var(--soft)}
 .how{background:var(--ink);color:#fff;padding-block:clamp(46px,7vw,96px)}.how h2,.pageh{font-size:clamp(36px,5.2vw,62px)}
@@ -106,7 +106,8 @@ fieldset{border:0;margin:0;padding:0}legend,.fl{font-weight:700;padding:0;margin
 <main>
 <div class="view" id="v-home">
  <div class="w"><div class="hero"><div><h1>Your shop, online and taking orders</h1><p>Your customer picks what they need. The site works out the quantities, the rates, the delivery distance and the total, then sends the order to your WhatsApp.</p><a class="btn" href="#sums">Try the sums</a></div><div data-disc></div></div>
- <div class="cats" id="cats"></div></div>
+ <label class="fd"><span>What does your business do?</span><input id="fd" type="search" placeholder="Try cakes, tents or solar" autocomplete="off" enterkeyhint="search"></label>
+ <div class="cats" id="cats"></div><p id="fn" class="fnone" hidden></p></div>
  <section class="sums" id="sums"><div class="w"><div><h2>The site does the sums</h2><p>No more working out prices in chat. Move the sliders and see what your customer sees.</p><ul>
   <li><b>Distance</b>How far the customer is, and what delivery costs.</li>
   <li><b>Quantities</b>How many tins, bags or bricks the job needs.</li>
@@ -146,7 +147,8 @@ const cats=[
  {id:'furniture',n:'Furniture and carpentry',d:'For carpenters, furniture makers and fitted kitchens.',s:'carpentry'},
  {id:'events',n:'Event hire',d:'For tents, seating, décor, sound, stages, toilets, generators, photographers and MCs.'},
  {id:'catering',n:'Catering and cakes',d:'For wedding and funeral caterers, office lunches, takeaways, cake makers, braai cooks and pot hire.'},
- {id:'solar',n:'Solar and power',d:'For solar installers, battery and geyser sellers, pump suppliers, generator dealers and repair teams.'}];
+ {id:'solar',n:'Solar and power',d:'For solar installers, battery and geyser sellers, pump suppliers, generator dealers and repair teams.'},
+ {id:'water',n:'Boreholes and water',d:'For drillers, surveyors, pump fitters, tank stand builders, water deliveries and well diggers.'}];
 const EV='events';
 const T=[
  {id:'hardware',s:'Hardware shops',im:'s1.webp',c:'hardware',n:'Anvil Road',l:'Counts the tins and bricks from the wall size, then adds delivery.',bg:'#c93414',p:'#f0efeb',k:'#1d1f20',a:'#c93414',it:['paint','cement','drill','tape'],w:['The tins of paint and the bricks their wall needs','Tool hire by the day or the week','The delivery fee for their distance','The full total before they order'],f:['Try paint colours on the wall','Pick sizes, lengths and finishes']},
@@ -177,7 +179,8 @@ const T=[
  {id:'solar-geyser',c:'solar',s:'Solar geysers',n:'Hot Roof Geysers',l:'Sizes the tank for the family and says when it has paid for itself.',bg:'#e2341d'},
  {id:'solar-pump',im:'field.webp',c:'solar',s:'Solar water pumps',n:'Green Row Pumps',l:'Draws the field and the borehole to depth, then sizes the pump and panels.',bg:'#2c6e2f'},
  {id:'solar-gen',c:'solar',s:'Generators',n:'Kestrel Generators',l:'Checks what it can start and what an hour of fuel costs.',bg:'#7d0e12'},
- {id:'solar-repair',im:'team.webp',c:'solar',s:'Solar repairs',n:'Volt Clinic',l:'Points to the likely fault, what is safe to try and the repair price.',bg:'#6b2fa0'}];
+ {id:'solar-repair',im:'team.webp',c:'solar',s:'Solar repairs',n:'Volt Clinic',l:'Points to the likely fault, what is safe to try and the repair price.',bg:'#6b2fa0'},
+ {id:'bore-drill',c:'water',s:'Borehole drilling',n:'First Water Drilling',l:'Scrolls down through the ground to the water, then prices the hole by the metre.',bg:'#b3511f'}];
 const sceneOf=t=>`<img src="img/cat-${t.id}.webp" alt="" loading="lazy">`;
 const bits=t=>t.it.map(n=>`<img src="${t.id}/img/${n}.webp" alt="" loading="lazy">`);
 const shot=t=>{if(!t.it)return `<img class="sp" src="${t.id}/img/preview.jpg" alt="" loading="lazy"><img class="sf" src="${t.id}/img/phone.jpg" alt="" loading="lazy">`;const b=bits(t);return `<div class="pc"><div class="br"><i></i><i></i><i></i></div><div class="hd">${t.n}<span></span></div><div class="sc">${sceneOf(t)}</div>${b.length?`<div class="it">${b.join('')}</div>`:''}</div><div class="ph"><div class="sc">${sceneOf(t)}</div><u></u><div class="it">${b[0]||''}${b[2]||''}</div></div>`};
@@ -206,7 +209,12 @@ const N=n=>`${n} template${n===1?'':'s'}`,slug=x=>x.toLowerCase().normalize('NFD
 const tile=(href,src,n,k)=>`<a class="cat" href="${href}"><div class="im"><img src="${src}" alt="" loading="lazy"></div><h2>${n}</h2><p>${N(k)}</p></a>`;
 // the kinds of business inside a category, in the order they appear in T
 const subs=c=>[...new Set(T.filter(t=>t.c===c.id).map(t=>t.s))].map(n=>({n,L:T.filter(t=>t.c===c.id&&t.s===n)}));
-$('#cats').innerHTML=cats.map(c=>tile('#'+c.id,`img/cat-${c.s||c.id}.webp`,c.n,T.filter(t=>t.c===c.id).length)).join('');
+const catHTML=()=>cats.map(c=>tile('#'+c.id,`img/cat-${c.s||c.id}.webp`,c.n,T.filter(t=>t.c===c.id).length)).join('');$('#cats').innerHTML=catHTML();
+// search by trade: a few everyday words for each category help people find it
+const WORDS={hardware:'paint cement bricks tools',grocery:'food shop tuck market butcher',farm:'seed fertiliser poultry agro',beauty:'salon braids barber nails',fashion:'clothes tailor dress fabric boutique',furniture:'carpenter wood kitchen bed table',events:'party hire wedding dj toilets chairs',catering:'food cake wedding lunch',solar:'power electricity inverter battery geyser generator',water:'borehole well pump tank drill'};
+$('#fd').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();if(!q){$('#cats').innerHTML=catHTML();$('#fn').hidden=true;return}
+ const hit=x=>q.split(/\s+/).every(w=>x.toLowerCase().includes(w)),H=cats.flatMap(c=>subs(c).filter(u=>hit(u.n+' '+u.L.map(t=>t.n+' '+t.l).join(' '))).map(u=>tile(`#${c.id}/${slug(u.n)}`,`${u.L[0].id}/img/${u.L[0].im||'preview.jpg'}`,u.n,u.L.length))),C=cats.filter(c=>hit(c.n+' '+c.d+' '+(WORDS[c.id]||''))).map(c=>tile('#'+c.id,`img/cat-${c.s||c.id}.webp`,c.n,T.filter(t=>t.c===c.id).length));
+ $('#cats').innerHTML=[...C,...H].join('');$('#fn').hidden=!!(C.length+H.length);$('#fn').textContent='Nothing for that yet. Order any template and we will change it to fit your business.'});
 // cards lean toward the pointer
 if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)document.querySelectorAll('.cat').forEach(c=>{const s=(k,v)=>c.style.setProperty(k,v);
  c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;s('--ry',x*9+'deg');s('--rx',-y*7+'deg');s('--mx',-x*12+'px');s('--my',-y*10+'px');s('--gx',(x+.5)*100+'%');s('--gy',(y+.5)*100+'%')});
