@@ -125,7 +125,7 @@ fieldset{border:0;margin:0;padding:0}legend,.fl{font-weight:700;padding:0;margin
 <div class="view" id="v-cat"><div class="w"><a class="back" href="#home">Back to all categories</a><div class="top"><div><h1 class="pageh" id="ct"></h1><p id="cd"></p></div><div data-disc="sm"></div></div><div class="feat" id="feat"></div></div></div>
 <div class="view" id="v-all"><div class="w"><a class="back" href="#home">Back to categories</a><div class="top"><div><h1 class="pageh">All templates</h1><p id="cnt"></p></div><div data-disc="sm"></div></div><div class="all" id="alls"></div></div></div>
 </main>
-<footer><div class="w">The shops in these templates are samples. Yours will carry your own name, products and prices. Event hire photo by Friday musa on <a href="https://commons.wikimedia.org/wiki/File:Venue_for_the_Ayet_Atyap_cultural_festivals_2024_01.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and catering photo by Kengitau254 on <a href="https://commons.wikimedia.org/wiki/File:Nyama_choma_in_nairobi_kenya.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Both cropped.</div></footer>
+<footer><div class="w">The shops in these templates are samples. Yours will carry your own name, products and prices. Event hire photo by Friday musa on <a href="https://commons.wikimedia.org/wiki/File:Venue_for_the_Ayet_Atyap_cultural_festivals_2024_01.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and catering photo by Kengitau254 on <a href="https://commons.wikimedia.org/wiki/File:Nyama_choma_in_nairobi_kenya.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and solar photo by SMMIMAGES on <a href="https://commons.wikimedia.org/wiki/File:SOLAR_POWER_IRRIGATION_RICE_FARMING.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. All cropped.</div></footer>
 <dialog id="demo" aria-label="Template preview"><div class="b"><button id="dx">Back</button><strong id="dn"></strong><button class="dv" data-dv="pc" aria-pressed="true">PC</button><button class="dv" data-dv="phone" aria-pressed="false">Phone</button><button class="go" id="dg">Order</button></div><div class="f" id="df"></div></dialog>
 <dialog id="order" aria-label="Order a template"></dialog>
 <script>
@@ -145,7 +145,8 @@ const cats=[
  {id:'fashion',n:'Fashion and tailoring',d:'For boutiques, tailors, dressmakers and fabric sellers.'},
  {id:'furniture',n:'Furniture and carpentry',d:'For carpenters, furniture makers and fitted kitchens.',s:'carpentry'},
  {id:'events',n:'Event hire',d:'For tents, seating, décor, sound, stages, toilets, generators, photographers and MCs.'},
- {id:'catering',n:'Catering and cakes',d:'For wedding and funeral caterers, office lunches, takeaways, cake makers, braai cooks and pot hire.'}];
+ {id:'catering',n:'Catering and cakes',d:'For wedding and funeral caterers, office lunches, takeaways, cake makers, braai cooks and pot hire.'},
+ {id:'solar',n:'Solar and power',d:'For solar installers, battery and geyser sellers, pump suppliers, generator dealers and repair teams.'}];
 const EV='events';
 const T=[
  {id:'hardware',c:'hardware',n:'Anvil Road',l:'Counts the tins and bricks from the wall size, then adds delivery.',bg:'#c93414',p:'#f0efeb',k:'#1d1f20',a:'#c93414',it:['paint','cement','drill','tape'],w:['The tins of paint and the bricks their wall needs','Tool hire by the day or the week','The delivery fee for their distance','The full total before they order'],f:['Try paint colours on the wall','Pick sizes, lengths and finishes']},
@@ -170,7 +171,13 @@ const T=[
  {id:'cater-takeaway',c:'catering',s:'Takeaways',n:'Chilli Corner',l:'Fills the bag, finds meal savings and gives the waiting time.',bg:'#007f82'},
  {id:'cater-cakes',c:'catering',own:166,s:'Cakes',n:'Sugar Loaf Cakes',l:'Draws the cake with its tiers, colours and words, and counts the slices.',bg:'#c2185b'},
  {id:'cater-braai',c:'catering',s:'Braai and spit roast',n:'Ember and Oak',l:'Loads the grill for the crowd, with the kilos, coal and cooks.',bg:'#2a1a14'},
- {id:'cater-pots',c:'catering',s:'Pot and burner hire',n:'Big Pot Hire',l:'Turns the number of people into litres, pots and gas.',bg:'#b23a1e'}];
+ {id:'cater-pots',c:'catering',s:'Pot and burner hire',n:'Big Pot Hire',l:'Turns the number of people into litres, pots and gas.',bg:'#b23a1e'},
+ {id:'solar-home',c:'solar',own:166,s:'Home solar systems',n:'Sunfield Power',l:'Runs a whole day at the house, from sunrise to battery, and prices the system.',bg:'#0e7c66'},
+ {id:'solar-battery',c:'solar',s:'Batteries and inverters',n:'Nightshift Batteries',l:'Lights up one window for every hour the battery will last.',bg:'#34328a'},
+ {id:'solar-geyser',c:'solar',s:'Solar geysers',n:'Hot Roof Geysers',l:'Sizes the tank for the family and says when it has paid for itself.',bg:'#e2341d'},
+ {id:'solar-pump',c:'solar',own:166,s:'Solar water pumps',n:'Green Row Pumps',l:'Draws the field and the borehole to depth, then sizes the pump and panels.',bg:'#2c6e2f'},
+ {id:'solar-gen',c:'solar',s:'Generators',n:'Kestrel Generators',l:'Checks what it can start and what an hour of fuel costs.',bg:'#7d0e12'},
+ {id:'solar-repair',c:'solar',s:'Solar repairs',n:'Volt Clinic',l:'Points to the likely fault, what is safe to try and the repair price.',bg:'#6b2fa0'}];
 const sceneOf=t=>`<img src="img/cat-${t.id}.webp" alt="" loading="lazy">`;
 const bits=t=>t.it.map(n=>`<img src="${t.id}/img/${n}.webp" alt="" loading="lazy">`);
 const shot=t=>{if(!t.it)return `<img class="sp" src="${t.id}/img/preview.jpg" alt="" loading="lazy"><img class="sf" src="${t.id}/img/phone.jpg" alt="" loading="lazy">`;const b=bits(t);return `<div class="pc"><div class="br"><i></i><i></i><i></i></div><div class="hd">${t.n}<span></span></div><div class="sc">${sceneOf(t)}</div>${b.length?`<div class="it">${b.join('')}</div>`:''}</div><div class="ph"><div class="sc">${sceneOf(t)}</div><u></u><div class="it">${b[0]||''}${b[2]||''}</div></div>`};

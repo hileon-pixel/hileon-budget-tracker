@@ -21,3 +21,5 @@ header .btn{white-space:nowrap;flex:none}header nav{display:flex;gap:2px}header 
 .foot-in{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;padding-block:28px}.foot-in p{font-size:14px;opacity:.85;max-width:62ch}
 @media(max-width:480px){header .logo{font-size:21px}header .btn{padding:0 16px;min-height:46px}}
 @media(max-width:900px){.k-bar{display:flex}header nav{display:none}}
+
+.k-l div>span{flex:1;min-width:0}.k-l div>b{flex:none}
