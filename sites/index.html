@@ -150,7 +150,8 @@ const cats=[
  {id:'solar',n:'Solar and power',d:'For solar installers, battery and geyser sellers, pump suppliers, generator dealers and repair teams.'},
  {id:'water',n:'Boreholes and water',d:'For drillers, surveyors, pump fitters, tank stand builders, water deliveries and well diggers.'},
  {id:'trucks',n:'Trucks and transport',d:'For house movers, sand and brick loads, parcels, cross-border trips, motorbike delivery, car hire and towing.'},
- {id:'steel',n:'Welding and steel',d:'For makers of gates, window frames, burglar bars, carports, sheds, tank stands and trailers.'}];
+ {id:'steel',n:'Welding and steel',d:'For makers of gates, window frames, burglar bars, carports, sheds, tank stands and trailers.'},
+ {id:'building',n:'Building services',d:'For builders, plumbers, electricians, painters, tilers and paving teams.'}];
 const EV='events';
 const T=[
  {id:'hardware',s:'Hardware shops',im:'s1.webp',c:'hardware',n:'Anvil Road',l:'Build the room on the screen first. It counts the bricks, roof sheets and paint, then adds delivery.',bg:'#1a1c19',p:'#cfd1cc',k:'#1a1c19',a:'#1a1c19',it:['paint','cement','drill','tape'],w:['The bricks, roof sheets and paint their room needs','Tool hire by the day or the week','The delivery fee for their distance','The full total before they order'],f:['Watch the room go up brick by brick','Try paint colours on the walls','Pick sizes, lengths and finishes']},
@@ -183,7 +184,8 @@ const T=[
  {id:'solar-repair',im:'card.webp',c:'solar',s:'Solar repairs',n:'Volt Clinic',l:'Pick what went wrong and a heat camera slides over the wall to the likely fault, with what is safe to try and the repair price.',bg:'#1c0d30'},
  {id:'bore-drill',im:'card.webp',c:'water',s:'Borehole drilling',n:'First Water Drilling',l:'One square of real rock for every metre. Tap how deep, watch the tray fill down to the blue water, and see the price.',bg:'#4a180b'},
  {id:'truck-moves',im:'card.webp',c:'trucks',s:'House moves',n:'Kettle Last Movers',l:'Customers walk through a real house, tap what is coming and watch it load. The truck and the price follow.',bg:'#1f3157'},
- {id:'weld-gates',c:'steel',s:'Gates',n:'Ironbark Gates',l:'Push the gate, hear it close and watch the lights come on. Then pull it to your size.',bg:'#2b2646'}];
+ {id:'weld-gates',c:'steel',s:'Gates',n:'Ironbark Gates',l:'Push the gate, hear it close and watch the lights come on. Then pull it to your size.',bg:'#2b2646'},
+ {id:'build-paint',im:'card.webp',c:'building',s:'Painters',n:'Second Coat Painters',l:'Roll a colour onto the wall and the whole page takes it. See it in a room by day and by lamplight, then count the tins.',bg:'#2f7074'}];
 const sceneOf=t=>`<img src="img/cat-${t.id}.webp" alt="" loading="lazy">`;
 const bits=t=>t.it.map(n=>`<img src="${t.id}/img/${n}.webp" alt="" loading="lazy">`);
 const shot=t=>{if(!t.it)return `<img class="sp" src="${t.id}/img/preview.jpg" alt="" loading="lazy"><img class="sf" src="${t.id}/img/phone.jpg" alt="" loading="lazy">`;const b=bits(t);return `<div class="pc"><div class="br"><i></i><i></i><i></i></div><div class="hd">${t.n}<span></span></div><div class="sc">${sceneOf(t)}</div>${b.length?`<div class="it">${b.join('')}</div>`:''}</div><div class="ph"><div class="sc">${sceneOf(t)}</div><u></u><div class="it">${b[0]||''}${b[2]||''}</div></div>`};
