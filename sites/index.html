@@ -187,7 +187,8 @@ const T=[
  {id:'weld-gates',c:'steel',s:'Gates',n:'Ironbark Gates',l:'Push the gate, hear it close and watch the lights come on. Then pull it to your size.',bg:'#2b2646'},
  {id:'build-paint',im:'card.webp',c:'building',s:'Painters',n:'Second Coat Painters',l:'Roll a colour onto the wall and the whole page takes it. See it in a room by day and by lamplight, then count the tins.',bg:'#2f7074'},
  {id:'build-tile',im:'card.webp',c:'building',s:'Tilers',n:'Trueline Tiling',l:'Customers lay tiles on their own floor, seen from above. Thin cuts turn red, and the boxes and price follow.',bg:'#0c5243'},
- {id:'build-plumb',im:'card.webp',c:'building',s:'Plumbers',n:'Stillwater Plumbing',l:'A real tap drips until they close it. Then they tap what is broken and the price hangs on it like a tag.',bg:'#0b2c3e'}];
+ {id:'build-plumb',im:'card.webp',c:'building',s:'Plumbers',n:'Stillwater Plumbing',l:'A real tap drips until they close it. Then they tap what is broken and the price hangs on it like a tag.',bg:'#0b2c3e'},
+ {id:'build-electric',im:'card.webp',c:'building',s:'Electricians',n:'Tidy Wire Electrical',l:'Take the plate off and see the neat wiring. Then they put sockets and lights on a real wall and the cable is counted.',bg:'#2b1510'}];
 const sceneOf=t=>`<img src="img/cat-${t.id}.webp" alt="" loading="lazy">`;
 const bits=t=>t.it.map(n=>`<img src="${t.id}/img/${n}.webp" alt="" loading="lazy">`);
 const shot=t=>{if(!t.it)return `<img class="sp" src="${t.id}/img/preview.jpg" alt="" loading="lazy"><img class="sf" src="${t.id}/img/phone.jpg" alt="" loading="lazy">`;const b=bits(t);return `<div class="pc"><div class="br"><i></i><i></i><i></i></div><div class="hd">${t.n}<span></span></div><div class="sc">${sceneOf(t)}</div>${b.length?`<div class="it">${b.join('')}</div>`:''}</div><div class="ph"><div class="sc">${sceneOf(t)}</div><u></u><div class="it">${b[0]||''}${b[2]||''}</div></div>`};
