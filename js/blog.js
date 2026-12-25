@@ -347,6 +347,15 @@
       var k = Math.round(sold);
       out.innerHTML = 'About <strong>' + money(net) + '</strong> after costs, from roughly ' + fmt(k) + (k === 1 ? ' item' : ' items') + '.' + (k > 1 ? ' Send all of it to one goal and it adds up as one amount, not ' + fmt(k) + ' small ones.' : '');
     },
+    wagebill: function (box) {
+      var st = Math.round(val(box, 'staff')), h = Math.min(168, val(box, 'hours')), o = val(box, 'old'), n = val(box, 'new'), oc = Math.min(100, val(box, 'oncost')), mg = Math.max(1, Math.min(100, val(box, 'margin')));
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      out.classList.toggle('warn', false); bar.classList.toggle('over', false);
+      if (!st || !h || n <= o) { bar.style.width = '0%'; out.textContent = 'Type your staff, hours and a January rate higher than today\'s to see the extra cost.'; return; }
+      var month = (n - o) * h * st * 52 / 12 * (1 + oc / 100), sales = month / (mg / 100);
+      bar.style.width = Math.min(100, (n - o) / o * 100 * 5) + '%';
+      out.innerHTML = 'About <strong>' + money(month) + '</strong> more a month, or ' + money(month * 12) + ' a year, including employer costs. To cover it from sales alone, you would need roughly <strong>' + money(sales) + '</strong> more in sales each month.';
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
