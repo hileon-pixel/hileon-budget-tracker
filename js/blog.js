@@ -316,6 +316,37 @@
       out.classList.toggle('warn', share > 100);
       out.innerHTML = 'By income, partner 1 pays <strong>' + money(pa) + '</strong> and partner 2 pays <strong>' + money(pb) + '</strong>, so each puts in ' + fmt(share) + '% of what they earn. Fifty-fifty would be ' + money(c / 2) + ' each.';
     },
+    turnorder: function (box) {
+      var n = Math.max(2, Math.round(val(box, 'members'))), a = val(box, 'amt'), k = Math.min(n, Math.max(1, Math.round(val(box, 'turn'))));
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      out.classList.toggle('warn', false); bar.classList.toggle('over', false);
+      if (!a) { bar.style.width = '0%'; out.textContent = 'Type the monthly contribution to see what your turn means.'; return; }
+      var pot = n * a, before = (k - 1) * a, after = (n - k) * a;
+      bar.style.width = (k / n * 100) + '%';
+      out.innerHTML = 'The pot is <strong>' + money(pot) + '</strong>. You pay ' + money(before) + ' before your turn and ' + money(after) + ' after it. ' +
+        (after > before ? 'You get <strong>' + money(after - before) + '</strong> early from the group, like an interest-free loan.' :
+          before > after ? 'You lend the group <strong>' + money(before - after) + '</strong> until your turn comes.' : 'You are right in the middle: you pay in as much before as after.');
+    },
+    yearcat: function (box) {
+      var m = val(box, 'month'), c = Math.min(100, val(box, 'cut'));
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      out.classList.toggle('warn', false); bar.classList.toggle('over', false);
+      if (!m) { bar.style.width = '0%'; out.textContent = 'Type your monthly spend to see what it comes to in a year.'; return; }
+      var yr = m * 12, save = yr * c / 100;
+      bar.style.width = c + '%';
+      out.innerHTML = 'That is <strong>' + money(yr) + '</strong> a year. ' +
+        (save > 0 ? 'Spending ' + fmt(c) + '% less would free about <strong>' + money(save) + '</strong> in 2027, or ' + money(save / 12) + ' a month to give a new job.' : 'Type a percentage to see what a smaller figure would free up.');
+    },
+    giftpile: function (box) {
+      var n = Math.round(val(box, 'items')), e = val(box, 'each'), g = Math.min(100, val(box, 'go')), f = Math.min(100, val(box, 'fees'));
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      out.classList.toggle('warn', false); bar.classList.toggle('over', false);
+      if (!n || !e) { bar.style.width = '0%'; out.textContent = 'Type how many items and what each might bring.'; return; }
+      var sold = n * g / 100, gross = n * e * g / 100, net = gross * (1 - f / 100);
+      bar.style.width = g + '%';
+      var k = Math.round(sold);
+      out.innerHTML = 'About <strong>' + money(net) + '</strong> after costs, from roughly ' + fmt(k) + (k === 1 ? ' item' : ' items') + '.' + (k > 1 ? ' Send all of it to one goal and it adds up as one amount, not ' + fmt(k) + ' small ones.' : '');
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
