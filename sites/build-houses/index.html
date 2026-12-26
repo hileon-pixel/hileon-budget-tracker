@@ -49,6 +49,8 @@ footer{background:var(--ye);padding:38px 0 44px}
 @media(max-width:360px){.bs{gap:5px}.bs span{padding:8px}.bs b{font-size:16px;letter-spacing:-.04em}}
 @media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* photos: pairs keep their whole shape side by side, a single one is a wide strip */
+.pix{display:flex;position:relative;margin:0;overflow:hidden}.pix img{display:block;flex:var(--a) 1 0%;width:0;min-width:0;height:auto;aspect-ratio:var(--a);object-fit:cover}.pix.one img{aspect-ratio:2.25;object-position:50% var(--y)}@media(max-width:760px){.pix{flex-wrap:wrap}.pix img{flex:1 0 100%;width:100%}.pix img[data-t]{aspect-ratio:1}.pix.one img{aspect-ratio:1.4}}
 </style>
 </head>
 <body>
@@ -59,8 +61,10 @@ footer{background:var(--ye);padding:38px 0 44px}
 <section class="bp" id="plans"><div class="w"><div class="hd"><h2>Lift the roof off</h2><div class="ch bs" id="hs"></div></div><div class="pv" id="pv" role="img"></div><p class="say" id="say"></p></div></section>
 <section class="fa" id="far"><div class="w"><div class="hd"><h2>How far do we build now?</h2><p>Few people have it all on day one. Pick where to stop. The house waits for you, and we come back for the rest when you’re ready.</p></div><div class="lad" id="lad" role="radiogroup" aria-label="Stop after this stage"></div><p class="tip" id="tip" aria-live="polite"></p></div></section>
 <section class="or" id="order"><div class="w g"><div class="f"><fieldset><legend class="lb">How should it be finished?</legend><div class="ch pk three" id="fi"></div></fieldset><fieldset><legend class="lb">Who buys the materials?</legend><div class="ch pk" id="ma"></div></fieldset><fieldset><legend class="lb">What is the ground like?</legend><div class="ch pk" id="so"></div></fieldset><fieldset><legend class="lb">Anything else on the plot?</legend><div class="ch pk" id="ex"></div></fieldset><div id="wr"></div><div class="two"><label class="fld">When could we start?<input type="date" id="dt"></label><label class="fld">Your name<input id="nm" maxlength="50" autocomplete="name"></label></div></div><div class="sl" id="sl"></div></div></section>
+<figure class="pix one"><img src="img/house-friday.webp" srcset="img/house-friday-s.webp 800w, img/house-friday.webp 1800w" sizes="100vw" alt="A foreman films a half-built house on his phone" width="1800" height="1012" loading="lazy" style="--a:1.778;--y:35%"></figure>
 <section class="aw" id="away"><div class="w"><div class="ph" id="ph"></div><div><h2>Building from far away?</h2><ul><li><h3>A photo and a short film every Friday</h3><p>Taken from the same corner each week, so you can see what your money did.</p></li><li><h3>The next payment waits for the last one</h3><p>We don’t ask for the roof while the walls are still going up.</p></li><li><h3>Send anyone to check</h3><p>Your brother, your aunt, another builder. They can walk in on any working day with a tape measure.</p></li><li><h3>A year of coming back</h3><p>Doors that stick, a crack, a drip. We fix what’s ours for twelve months after you get the keys.</p></li></ul></div></div></section>
 </main>
+<figure class="pix one"><img src="img/house-keys.webp" srcset="img/house-keys-s.webp 800w, img/house-keys.webp 1800w" sizes="100vw" alt="A builder hands the keys to an older couple at their front door" width="1800" height="1012" loading="lazy" style="--a:1.778;--y:50%"></figure>
 <footer><div class="w"><p><b>Cornerpost Builders</b><br>Yard on Foundry Road, Riverbend. Monday to Saturday, from seven.</p><p>Sample business. The name, prices and places are examples and change to yours. The house on this page is a model, not a finished job.</p></div></footer>
 <script src="../shared/distance.js?v=2"></script>
 <script src="../shared/send.js?v=1"></script>
