@@ -356,6 +356,18 @@
       bar.style.width = Math.min(100, (n - o) / o * 100 * 5) + '%';
       out.innerHTML = 'About <strong>' + money(month) + '</strong> more a month, or ' + money(month * 12) + ' a year, including employer costs. To cover it from sales alone, you would need roughly <strong>' + money(sales) + '</strong> more in sales each month.';
     },
+    launchcash: function (box) {
+      var lc = val(box, 'launch'), rc = val(box, 'run'), pc = val(box, 'live'), mo = Math.min(60, Math.round(val(box, 'months'))), cu = Math.min(100, val(box, 'cushion')), sv = val(box, 'savings');
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      var base = lc + (rc + pc) * mo, total = base * (1 + cu / 100), gap = total - sv, monthly = rc + pc;
+      if (!total) { bar.style.width = '0%'; out.classList.toggle('warn', false); out.textContent = 'Type your launch and running costs to see the real number.'; return; }
+      bar.style.width = Math.min(100, sv / total * 100) + '%';
+      bar.classList.toggle('over', gap > 0); out.classList.toggle('warn', gap > 0);
+      var s = 'You need about <strong>' + money(total) + '</strong> before you start: ' + money(lc) + ' to open, ' + money((rc + pc) * mo) + ' to carry you for ' + fmt(mo) + (mo === 1 ? ' month' : ' months') + ' and ' + money(total - base) + ' as a cushion. ';
+      s += gap > 0 ? 'Your savings leave you about <strong>' + money(gap) + '</strong> short. Start smaller, delay a cost or keep some income for longer.'
+        : 'Your savings cover it, with about ' + money(-gap) + ' left over' + (monthly > 0 ? ', roughly ' + fmt(-gap / monthly, 1) + ' extra months of runway.' : '.');
+      out.innerHTML = s;
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
