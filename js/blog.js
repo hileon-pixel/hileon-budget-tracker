@@ -368,6 +368,34 @@
         : 'Your savings cover it, with about ' + money(-gap) + ' left over' + (monthly > 0 ? ', roughly ' + fmt(-gap / monthly, 1) + ' extra months of runway.' : '.');
       out.innerHTML = s;
     },
+    challenge: function (box) {
+      var st = val(box, 'step'), g = val(box, 'goal'), w = Math.max(1, Math.min(104, Math.round(val(box, 'weeks')) || 52));
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      out.classList.toggle('warn', false); bar.classList.toggle('over', false);
+      if (!st && !g) { bar.style.width = '0%'; out.textContent = 'Type a week one amount or a goal to see the plan.'; return; }
+      var s = '';
+      if (st) {
+        var total = st * 1378, last = st * 598, four = st * 202;
+        bar.style.width = (last / total * 100) + '%'; bar.classList.toggle('over', true);
+        s = 'The rising chart saves <strong>' + money(total) + '</strong> in a year, but ' + money(last) + ' of it, about 43%, falls in the last 13 weeks, and the final four weeks alone ask for ' + money(four) + '. A flat <strong>' + money(total / 52) + '</strong> a week reaches the same total. ';
+      } else { bar.style.width = '0%'; }
+      if (g) s += 'To reach your goal of ' + money(g) + ' in ' + fmt(w) + (w === 1 ? ' week' : ' weeks') + ', save about <strong>' + money(g / w) + '</strong> a week, or ' + money(g / w * 52 / 12) + ' a month on payday.';
+      out.innerHTML = s;
+    },
+    gympass: function (box) {
+      var f = val(box, 'fee'), jn = val(box, 'join'), ex = val(box, 'extras'), v = val(box, 'visits'), p = val(box, 'pass');
+      var bar = $('[data-bar]', box), out = $('[data-out]', box);
+      var year = f * 12 + jn + ex, n = v * 12;
+      if (!year || !v) { bar.style.width = '0%'; out.classList.toggle('warn', false); bar.classList.toggle('over', false); out.textContent = 'Type the fees and how often you expect to go to see the price of each visit.'; return; }
+      var per = year / n, s = 'A year costs about <strong>' + money(year) + '</strong>. At ' + fmt(v, 1) + ' visits a month, each visit costs about <strong>' + money(per) + '</strong>. ';
+      if (p > 0) {
+        var even = Math.ceil(year / p / 12 * 10) / 10, worse = per > p;
+        bar.style.width = Math.min(100, per / p * 50) + '%'; bar.classList.toggle('over', worse); out.classList.toggle('warn', worse);
+        s += worse ? 'That is more than the day pass, so paying per visit would be cheaper unless you go more than about ' + fmt(even, 1) + ' times a month.'
+          : 'That is less than the day pass, so the membership wins as long as you keep going at least about ' + fmt(even, 1) + ' times a month.';
+      } else { bar.style.width = '0%'; bar.classList.toggle('over', false); out.classList.toggle('warn', false); }
+      out.innerHTML = s;
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }

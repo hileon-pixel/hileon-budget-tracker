@@ -1,5 +1,33 @@
 [
  {
+  "slug": "gym-membership-cost-per-visit",
+  "url": "/blog/gym-membership-cost-per-visit/",
+  "title": "Joining a gym in January? Work out the price of each visit before you sign",
+  "excerpt": "A gym membership is cheap per month and expensive per visit. Which one you pay depends on how often you go.",
+  "category": "Goals",
+  "tone": "rose",
+  "date": "27 December 2026",
+  "iso": "2026-12-27T07:00:00Z",
+  "mins": 5,
+  "img": "/img/blog/gym-membership-cost-per-visit-720.webp",
+  "srcset": "/img/blog/gym-membership-cost-per-visit-720.webp 720w, /img/blog/gym-membership-cost-per-visit-960.webp 960w, /img/blog/gym-membership-cost-per-visit-1600.webp 1600w",
+  "alt": "A plain membership card with a brass ring leans against a rolled rose-pink towel beside a brass coin on a pale wooden bench, while a tiny pair of jade running shoes walks away along a band of white mist, leaving brass footprints, against a gold-leaf wall"
+ },
+ {
+  "slug": "savings-challenge-2027-goal",
+  "url": "/blog/savings-challenge-2027-goal/",
+  "title": "Starting a savings challenge on 1 January? Name the goal first, or the big weeks in December will break it",
+  "excerpt": "The challenge is the easy part. Knowing what the money is for is what gets you to week 52.",
+  "category": "Goals",
+  "tone": "rose",
+  "date": "26 December 2026",
+  "iso": "2026-12-26T19:00:00Z",
+  "mins": 6,
+  "img": "/img/blog/savings-challenge-2027-goal-720.webp",
+  "srcset": "/img/blog/savings-challenge-2027-goal-720.webp 720w, /img/blog/savings-challenge-2027-goal-960.webp 960w, /img/blog/savings-challenge-2027-goal-1600.webp 1600w",
+  "alt": "A glass savings jar with a brass lid, coins and folded paper slips on a pale wooden shelf beside a pinned calendar page of small empty squares, as the last row of squares peels off and flies down to the jar as jade paper cranes, against a gold-leaf wall with bands of white mist"
+ },
+ {
   "slug": "club-committee-budget-2027",
   "url": "/blog/club-committee-budget-2027/",
   "title": "Treasurer of a club, church group or committee in 2027? Set the year's budget in January, where every member can see it",
