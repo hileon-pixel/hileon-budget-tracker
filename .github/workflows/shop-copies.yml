@@ -1,0 +1,23 @@
+name: Shop copies
+on:
+  schedule:
+    - cron: '23 1,13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: shop-copies
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/shop-copies.py
+      - run: |
+          git add -A sites/shared/copies
+          git diff --cached --quiet && exit 0
+          git config user.name hileon-bot
+          git config user.email bot@hileonapp.com
+          git commit -m "Shop copies"
+          git pull --rebase
+          git push
