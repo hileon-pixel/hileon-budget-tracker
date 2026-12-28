@@ -34,5 +34,5 @@ themes:{earth:['Red earth',{so:'#4a180b',md:'#2c0f07',dk:'#1c0b06',s2:'#b4491f',
 lines(d,v){const soft=Math.round(12+v.d*.16),scr=Math.max(6,Math.round(v.d*.12)),a=Math.min(d.hardFrom,v.d),b=v.d-a,rt=d.drill+(v.use===1?d.farm:0),p=v.pm&&d.pumps[v.pm-1];
  return [[`Drilling the first ${a} m`,a*rt,`${m(rt)} a metre`],b&&[`Drilling ${b} m more`,b*(rt+d.hard),`${m(rt+d.hard)} a metre in hard rock`],[`${v.cs?'Steel':'Plastic'} casing, ${soft} m`,soft*(v.cs?d.steel:d.plastic)],[`Screen, ${scr} m`,scr*d.screen],['Four hour pump test',v.use===2?d.test+d.test2:d.test,v.use===2?'and a second one after a month':''],['Lab test, concrete slab and lock',d.finish],p&&[p.n,p.p,'fitted']].filter(Boolean)},
 // shown to the owner while he changes prices
-example(d){const a=d.areas[0],pm=d.pumps.length?1:0,v={d:a.dep,use:0,cs:0,pm};return {t:`A ${a.dep} m hole for a home in ${a.n}${pm?`, with ${d.pumps[0].n.toLowerCase()}`:''}`,n:this.lines(d,v).reduce((s,x)=>s+x[1],0)+a.fee}}
+example(d){const a=d.areas[0],pm=Math.min(2,d.pumps.length),v={d:a.dep,use:0,cs:0,pm};return {t:`A ${a.dep} m hole for a home in ${a.n}${pm?`, with ${d.pumps[pm-1].n.toLowerCase()}`:''}`,n:this.lines(d,v).reduce((s,x)=>s+x[1],0)+a.fee}}
 }})();
