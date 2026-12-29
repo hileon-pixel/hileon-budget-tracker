@@ -232,6 +232,14 @@ nav.hide{transform:translateY(-110%)}
 .cta,.btn-primary,.store,.mm-cta,.lang.on{text-shadow:0 1px 0 rgba(20,40,30,0.35)}
 .cta:active,.btn-primary:active,.store:active,.mm-cta:active{box-shadow:var(--lit-press);filter:brightness(.97)}
 .cta svg{width:15px;height:15px}
+.broch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:100px;font-family:var(--display);font-weight:600;font-size:.95rem;color:var(--ink);background:rgba(239,229,211,.6);border:1px solid var(--line-2);box-shadow:var(--well);white-space:nowrap;transition:border-color .25s ease}
+.broch:hover{border-color:rgba(var(--emerald-rgb),.5)}
+.broch svg{width:17px;height:17px;flex:none}
+.nav-right .cta{white-space:nowrap}
+@media (min-width:1024px) and (max-width:1179px),(max-width:639px){.broch{width:44px;padding:0}.broch span{display:none}}
+@media (max-width:479px){.nav-right{gap:8px}.nav-right .cta{padding:11px 15px}.nav-right .cta svg{display:none}}
+@media (max-width:389px){.nav-right{gap:6px}.nav-right .cta{padding:11px 12px}}
+@media (max-width:359px){.nav-right .broch{display:none}}
 .burger{display:none;width:42px;height:42px;border:1px solid var(--line-2);border-radius:12px;background:var(--paper-hi);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .burger span{width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s var(--ease),opacity .3s}
 .burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -242,6 +250,9 @@ nav.hide{transform:translateY(-110%)}
 .mobile-menu a{display:block;font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--ink);padding:16px 0;border-bottom:1px solid var(--line)}
 .mobile-menu a.mm-cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:24px;background:var(--fill-jade);color:var(--cream);box-shadow:var(--lit);font-weight:700;font-size:1rem;padding:16px;border-radius:100px;border-bottom:none}
 .mm-cta svg{width:16px;height:16px}
+.mobile-menu a.mm-broch{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:24px;padding:15px;font-size:1rem;border:1px solid var(--line-2);border-radius:100px;background:rgba(239,229,211,.6)}
+.mm-broch svg{width:18px;height:18px}
+.mobile-menu a.mm-broch + a.mm-cta{margin-top:12px}
 
 /* ═══════════ LAYOUT / SECTIONS ═══════════ */
 .wrap{position:relative;z-index:5;max-width:var(--maxw);margin:0 auto;padding:0 40px}
@@ -1272,6 +1283,7 @@ footer{padding:12px 0}
       <li><a href="/programmes/">For programmes</a></li>
     </ul>
     <div class="nav-right">
+      <a href="/brochure/Hileon-Budget-Tracker-Guide.pdf" download class="broch" aria-label="Download the brochure, PDF, 9 MB" title="Download the brochure (PDF, 9 MB)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14"/></svg><span>Brochure</span></a>
       <a href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker" target="_blank" rel="noopener" class="cta magnetic">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>
         Get the app
@@ -1289,6 +1301,7 @@ footer{padding:12px 0}
   <a href="/blog/">Blog</a>
   <a href="/programmes/">For programmes</a>
   <a href="#careers" id="mmCareers">Careers</a>
+  <a href="/brochure/Hileon-Budget-Tracker-Guide.pdf" download class="mm-broch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 20h14"/></svg>Download the brochure</a>
   <a href="https://play.google.com/store/apps/details?id=com.hileon.budgettracker" target="_blank" rel="noopener" class="mm-cta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3.5v17c0 .6.6 1 1.1.7l13.4-8.5c.5-.3.5-1 0-1.4L4.1 2.8C3.6 2.5 3 2.9 3 3.5z"/></svg>Get the app</a>
 </div>
 
