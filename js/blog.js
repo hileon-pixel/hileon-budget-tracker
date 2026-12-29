@@ -414,6 +414,10 @@
       }
       out.innerHTML = s;
     },
+    dailyspend: function (box) {
+      var year = val(box, 'daily') * Math.min(7, val(box, 'days')) * 52;
+      $('[data-out]', box).innerHTML = 'That comes to about <strong>' + money(year / 12) + '</strong> a month, or <strong>' + money(year) + '</strong> a year.';
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
