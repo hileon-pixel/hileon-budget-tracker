@@ -1,1 +1,1 @@
-{"data": {"drill": 41, "holes": [], "notice": "This is a check", "phone": "15550102030"}, "look": {"hide": ["dry"], "theme": "earth"}, "name": "Check Drilling", "paused": false, "slug": "zz-check", "template": "bore-drill"}
+{"data": {"drill": 41, "holes": [], "notice": "This is a check", "phone": "15550102030"}, "look": {"hide": ["dry"], "theme": "earth"}, "name": "Check Drilling", "paused": true, "slug": "zz-check", "template": "bore-drill"}
