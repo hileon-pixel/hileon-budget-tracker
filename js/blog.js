@@ -396,6 +396,24 @@
       } else { bar.style.width = '0%'; bar.classList.toggle('over', false); out.classList.toggle('warn', false); }
       out.innerHTML = s;
     },
+    incomefloor: function (box) {
+      var got = [], must = val(box, 'must'), bar = $('[data-bar]', box), out = $('[data-out]', box);
+      for (var n = 1; n <= 6; n++) { var v = parseFloat($('[data-k="m' + n + '"]', box).value); if (!isNaN(v) && v >= 0) got.push(v); }
+      if (!got.length) { bar.style.width = '0%'; bar.classList.toggle('over', false); out.classList.toggle('warn', false); out.textContent = 'Type at least one month of income to find your floor.'; return; }
+      var low = Math.min.apply(null, got), sum = got.reduce(function (a, b) { return a + b; }, 0), avg = sum / got.length;
+      var gap = must - low, short = got.reduce(function (a, b) { return a + Math.max(0, must - b); }, 0), over = gap > 0;
+      bar.style.width = (must ? Math.min(100, low ? must / low * 100 : 100) : 0) + '%'; bar.classList.toggle('over', over); out.classList.toggle('warn', over);
+      var s = 'Your floor is <strong>' + money(low) + '</strong> and your average is ' + money(avg) + '. ';
+      if (over) {
+        s += 'Your must-pay costs are <strong>' + money(gap) + '</strong> above the floor. ' + (avg >= must ?
+          'You earned enough overall, so a holding pot of about <strong>' + money(short) + '</strong> would have covered the months that fell short.' :
+          'Your average doesn\'t cover them either, so start by cutting a cost or finding steadier work.');
+      } else {
+        s += (must ? 'Your must-pay costs fit inside it, with ' + money(-gap) + ' to spare. ' : '') + 'Pay yourself about <strong>' + money(low) + '</strong> a month' +
+          (sum > low * got.length ? ', and the better months would have put <strong>' + money(sum - low * got.length) + '</strong> in your holding pot.' : '.');
+      }
+      out.innerHTML = s;
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }

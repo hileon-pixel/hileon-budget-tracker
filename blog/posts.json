@@ -1,5 +1,19 @@
 [
  {
+  "slug": "irregular-income-budget",
+  "url": "/blog/irregular-income-budget/",
+  "title": "Paid a different amount every month? How to budget when your income won't sit still",
+  "excerpt": "A normal budget assumes a normal payslip. If yours changes every month, start from your leanest month and pay yourself a steady salary.",
+  "category": "Personal",
+  "tone": "jade",
+  "date": "29 December 2026",
+  "iso": "2026-12-29T06:30:00Z",
+  "mins": 5,
+  "img": "/img/blog/irregular-income-budget-720.webp",
+  "srcset": "/img/blog/irregular-income-budget-720.webp 720w, /img/blog/irregular-income-budget-960.webp 960w, /img/blog/irregular-income-budget-1600.webp 1600w",
+  "alt": "A worn canvas coin purse, half unzipped, on a pale stone ledge with a few coins beside it, as a stream of coins rises from it through bands of jade, cream and rose mist toward a gold-leaf wall"
+ },
+ {
   "slug": "gym-membership-cost-per-visit",
   "url": "/blog/gym-membership-cost-per-visit/",
   "title": "Joining a gym in January? Work out the price of each visit before you sign",
