@@ -418,6 +418,12 @@
       var year = val(box, 'daily') * Math.min(7, val(box, 'days')) * 52;
       $('[data-out]', box).innerHTML = 'That comes to about <strong>' + money(year / 12) + '</strong> a month, or <strong>' + money(year) + '</strong> a year.';
     },
+    apploan: function (box) {
+      var got = val(box, 'amt') * (1 - Math.min(99, val(box, 'fee')) / 100), back = val(box, 'back'), days = val(box, 'days'), out = $('[data-out]', box);
+      if (!got || !days || back < got) { out.textContent = 'Type the amount, the fee, what you pay back and the days to see the cost.'; return; }
+      var cost = back - got, per = cost / got * 100;
+      out.innerHTML = 'You actually received <strong>' + money(got) + '</strong> and pay <strong>' + money(cost) + '</strong> for it. That is about <strong>' + fmt(per) + '</strong> for every 100 you got, or roughly <strong>' + fmt(per * 365 / days) + '%</strong> a year.';
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
