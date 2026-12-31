@@ -424,6 +424,16 @@
       var cost = back - got, per = cost / got * 100;
       out.innerHTML = 'You actually received <strong>' + money(got) + '</strong> and pay <strong>' + money(cost) + '</strong> for it. That is about <strong>' + fmt(per) + '</strong> for every 100 you got, or roughly <strong>' + fmt(per * 365 / days) + '%</strong> a year.';
     },
+    needsplit: function (box) {
+      var pay = val(box, 'pay'), rent = val(box, 'rent'), needs = rent + val(box, 'other'), out = $('[data-out]', box);
+      out.classList.toggle('warn', pay > 0 && needs >= pay);
+      if (!pay || !needs) { out.textContent = 'Type your take-home pay, your rent and your other needs to see a split.'; return; }
+      var left = pay - needs, room = left / pay, part = function (n) { return '<strong>' + money(n) + '</strong> (' + fmt(n / pay * 100) + '%)'; };
+      var top = 'Rent is <strong>' + fmt(rent / pay * 100) + '%</strong> of your pay, and all your needs come to <strong>' + fmt(needs / pay * 100) + '%</strong>. ';
+      if (left <= 0) { out.innerHTML = top + (left < 0 ? 'That is <strong>' + money(-left) + '</strong> more than you bring home, so closing that gap comes first.' : 'That uses all of it, so finding a little room in your needs comes first.'); return; }
+      var save = room >= 0.5 ? pay * 0.2 : room >= 0.35 ? pay * 0.15 : room >= 0.2 ? pay * 0.1 : room >= 0.1 ? pay * 0.05 : left / 2;
+      out.innerHTML = top + (room >= 0.5 ? 'The classic 50/30/20 fits. Save ' : 'That is over the 50% in the classic rule, so try your own split: save ') + part(save) + ' on payday and keep ' + part(left - save) + ' for wants.';
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
