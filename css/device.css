@@ -43,7 +43,7 @@
 .dv-hero .dv-s img.was{opacity:1;visibility:visible;z-index:1}
 .dv-hero .dv-s img.on{opacity:1;visibility:visible;z-index:2}
 .dv-hero .dv-s img.on.open{animation:dvOpen .95s cubic-bezier(.65,0,.2,1) both}
-@keyframes dvOpen{from{clip-path:circle(2% at 4% var(--y,30%))}to{clip-path:circle(112% at 4% var(--y,30%))}}
+@keyframes dvOpen{from{clip-path:circle(2% at 4% var(--y,30%))}to{clip-path:circle(145% at 4% var(--y,30%))}}
 .dv-hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;transition:opacity .4s}
 .dv-hero .dv-s::after{background-size:220% 100%;background-position:calc(50% + var(--gx,0)*26%) 0}
 

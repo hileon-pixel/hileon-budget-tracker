@@ -6,10 +6,10 @@
   if(ph&&stage){
     /* chip text comes from the same screens. orb: centre x, centre y, radius (all as a share of the screen width/height), liquid top */
     var S=[
-      {k:'personal',c:['#4FA584','#1F5A46'],t:[['Left this month','USD 290.74'],['Against November','+2%'],['A usual day','USD 33.87']],o:[.5,.294,.375,.212]},
-      {k:'business',c:['#C79E55','#8A6626'],t:[['Net profit','USD 4,027.13'],['Against November','+4%'],['Kept from sales','50%']],o:[.5,.391,.355,.40]},
-      {k:'project',c:['#8D5C89','#4D2C4C'],t:[['Still to spend','USD 1,024.00'],['Deadline','40 days left'],['Money lasts','32 more days']],o:[.5,.391,.355,.34]},
-      {k:'team',c:['#517C99','#294257'],t:[['Team spending','USD 10,101.00'],['To approve','2 waiting'],['On the team','5 people']],o:[.497,.391,.345,.385]}
+      {k:'personal',c:['#4FA584','#1F5A46'],t:[['Left this month','USD 161.05'],['Against November','-2%'],['A usual day','USD 9.89']],o:[.5,.315,.388,.25]},
+      {k:'business',c:['#C79E55','#8A6626'],t:[['Net profit','USD 763.59'],['Against November','+2%'],['Kept from sales','32%']],o:[.505,.425,.378,.468]},
+      {k:'project',c:['#8D5C89','#4D2C4C'],t:[['Still to spend','USD 828.00'],['Deadline','92 days left'],['Money lasts','48 more days']],o:[.505,.425,.38,.415]},
+      {k:'team',c:['#517C99','#294257'],t:[['Team sales','USD 2,364.02'],['To approve','2 waiting'],['On the team','3 people']],o:[.497,.418,.36,.262]}
     ];
     var im=[].slice.call(ph.querySelectorAll('.dv-s img')), bt=[].slice.call(stage.querySelectorAll('.dv-tabs button')), pill=stage.querySelector('.dv-tabs i');
     var chips=[].slice.call(stage.querySelectorAll('.chip')), cv=ph.querySelector('canvas');
