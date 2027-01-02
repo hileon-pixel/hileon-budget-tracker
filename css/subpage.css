@@ -93,3 +93,5 @@ footer.sp-foot{position:relative;z-index:4;border-top:1px solid var(--line);padd
   .sp-io .card{opacity:1;transform:none;transition:none}
 }
 @media print{.sp-bg,.sp-motes,footer.sp-foot{display:none}.card{background:#fff;backdrop-filter:none}}
+
+.card .mail-btn,.card .mail-btn:hover{color:#F6EFE4;text-decoration:none}
