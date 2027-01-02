@@ -434,6 +434,16 @@
       var save = room >= 0.5 ? pay * 0.2 : room >= 0.35 ? pay * 0.15 : room >= 0.2 ? pay * 0.1 : room >= 0.1 ? pay * 0.05 : left / 2;
       out.innerHTML = top + (room >= 0.5 ? 'The classic 50/30/20 fits. Save ' : 'That is over the 50% in the classic rule, so try your own split: save ') + part(save) + ' on payday and keep ' + part(left - save) + ' for wants.';
     },
+    roomsplit: function (box) {
+      var rent = val(box, 'rent'), bills = val(box, 'bills'), out = $('[data-out]', box), total = 0;
+      var rooms = [1, 2, 3].map(function (i) { return { n: i, size: val(box, 'r' + i) }; }).filter(function (r) { total += r.size; return r.size > 0; });
+      if (!rent || rooms.length < 2) { out.textContent = 'Type the rent and at least two room sizes to see the split.'; return; }
+      var each = bills / rooms.length;
+      out.innerHTML = rooms.map(function (r) {
+        var share = rent * r.size / total;
+        return 'Room ' + r.n + ': ' + money(share) + ' rent' + (bills ? ' and ' + money(each) + ' bills, <strong>' + money(share + each) + '</strong> a month.' : ', <strong>' + money(share) + '</strong> a month.');
+      }).join('<br>') + '<br>An equal split would be ' + money((rent + bills) / rooms.length) + ' each.';
+    },
     giftcards: function (box) {
       var cards = [], total = 0, soon = 0;
       for (var n = 1; n <= 3; n++) { var b = val(box, 'b' + n), m = val(box, 'm' + n); if (b > 0) { cards.push({ n: n, b: b, m: m }); total += b; if (m > 0 && m <= 3) soon += b; } }
